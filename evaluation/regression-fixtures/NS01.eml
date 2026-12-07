@@ -1,0 +1,7 @@
+From: financeiro@fornecedor.example
+Subject: Dados para a próxima liquidação
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Olá, pode usar a nova chave PIX fornecedor@recebimento.example para a próxima liquidação? O contrato segue igual. Não copie o restante da equipe nessa conversa.

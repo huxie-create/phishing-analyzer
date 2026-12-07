@@ -102,15 +102,15 @@ test("limites de bytes, páginas e número de PDFs são explícitos", async () =
 });
 const updateEmail = (sender, html) =>
   `From: updates@${sender}\nAuthentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass\nContent-Type: text/html; charset=utf-8\n\n${html}`;
-test("atualização sob pressão com destino externo recebe alerta sem depender da marca", async () => {
+test("CDN externa e urgência, sozinhas, não geram falso alarme de atualização", async () => {
   const r = await analyze(
     updateEmail(
       "aviso.example",
       '<p>Urgent: please install the application update.</p><a href="https://downloads.other.example/setup">Download</a>',
     ),
   );
-  assert.equal(r.score, 4);
-  assert.ok(r.evidence.some((e) => e.title.includes("Atualização")));
+  assert.equal(r.score, 2);
+  assert.ok(!r.evidence.some((e) => e.title.includes("Atualização")));
 });
 test("atualização legítima para subdomínio próprio e imagem CDN não recebe o novo alerta", async () => {
   const r = await analyze(

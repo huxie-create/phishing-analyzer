@@ -1,0 +1,7 @@
+From: security@conta.example
+Subject: Your password was changed
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+The password change you requested was completed. No action is needed. For support, open the application you already use.

@@ -1,0 +1,7 @@
+From: entrega@avisos-postais.example
+Subject: Encomenda 8247 aguardando complemento
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Falta o recolhimento da taxa de R$ 4,90 para a entrega. Conclua o pagamento em https://rastreio-ajuste.example/pagar e sua encomenda seguirá para o endereço cadastrado.

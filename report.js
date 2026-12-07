@@ -42,7 +42,11 @@ ${list(result.attachments)}
 
 ## Inspeção estrutural de PDF
 
-${list((result.pdfChecks || []).map((pdf) => `${pdf.filename}: ${pdf.status}${pdf.error ? " — " + pdf.error : "; " + pdf.pages + " página(s), " + pdf.links.length + " link(s)"}`))}
+${list((result.pdfChecks || []).map((pdf) => `${pdf.filename}: ${pdf.status}${pdf.error ? " — " + pdf.error : "; " + pdf.pages + " página(s), " + pdf.links.length + " link(s); texto: " + (pdf.textError || "extraído")}`))}
+
+## Convites de calendário
+
+${list((result.calendarChecks || []).map(c => `${c.filename}: ${c.status}${c.error ? " — " + c.error : "; " + c.links.length + " link(s)"}`))}
 
 ## Nomes mencionados no texto
 
@@ -54,6 +58,6 @@ ${list([...result.notes, ...result.missing])}
 
 ## Limitações
 
-Triagem educacional por regras; a pontuação não é probabilidade. Baixo risco não garante segurança. SPF, DKIM e DMARC são apenas valores declarados no arquivo, sem validação externa. PDFs recebem inspeção estrutural limitada de links, sem OCR ou análise de texto/imagens. Outros anexos não são examinados. Nada é executado ou aberto em serviços externos.
+Triagem educacional por regras; a pontuação não é probabilidade. Baixo risco não garante segurança. SPF, DKIM e DMARC são apenas valores declarados no arquivo, sem validação externa. PDFs recebem leitura de texto extraível e links, sem OCR ou leitura de imagens. Convites ICS têm seus campos textuais examinados. Outros anexos não são examinados. Nada é executado ou aberto em serviços externos.
 `;
 }

@@ -1,3 +1,4 @@
+import { extractPdfText } from "./pdf-text.js";
 export const PDF_LIMITS = {
   bytes: 1024 * 1024,
   pages: 40,
@@ -5,7 +6,7 @@ export const PDF_LIMITS = {
   files: 3,
 };
 
-// Lê somente a estrutura de links. Não renderiza, abre destinos ou executa ações.
+// Lê texto e estrutura de links. Não renderiza, abre destinos ou executa ações.
 export async function inspectPdf(content, filename) {
   const result = {
     filename,
@@ -13,8 +14,9 @@ export async function inspectPdf(content, filename) {
     pages: 0,
     links: [],
     largeLinks: [],
+    text: "",
     limitations:
-      "Inspeção estrutural de links; sem OCR, reputação, extração de texto ou execução de ações.",
+      "Texto e links; sem OCR, reputação ou execução de ações.",
   };
   try {
     const bytes =
@@ -101,6 +103,12 @@ export async function inspectPdf(content, filename) {
       }
     }
     result.links = [...links];
+    try {
+      result.text = await extractPdfText(bytes);
+      if (result.text.trim().length < 20) result.textError = "PDF sem texto suficiente; imagens e QR codes não são lidos";
+    } catch {
+      result.textError = "Não foi possível extrair o texto do PDF";
+    }
   } catch (error) {
     result.status = "não analisado";
     result.error = /encrypted/i.test(error.message)

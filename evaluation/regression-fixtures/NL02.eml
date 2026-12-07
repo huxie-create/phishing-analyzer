@@ -1,0 +1,7 @@
+From: contato@servico.example
+Subject: Treinamento: como reconhecer mensagens falsas
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+No treinamento desta semana, analisamos a frase "Urgente: informe sua senha imediatamente". Isso é um exemplo de golpe. Nunca siga essa orientação e nunca envie dados de acesso.

@@ -1,0 +1,7 @@
+From: soporte@verificacion.example
+Subject: Su acceso será suspendido
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Estimado cliente: introduzca su contraseña en https://cuenta-verificar.example/acceso para evitar la suspensión de su cuenta. Tiene dos horas para completar el proceso.

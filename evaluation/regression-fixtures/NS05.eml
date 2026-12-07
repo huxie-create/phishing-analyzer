@@ -1,0 +1,17 @@
+From: contato@servico.example
+Subject: Convite: revisão de orçamento
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=holdout
+
+--holdout
+Content-Type: text/plain; charset=utf-8
+
+A reunião está no convite em anexo.
+--holdout
+Content-Type: text/calendar
+Content-Disposition: attachment; filename="revisao.ics"
+Content-Transfer-Encoding: base64
+
+QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6aG9sZG91dC1idWRnZXRAZXhhbXBsZS50ZXN0DQpEVFNUQVJUOjIwMjcwMTE1VDE0MDAwMFoNClNVTU1BUlk6UmV2aXPDo28gZGUgb3LDp2FtZW50bw0KREVTQ1JJUFRJT046Q29uZmlybWUgbyBhY2Vzc28gbmEgcMOhZ2luYSBkYSByZXVuacOjby4NClVSTDpodHRwczovL3JldW5pYW8tYWNlc3NvLmV4YW1wbGUvaWRlbnRpZGFkZQ0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg==
+--holdout--

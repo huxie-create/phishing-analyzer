@@ -44,6 +44,7 @@ export function readHtml(html = "") {
   const mismatches = [];
   let anchor = null;
   let passwordFields = 0;
+  let images = 0;
   let ignoredDepth = 0;
   let depth = 0;
   let tokens = 0;
@@ -63,6 +64,9 @@ export function readHtml(html = "") {
           return;
         }
         if (blockTags.has(name)) chunks.push("\n");
+        if (name === "img") {
+          images++;
+        }
         if (name === "a") {
           anchor = { href: attributes.href || "", text: "" };
           if (/^https?:\/\//i.test(anchor.href.trim()))
@@ -84,11 +88,11 @@ export function readHtml(html = "") {
         if (name === "a" && anchor) {
           const shown = anchor.text.trim();
           if (
-            /^https?:\/\/[^\s<>]+$/i.test(shown) &&
+            /^(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:[/:?#][^\s<>]*)?$/i.test(shown) &&
             /^https?:\/\//i.test(anchor.href)
           ) {
             try {
-              const visibleHost = new URL(shown).hostname.replace(/^www\./, "");
+              const visibleHost = new URL(/^https?:/i.test(shown) ? shown : `https://${shown}`).hostname.replace(/^www\./, "");
               const destinationHost = new URL(anchor.href).hostname.replace(
                 /^www\./,
                 "",
@@ -121,5 +125,6 @@ export function readHtml(html = "") {
     navigationLinks: [...new Set(navigationLinks)],
     mismatches: [...new Set(mismatches)],
     passwordFields,
+    images,
   };
 }

@@ -21,20 +21,26 @@ const urgencyRules = [
   /\b(?:deactivate|block) all\b/,
   /\bavoid termination\b/,
   /\bmandatory security update\b/,
+  /\b(?:suspensao|suspension|suspendid[ao]|suspended|terminated|disabled)\b/,
+  /\b(?:block|deactivate) (?:all |your )?(?:account|wallet)s?\b/,
+  /\b(?:duas|dos|two) horas?\b/,
 ];
 const credentialRules = [
-  /\bsenha\b/,
-  /\bpassword\b/,
-  /\bcredenciais\b/,
+  /\b(?:informe|envie|digite|confirme|introduzca|ingrese|enter|provide|submit|send|confirm)\b[^.!?;]{0,65}\b(?:senha|password|contrasena|credenciais|credentials|codigo|code|dados de acesso)\b/,
   /\bconfirme seus dados\b/,
   /\b(?:verify|confirm|update) (?:your )?(?:account|email|wallet|information)s?\b/,
-  /\b(?:verification|security|one.time) code\b/,
-  /\bcodigo de (?:verificacao|seguranca)\b/,
-  /\b(?:recovery|seed) phrase\b/,
-  /\bfrase de recuperacao\b/,
+  /\b(?:confirme|verifique|valide) (?:o |seu |sua )?(?:acesso|conta|identidade|cadastro|dados)\b/,
+  /\b(?:re-identify|identify yourself|identification required|verify it.s really you)\b/,
 ];
+// Exclui somente citações curtas identificadas como exemplos e orientações negativas.
+// Os pedidos fora da citação e os formulários continuam sendo verificados.
+export function actionableText(value) {
+  return normalizeText(value)
+    .replace(/\b(?:exemplo|example|treinamento|training|analisamos a frase)\b[^"“”]{0,100}["“][^"“”]{1,400}["”]/g, " exemplo educativo ")
+    .replace(/\b(?:nunca|nao|never|do not|don't|no)\s+(?:envie|informe|compartilhe|digite|send|share|provide|enter|submit|comparta|introduzca)\s+(?:(?:a |o |sua |seu |your |su |any )?){0,2}(?:senha|password|contrasena|credenciais|credentials|dados de acesso|recovery phrase|seed phrase|frase de recuperacao|private keys?|verification code)\b/g, " orientação preventiva ");
+}
 export function contentSignals(value) {
-  const text = normalizeText(value);
+  const text = actionableText(value);
   const find = (rules) => [
     ...new Set(rules.map((rule) => text.match(rule)?.[0]).filter(Boolean)),
   ];
@@ -45,8 +51,17 @@ export function contentSignals(value) {
       text,
     );
   return {
+    text,
     urgency: find(urgencyRules),
     credentials: find(credentialRules),
     secretRequest,
+    paymentChange: /\b(?:nova|novo|new|updated|alterad[ao])\b[^.!?;]{0,45}\b(?:chave pix|conta bancaria|bank account|bank details|routing|iban|dados bancarios)\b/.test(text)
+      || /\b(?:substitua|altere|change|replace)\b[^.!?;]{0,60}\b(?:conta|iban|bank|pagamento|payment)\b/.test(text),
+    deliveryPayment: /\b(?:entrega|encomenda|delivery|parcel|package|envio|paquete|aduana)\b/.test(text)
+      && /\b(?:taxa|fee|pagamento|payment|pague|pay|pago|tarifa)\b/.test(text),
+    windfall: /\b(?:inheritance|next of kin|heranca|lottery|loteria|million|milhoes)\b/.test(text)
+      && /\b(?:transfer|transferring|transferencia|assistance|claim|resgatar|beneficiary|beneficiario)\b/.test(text),
+    yieldOffer: /\b(?:staking|crypto|cripto|investment|investimento)\b/.test(text)
+      && /\b\d+(?:[.,]\d+)?\s*%\s*(?:apy|ap[ry]|ao dia|daily|return|por mes)\b/.test(text),
   };
 }

@@ -376,19 +376,23 @@ function App() {
                     <dd>{result.mentions.join(", ") || "Nenhum"}</dd>
                     {!!result.pdfChecks.length && (
                       <>
-                        <dt>Inspeção estrutural de PDF</dt>
+                        <dt>Texto e links de PDF</dt>
                         <dd>
                           {result.pdfChecks.map((pdf) => (
                             <p key={pdf.filename}>
                               {pdf.filename}: {pdf.status}
                               {pdf.error
                                 ? ` — ${pdf.error}`
-                                : `; ${pdf.pages} página(s), ${pdf.links.length} link(s)`}
+                                : `; ${pdf.pages} página(s), ${pdf.links.length} link(s); ${pdf.textError || "texto extraído"}`}
                             </p>
                           ))}
                         </dd>
                       </>
                     )}
+                    {!!result.calendarChecks?.length && <>
+                      <dt>Convites de calendário</dt>
+                      <dd>{result.calendarChecks.map(c => <p key={c.filename}>{c.filename}: {c.status}{c.error ? ` — ${c.error}` : `; ${c.links.length} link(s)`}</p>)}</dd>
+                    </>}
                   </dl>
                 </details>
                 {result.notes.map((note) => (

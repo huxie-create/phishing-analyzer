@@ -1,0 +1,7 @@
+From: suporte@fabricante.example
+Subject: Action required: atualização de segurança aprovada
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>Urgent: install the software security update. A distribuição oficial desta versão usa nosso parceiro CDN, autorizado no contrato de suporte.</p><a href="https://distribuidor-autorizado.example/release">Obter versão aprovada</a>

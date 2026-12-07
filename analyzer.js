@@ -4,9 +4,11 @@ import { readHtml } from "./html-reader.js";
 import { contentSignals } from "./content-signals.js";
 import { softwareSignals } from "./software-signals.js";
 import { inspectPdf, PDF_LIMITS } from "./pdf-reader.js";
+import { inspectCalendar } from "./calendar-reader.js";
+import { domainKey } from "./software-signals.js";
 
 export { MAX_BYTES };
-export const RULES_VERSION = "1.3.0";
+export const RULES_VERSION = "2.0.0";
 const riskyExtension =
   /\.(zip|rar|exe|js|vbs|docm|html?|svg|iso|img|lnk|scr|bat|cmd|ps1|msi)$/i;
 const unique = (values) => [...new Set(values)];
@@ -41,7 +43,6 @@ export async function analyze(input, options = {}) {
       "As versões de texto simples e HTML diferem; ambas foram examinadas. A diferença sozinha não soma pontos.",
     );
   }
-  const signals = contentSignals(`${mail.subject || ""}.\n${body}`);
   const sender = mail.from?.address || "";
   const reply = mail.replyTo?.[0]?.address || "";
   const links = unique([
@@ -54,7 +55,12 @@ export async function analyze(input, options = {}) {
     (a) => a.filename || "sem nome",
   );
   const pdfChecks = [];
+  const calendarChecks = [];
   for (const attachment of mail.attachments || []) {
+    if (attachment.mimeType?.toLowerCase() === "text/calendar" || /\.ics$/i.test(attachment.filename || "")) {
+      calendarChecks.push(inspectCalendar(attachment.content, attachment.filename || "convite.ics"));
+      continue;
+    }
     if (
       attachment.mimeType?.toLowerCase() !== "application/pdf" &&
       !/\.pdf$/i.test(attachment.filename || "")
@@ -74,8 +80,15 @@ export async function analyze(input, options = {}) {
     );
   }
   links.push(...pdfChecks.flatMap((pdf) => pdf.links));
+  links.push(...calendarChecks.flatMap(item => item.links));
   if (pdfChecks.some((pdf) => pdf.status === "inspecionado"))
-    representations.push("PDF (estrutura de links)");
+    representations.push("PDF (texto e links)");
+  if (calendarChecks.some(item => item.status === "inspecionado")) representations.push("calendário ICS");
+  const signals = contentSignals([mail.subject || "", body, ...pdfChecks.map(p => p.text || ""), ...calendarChecks.map(c => c.text)].join(".\n"));
+  const navigation = [...html.navigationLinks, ...(body.match(/https?:\/\/[^\s<>"']+/gi) || []), ...pdfChecks.flatMap(p => p.links), ...calendarChecks.flatMap(c => c.links)];
+  const external = navigation.filter(value => {
+    try { return !domain(sender) || domainKey(new URL(value).hostname) !== domainKey(domain(sender)); } catch { return false; }
+  });
   const mentions = unique(
     [...body.matchAll(/^Anexo:[ \t]*([^\n]+)$/gim)].map((m) => m[1].trim()),
   );
@@ -96,27 +109,28 @@ export async function analyze(input, options = {}) {
       urgency.join(", "),
       "A urgência pode reduzir o tempo disponível para conferir uma solicitação.",
     );
-  const software = softwareSignals(body, domain(sender), [
-    ...html.navigationLinks,
-    ...(mail.text?.match(/https?:\/\/[^\s<>"']+/gi) || []),
-  ]);
-  if (urgency.length && software)
+  const claimedDomains = [...`${mail.from?.name || ""} ${mail.subject || ""}`.matchAll(/\b[\w.+-]+@([a-z0-9.-]+\.[a-z]{2,})\b/gi)].map(m => m[1]);
+  const identityMismatch = claimedDomains.some(host => domain(sender) && domainKey(host) !== domainKey(domain(sender)));
+  const software = softwareSignals(signals.text, domain(sender), navigation);
+  if (software && (identityMismatch || html.mismatches.length || software.deceptiveHost || software.securityScan))
     add(
-      "Atualização ou execução sob pressão com destino externo",
+      "Atualização ou execução com destino externo suspeito",
       `${software.action}; destinos: ${software.hosts.join(", ")}`,
-      "A mensagem pressiona a executar ou atualizar software e inclui links fora do domínio do remetente. Terceiros legítimos também podem ser usados; confirme o pedido no aplicativo ou site oficial.",
+      "O pedido de software combina destino externo com identidade divergente, endereço disfarçado ou convite para varredura de segurança. Uma CDN externa sozinha não confirma fraude.",
     );
   const pdfLinks = pdfChecks.flatMap((pdf) =>
-    pdf.largeLinks.map(
+    pdf.largeLinks.filter(link => {
+      try { return (pdf.text || "").trim().length < 60 && domainKey(new URL(link.url).hostname) !== domainKey(domain(sender)); } catch { return false; }
+    }).map(
       (link) =>
         `${pdf.filename}: página ${link.page}, área clicável de ${link.coverage}% → ${link.url}`,
     ),
   );
   if (pdfLinks.length)
     add(
-      "Grande área do PDF abre site externo",
+      "PDF com pouco texto e grande área para outro domínio",
       pdfLinks.join("; "),
-      "Um link cobre pelo menos metade da página. Isso pode transformar uma imagem ou documento em isca de navegação. É um sinal para revisão, não uma confirmação de malware; folhetos legítimos também podem usar esse formato.",
+      "A página tem pouco texto extraível e uma grande área que leva para outra organização. A combinação pede revisão; tamanho do link sozinho não soma pontos.",
       4,
     );
   const credentials = signals.credentials;
@@ -124,9 +138,9 @@ export async function analyze(input, options = {}) {
   if (html.passwordFields) credentials.push("campo de senha no HTML do e-mail");
   if (credentials.length)
     add(
-      "Termos ligados a credenciais",
+      "Pedido de credenciais ou confirmação de acesso",
       credentials.join(", "),
-      "Menções a acesso somam 2; pedido de frase de recuperação ou campo de senha no HTML soma 4. Uma orientação de segurança também pode mencionar estes termos: confira o contexto.",
+      "Um pedido de acesso merece conferência. Pedido de frase de recuperação ou formulário de senha dentro do e-mail soma 4. Menções isoladas e orientações negativas não pontuam.",
       signals.secretRequest || html.passwordFields ? 4 : 2,
     );
   if (html.mismatches.length)
@@ -135,6 +149,22 @@ export async function analyze(input, options = {}) {
       html.mismatches.join("; "),
       "O endereço escrito no link aponta para outro host. Redirecionadores legítimos também podem causar essa diferença; confirme por um canal conhecido.",
     );
+  if (credentials.length && external.length && !urgency.length && !html.passwordFields && !signals.secretRequest)
+    add("Confirmação de acesso com destino externo", "O pedido acompanha link fora da organização do remetente.", "Pedidos de acesso em serviços terceiros precisam ser confirmados por outro canal.");
+  if (!sender && reply && credentials.length)
+    add("Pedido de acesso sem remetente válido", `Resposta indicada: ${reply}`, "A mensagem pede confirmação de identidade, mas não fornece um endereço de origem válido.");
+  if (signals.paymentChange)
+    add("Mudança de destino de pagamento", "Solicitação de nova conta bancária, chave PIX ou dados para transferência.", "Até uma conta de fornecedor autenticada pode estar comprometida. Confirme a alteração por telefone conhecido.", 4);
+  if (signals.deliveryPayment && external.length)
+    add("Cobrança de entrega com destino externo", "Taxa ou pagamento para entrega acompanha um link de outra organização.", "Pode ser uma cobrança falsa. Consulte o pedido pelo aplicativo ou site que você já utiliza.", 4);
+  if (signals.windfall)
+    add("Proposta de transferência de fortuna ou prêmio", "Herança, prêmio ou valor milionário associado a resgate ou transferência.", "Esse contexto aparece em fraudes de adiantamento. A regra indica revisão, não comprova a origem do dinheiro.", 4);
+  if (signals.yieldOffer && external.length)
+    add("Oferta de rendimento com destino externo", "Oferta de investimento com retorno percentual e navegação externa.", "Confirme a oferta com a instituição. Publicidade legítima também pode apresentar esse padrão.", 4);
+  if (/\b(?:resgat(?:e|ar)|redeem)\b/.test(signals.text) && /\b(?:pontos|points|milhas|miles)\b/.test(signals.text) && external.length)
+    add("Resgate de pontos com destino externo", "Solicitação de resgate acompanha link fora da organização do remetente.", "Confira os benefícios no aplicativo conhecido. Com urgência, essa combinação merece revisão.");
+  if (/\b(?:unusual sign.in|new device|report the user|acesso desconhecido)\b/.test(signals.text) && domain(reply) && domain(sender) && domainKey(domain(reply)) !== domainKey(domain(sender)))
+    add("Alerta de acesso encaminha resposta a outra organização", "A mensagem relata acesso suspeito e direciona a resposta a um domínio diferente.", "Confirme o alerta no aplicativo da conta; respostas por e-mail podem levar a um atendimento falso.");
 
   // Apenas interpreta resultados declarados. Não verifica DNS nem assinaturas.
   const authHeaders = (mail.headers || []).filter(
@@ -150,14 +180,14 @@ export async function analyze(input, options = {}) {
   for (const key of Object.keys(auth)) auth[key] = unique(auth[key]);
   const authSignals = Object.entries(auth).flatMap(([key, values]) =>
     values
-      .filter((v) => v === "fail" || (key === "dkim" && v === "none"))
+      .filter((v) => v === "fail")
       .map((v) => `${key}=${v}`),
   );
   if (authSignals.length)
     add(
       "Autenticação declarada merece atenção",
       authSignals.join(", "),
-      "“fail” informa uma falha; “dkim=none” informa ausência de assinatura. O cabeçalho fornecido pode ser forjado e não é validado aqui.",
+      "“fail” declara uma falha. Ausência de assinatura não é falha. O cabeçalho fornecido pode ser forjado e não é validado aqui.",
     );
   const suspicious = unique(
     [...attachments, ...mentions].filter((a) => riskyExtension.test(a)),
@@ -176,16 +206,20 @@ export async function analyze(input, options = {}) {
     );
   if (pdfChecks.length)
     notes.push(
-      "A inspeção de PDF se limita a links e áreas clicáveis. Confira o estado de cada arquivo nos dados extraídos. Texto, imagens, QR codes e outras ações não são analisados.",
+      "PDFs: texto extraível, links e áreas clicáveis são examinados. Imagens, QR codes e ações não são interpretados ou executados. Veja as limitações de cada arquivo.",
     );
-  if (attachments.length > pdfChecks.length)
-    notes.push("O conteúdo de anexos que não são PDF não foi examinado.");
+  if (attachments.length > pdfChecks.length + calendarChecks.length)
+    notes.push("O conteúdo de anexos que não são PDF ou ICS não foi examinado.");
   const missing = [];
-  missing.push(
-    ...pdfChecks
-      .filter((pdf) => pdf.status !== "inspecionado")
-      .map((pdf) => `${pdf.filename}: ${pdf.error}`),
-  );
+  // Não soma duas vezes o mesmo texto nas alternativas MIME para medir cobertura.
+  const readableLength = Math.max(...[mail.text || "", html.text].map(text => text.replace(/https?:\/\/[^\s<>]+/gi, "").replace(/\s/g, "").length));
+  const sparseImage = html.images > 0 && readableLength < 140;
+  const coverage = [
+    ...pdfChecks.filter(p => p.status !== "inspecionado" || p.textError).map(p => `${p.filename}: ${p.error || p.textError}`),
+    ...calendarChecks.filter(c => c.status !== "inspecionado").map(c => `${c.filename}: ${c.error}`),
+    ...(sparseImage ? ["Mensagem com imagens e pouco texto: o conteúdo visual não foi lido"] : []),
+  ];
+  missing.push(...coverage);
   if (!sender) missing.push("Remetente ausente ou inválido");
   if (!authHeaders.length) missing.push("Sem Authentication-Results");
   else {
@@ -200,7 +234,7 @@ export async function analyze(input, options = {}) {
     score,
     rawScore,
     classification:
-      score < 3 && pdfChecks.some((pdf) => pdf.status !== "inspecionado")
+      score < 3 && coverage.length > 0
         ? "INCONCLUSIVO"
         : classify(score),
     sender,
@@ -209,6 +243,7 @@ export async function analyze(input, options = {}) {
     links: unique(links),
     attachments,
     pdfChecks,
+    calendarChecks,
     mentions,
     evidence,
     auth,

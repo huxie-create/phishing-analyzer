@@ -1,7 +1,7 @@
 import { getDomain } from "tldts";
 import { normalizeText } from "./content-signals.js";
 
-const domainKey = (host) =>
+export const domainKey = (host) =>
   getDomain(host, { allowPrivateDomains: true }) || host.toLowerCase();
 
 // Combina uma ordem de executar/atualizar software com destinos de outra organização.
@@ -9,7 +9,7 @@ const domainKey = (host) =>
 export function softwareSignals(body, senderDomain, navigationLinks) {
   const text = normalizeText(body);
   const action = text.match(
-    /\b(?:download|install|update|run|baixe|instale|atualize|execute)\b[^.!?]{0,100}\b(?:app|application|software|firmware|browser|extension|webscan|scan|security update|aplicativo|programa|navegador|extensao|atualizacao)\b/,
+    /\b(?:download|install|update|upgrade|run|use|baixe|instale|atualize|execute)\b[^.!?]{0,100}\b(?:app|application|software|firmware|browser|extension|webscan|scan|security update|version checker|aplicativo|programa|navegador|extensao|atualizacao)\b/,
   )?.[0];
   if (!action || !senderDomain) return null;
   const external = new Set();
@@ -25,5 +25,9 @@ export function softwareSignals(body, senderDomain, navigationLinks) {
       /* Um endereço inválido não é usado na comparação. */
     }
   }
-  return external.size ? { action, hosts: [...external] } : null;
+  return external.size ? {
+    action, hosts: [...external],
+    deceptiveHost: [...external].some(host => host.includes(senderDomain + ".")),
+    securityScan: /\b(?:webscan|security scan|scan (?:your |the )?(?:device|computer|browser))\b/.test(text),
+  } : null;
 }

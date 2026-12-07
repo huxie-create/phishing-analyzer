@@ -19,7 +19,7 @@ Arquivos `.eml` são analisados pelos bytes originais, respeitando o charset dec
 
 ## Rodar localmente
 
-Requisitos: Node.js 22.12+ e npm. Não precisa de banco de dados, conta ou chave de API.
+Requisitos: Node.js 22.13+ ou 24+ e npm. Não precisa de banco de dados, conta ou chave de API.
 
 ```sh
 npm ci
@@ -42,19 +42,22 @@ Cada categoria soma pontos uma única vez. As regras continuam didáticas e a so
 | --- | --- | --- |
 | Domínios divergentes | Diferença entre From e Reply-To | 2 |
 | Urgência | Pressão em português/inglês, prazos e ameaça de bloqueio | 2 |
-| Credenciais | Menções a senha, verificação de conta ou código MFA | 2 |
+| Credenciais | Pedidos de senha, confirmação de acesso ou código MFA; citações educativas delimitadas e orientações negativas são desconsideradas | 2 |
 | Pedido de segredo | Pedido de frase de recuperação ou campo de senha no HTML; substitui os 2 da categoria de credenciais | 4 |
 | URL divergente | URL escrita no link e destino com hosts diferentes | 2 |
-| Autenticação declarada | spf=fail, dkim=fail, dkim=none ou dmarc=fail | 2 |
+| Autenticação declarada | spf=fail, dkim=fail ou dmarc=fail; ausência de assinatura não soma | 2 |
 | Arquivos | Extensões executáveis, compactados, HTML, SVG, imagens de disco e atalhos em anexos ou menções Anexo: | 2 |
-| Atualização externa sob pressão | Pedido de instalar/executar software, sinal de urgência e link fora do domínio registrável do remetente | 2 |
-| Área clicável de PDF | Link HTTP(S) cobrindo pelo menos 50% da página visível | 4 |
+| Atualização externa | Pedido de software com destino externo e identidade divergente, host disfarçado ou varredura de segurança | 2 |
+| PDF como isca visual | Menos de 60 caracteres extraíveis e link cobrindo pelo menos 50% da página para outra organização | 4 |
+| Pagamento e investimento | Mudança de conta/PIX; taxa de entrega ou rendimento percentual com destino externo; herança/prêmio com transferência | 4 por categoria |
+| Acesso externo | Confirmação de acesso com destino externo sem urgência, ou pedido sem remetente válido | 2 por categoria |
+| Outros pedidos | Resgate de pontos com destino externo; alerta de acesso direcionando resposta a outra organização | 2 por categoria |
 
 Classificação: 0–2 pontos = baixo; 3–5 = médio; 6–10 = alto. A pontuação é uma regra didática, **não uma probabilidade de phishing**.
 
-Se algum PDF não puder ser examinado e a pontuação for menor que 3, o resultado é **INCONCLUSIVO**. Evidências de risco encontradas continuam visíveis; a limitação é explicada.
+Se PDF/ICS não puder ser lido, o PDF tiver menos de 20 caracteres extraíveis ou a mensagem tiver imagens com menos de 140 caracteres úteis no corpo, o resultado com menos de 3 pontos é **INCONCLUSIVO**. Isso também pode acontecer com mensagens legítimas: é falta de cobertura, não evidência de fraude.
 
-Links são extraídos para inspeção; sua simples presença não soma pontos. A comparação de URL só é feita quando o texto do link é uma URL explícita. Um link “Ler notícia” para um rastreador não aciona essa regra. Anexos MIME e nomes apenas mencionados no texto são apresentados separadamente.
+Links são extraídos para inspeção; sua simples presença não soma pontos. A comparação aceita URL exibida com ou sem esquema HTTP(S). Um link “Ler notícia” para um rastreador não aciona essa regra. Anexos MIME e nomes apenas mencionados no texto são apresentados separadamente.
 
 ## Privacidade e limites
 
@@ -65,9 +68,9 @@ Links são extraídos para inspeção; sua simples presença não soma pontos. A
 - A aplicação **não valida SPF, DKIM ou DMARC**: interpreta valores declarados no arquivo. Eles podem ser forjados; `dkim=none` significa ausência de assinatura, não uma assinatura inválida.
 - Não há consulta de reputação, DNS, antivírus ou investigação de infraestrutura.
 - Baixo risco não garante segurança. Ausência de cabeçalhos é sinalizada como análise parcial.
-- Regras por palavras geram falsos positivos e negativos. “Não compartilhe sua senha”, por exemplo, aciona a regra de credenciais.
+- As regras avaliam alguns contextos em português, inglês e espanhol, mas ainda geram falsos positivos e negativos. Não compreendem linguagem como um analista humano.
 - A normalização cobre entidades HTML, alguns caracteres invisíveis, acentos e largura cheia. Não cobre todo idioma, homóglifo, CSS, imagem ou QR code. URLs exibidas diferentes também podem ser redirecionamentos legítimos.
-- PDFs recebem inspeção estrutural de anotações de links, com até 1 MiB por arquivo, 40 páginas, 1000 anotações e 3 PDFs por e-mail. Links não são abertos e ações não são executadas. Não há OCR, leitura de texto/imagens, inspeção de JavaScript ou antivírus. PDFs protegidos/ilegíveis ficam como não analisados; outros tipos de anexo continuam sem exame interno.
+- PDFs recebem extração de texto pelo PDF.js e inspeção de links pelo pdf-lib, com até 1 MiB por arquivo, 40 páginas, 200 mil caracteres, 1000 anotações e 3 PDFs por e-mail. Não há OCR, leitura de imagens, execução de JavaScript ou antivírus. Convites ICS UTF-8 têm campos SUMMARY, DESCRIPTION, LOCATION e URL lidos, até 256 KiB por arquivo. Outros tipos de anexo continuam sem exame interno.
 - Um folheto legítimo pode ter grande área clicável. Uma atualização legítima pode usar hospedagem ou rastreamento de terceiros. As regras novas também podem gerar falsos positivos: geram revisão, não uma afirmação de fraude.
 - A comparação de domínios usa a Public Suffix List, incluindo sufixos privados. Não valida a identidade real do remetente nem a propriedade dos destinos.
 - A extensão `.zip` sozinha não prova malware. Esta ferramenta não substitui investigação profissional.
@@ -84,6 +87,8 @@ html-reader.js         Extração de texto e URLs do HTML
 content-signals.js     Expressões e normalização dos termos
 software-signals.js    Pedidos de software e domínios dos destinos
 pdf-reader.js          Links e áreas clicáveis dos PDFs
+pdf-text.js            Extração de texto do PDF em worker
+calendar-reader.js     Campos textuais dos convites ICS
 analysis-worker.js     Execução da análise fora da interface
 worker-client.js       Cancelamento e limite de tempo
 samples.js             Duas mensagens fictícias
@@ -94,7 +99,7 @@ index.html             Entrada da página
 package.json           Comandos e dependências
 ```
 
-Os comentários no código resumem cada função. Os 57 testes automatizados da versão web cobrem as regras, MIME/HTML, relatório, cancelamento, entradas malformadas, os 12 casos sintéticos e controles adicionais de PDFs e atualizações legítimas. A versão Python mantém seus 7 testes.
+Os comentários no código resumem cada função. Os testes automatizados cobrem regras, MIME/HTML, relatório, cancelamento, entradas malformadas e regressões de contexto, PDFs e calendários. A versão Python mantém seus 7 testes.
 
 O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs, anexos MIME, nomes citados no corpo, informações ausentes e versão das regras. Links ficam desarmados no Markdown exportado.
 

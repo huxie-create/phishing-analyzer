@@ -1,0 +1,8 @@
+From: avisos@empresa.example
+Reply-To: fila@central-parceira.example
+Subject: Seu chamado foi recebido
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Recebemos o relato sobre a impressora. A central parceira continuará o atendimento por este endereço de resposta.

