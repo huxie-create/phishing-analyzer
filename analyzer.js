@@ -8,7 +8,7 @@ import { inspectCalendar } from "./calendar-reader.js";
 import { domainKey } from "./software-signals.js";
 
 export { MAX_BYTES };
-export const RULES_VERSION = "2.0.0";
+export const RULES_VERSION = "2.1.0";
 const riskyExtension =
   /\.(zip|rar|exe|js|vbs|docm|html?|svg|iso|img|lnk|scr|bat|cmd|ps1|msi)$/i;
 const unique = (values) => [...new Set(values)];
@@ -155,12 +155,20 @@ export async function analyze(input, options = {}) {
     add("Pedido de acesso sem remetente válido", `Resposta indicada: ${reply}`, "A mensagem pede confirmação de identidade, mas não fornece um endereço de origem válido.");
   if (signals.paymentChange)
     add("Mudança de destino de pagamento", "Solicitação de nova conta bancária, chave PIX ou dados para transferência.", "Até uma conta de fornecedor autenticada pode estar comprometida. Confirme a alteração por telefone conhecido.", 4);
+  if (signals.giftCardRequest)
+    add("Compra de cartões-presente com envio dos códigos", signals.giftCardRequest, "O código permite resgatar o saldo. Pedidos por e-mail em nome de uma chefia devem ser confirmados por um canal conhecido.", 4);
+  if (signals.mailboxConsent)
+    add("Pedido de acesso amplo e persistente à caixa postal", signals.mailboxConsent, "Um aplicativo pode obter acesso aos e-mails sem pedir a senha. Confirme o aplicativo e a necessidade dessas permissões; integrações legítimas também podem solicitá-las.", 4);
+  if (signals.extortion)
+    add("Ameaça de exposição acompanhada de cobrança", signals.extortion, "A mensagem combina ameaça de divulgação de conteúdo privado com exigência de pagamento. Isso não comprova que o remetente tenha invadido o dispositivo.", 4);
   if (signals.deliveryPayment && external.length)
     add("Cobrança de entrega com destino externo", "Taxa ou pagamento para entrega acompanha um link de outra organização.", "Pode ser uma cobrança falsa. Consulte o pedido pelo aplicativo ou site que você já utiliza.", 4);
   if (signals.windfall)
     add("Proposta de transferência de fortuna ou prêmio", "Herança, prêmio ou valor milionário associado a resgate ou transferência.", "Esse contexto aparece em fraudes de adiantamento. A regra indica revisão, não comprova a origem do dinheiro.", 4);
   if (signals.yieldOffer && external.length)
     add("Oferta de rendimento com destino externo", "Oferta de investimento com retorno percentual e navegação externa.", "Confirme a oferta com a instituição. Publicidade legítima também pode apresentar esse padrão.", 4);
+  if (signals.accountIncident && external.length)
+    add("Alerta de acesso com destino externo", "O relato de acesso à conta acompanha navegação para outra organização.", "Abra o aplicativo da conta por um caminho conhecido para conferir. Serviços legítimos podem usar intermediários; o sinal isolado soma apenas 2 pontos.");
   if (/\b(?:resgat(?:e|ar)|redeem)\b/.test(signals.text) && /\b(?:pontos|points|milhas|miles)\b/.test(signals.text) && external.length)
     add("Resgate de pontos com destino externo", "Solicitação de resgate acompanha link fora da organização do remetente.", "Confira os benefícios no aplicativo conhecido. Com urgência, essa combinação merece revisão.");
   if (/\b(?:unusual sign.in|new device|report the user|acesso desconhecido)\b/.test(signals.text) && domain(reply) && domain(sender) && domainKey(domain(reply)) !== domainKey(domain(sender)))

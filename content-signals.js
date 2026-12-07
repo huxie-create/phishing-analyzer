@@ -1,7 +1,9 @@
+import { intentSignals } from "./intent-signals.js";
 // Normaliza a escrita para procurar termos, sem alterar as evidências originais.
 export function normalizeText(value) {
   return value
     .normalize("NFKC")
+    .replace(/[\u2010-\u2015]/g, "-")
     .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -46,21 +48,16 @@ export function contentSignals(value) {
   ];
   // Pedir o segredo de recuperação da carteira é mais forte que citar uma senha.
   // A expressão não atravessa frases: uma recomendação “never share” não é um pedido.
-  const secretRequest =
-    /\b(?:enter|provide|submit|send|need|informe|envie|digite)\b[^.!?;]{0,90}\b(?:recovery phrase|seed phrase|frase de recuperacao)\b/.test(
-      text,
-    );
+  const intents = intentSignals(text);
   return {
     text,
     urgency: find(urgencyRules),
     credentials: find(credentialRules),
-    secretRequest,
+    ...intents,
     paymentChange: /\b(?:nova|novo|new|updated|alterad[ao])\b[^.!?;]{0,45}\b(?:chave pix|conta bancaria|bank account|bank details|routing|iban|dados bancarios)\b/.test(text)
       || /\b(?:substitua|altere|change|replace)\b[^.!?;]{0,60}\b(?:conta|iban|bank|pagamento|payment)\b/.test(text),
-    deliveryPayment: /\b(?:entrega|encomenda|delivery|parcel|package|envio|paquete|aduana)\b/.test(text)
-      && /\b(?:taxa|fee|pagamento|payment|pague|pay|pago|tarifa)\b/.test(text),
-    windfall: /\b(?:inheritance|next of kin|heranca|lottery|loteria|million|milhoes)\b/.test(text)
-      && /\b(?:transfer|transferring|transferencia|assistance|claim|resgatar|beneficiary|beneficiario)\b/.test(text),
+    windfall: intents.abandonedFortune || (/\b(?:inheritance|next of kin|heranca|lottery|loteria|million|milhoes)\b/.test(text)
+      && /\b(?:transfer|transferring|transferencia|assistance|claim|resgatar|beneficiary|beneficiario)\b/.test(text)),
     yieldOffer: /\b(?:staking|crypto|cripto|investment|investimento)\b/.test(text)
       && /\b\d+(?:[.,]\d+)?\s*%\s*(?:apy|ap[ry]|ao dia|daily|return|por mes)\b/.test(text),
   };

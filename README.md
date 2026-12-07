@@ -52,6 +52,12 @@ Cada categoria soma pontos uma única vez. As regras continuam didáticas e a so
 | Pagamento e investimento | Mudança de conta/PIX; taxa de entrega ou rendimento percentual com destino externo; herança/prêmio com transferência | 4 por categoria |
 | Acesso externo | Confirmação de acesso com destino externo sem urgência, ou pedido sem remetente válido | 2 por categoria |
 | Outros pedidos | Resgate de pontos com destino externo; alerta de acesso direcionando resposta a outra organização | 2 por categoria |
+| Cartões-presente | Pedido de compra combinado ao envio dos códigos de resgate | 4 |
+| Consentimento de aplicativo | Pedido de autorização para ler mensagens e manter acesso à caixa postal | 4 |
+| Extorsão | Ameaça de exposição de material privado acompanhada de cobrança | 4 |
+| Alerta de acesso externo | Relato de novo acesso à conta com link para outra organização | 2 |
+
+Na versão 2.1, a cobrança de entrega exige pedido de pagamento ou taxa pendente; recibos e avisos de rastreamento sozinhos não acionam a regra. Pedidos de recuperação também reconhecem frases de 12/24 palavras e mnemônicas. As evidências são pedidos encontrados no texto, não uma confirmação de identidade, invasão ou fraude.
 
 Classificação: 0–2 pontos = baixo; 3–5 = médio; 6–10 = alto. A pontuação é uma regra didática, **não uma probabilidade de phishing**.
 
@@ -85,6 +91,7 @@ report.js              Relatório Markdown
 email-input.js         Entrada de texto, cabeçalhos e bytes de EML
 html-reader.js         Extração de texto e URLs do HTML
 content-signals.js     Expressões e normalização dos termos
+intent-signals.js      Pedidos sensíveis, cobrança, permissões e ameaças
 software-signals.js    Pedidos de software e domínios dos destinos
 pdf-reader.js          Links e áreas clicáveis dos PDFs
 pdf-text.js            Extração de texto do PDF em worker
@@ -106,6 +113,8 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 ## Avaliação com 20 mensagens
 
 ### Rodada nova da versão 2.0 — 07/12/2026
+
+Este é um resultado histórico, anterior às correções 2.1. Os seis falsos negativos e o falso alarme abaixo agora fazem parte dos casos de regressão. Para reproduzir especificamente a versão 2.0, use o commit `2dae190` em um checkout separado; o avaliador rejeita regras diferentes das registradas.
 
 Regras congeladas no commit `2532683` antes da seleção final e da primeira pontuação. Foram usados 8 e-mails reais inéditos no projeto, 6 ataques fictícios e 6 controles legítimos fictícios. Nenhuma regra foi ajustada depois de ver estes resultados.
 
