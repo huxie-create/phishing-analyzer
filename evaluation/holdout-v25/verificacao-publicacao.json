@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-07T18:13:26.759Z",
+  "url": "https://phishing-analyzer-alpha.vercel.app",
+  "deployedCommit": "7b774b70ee7491225dab41b773198bf6596de8c3",
+  "immutableUrl": "https://phishing-analyzer-521lra6ov-hugo1-09ed.vercel.app",
+  "deployment": "dpl_9znS6mVjyWckbn8t7zK3fiGPpefK",
+  "engineCommit": "5397e27d1cb4c80dec2d11d1f1b6d1fa1215ce7d",
+  "assets": [
+    {
+      "file": "index.html",
+      "bytes": 909,
+      "sha256": "7b212d49b3518ecb238c3b87466ae54923e0ecf5138270de1fdde84afbb2b611",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/analysis-worker-B1A1Nu2a.js",
+      "bytes": 450342,
+      "sha256": "aec7dbcbe0f38e3b71133be582dde71a37e3fb1e1c4e6002993167a3dd9f2807",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/dommatrix-BeJvrYi3.js",
+      "bytes": 7561,
+      "sha256": "198443bb890324c9366eb9529c6d2708debcc38234421741770c746114966408",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/es-Bk9g3l3c.js",
+      "bytes": 421475,
+      "sha256": "a1da759527c2df2d38edc8df17e747189503a2a0cfcf0bacb4e9b69eaae728ea",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/index-aMKuXpdI.js",
+      "bytes": 233714,
+      "sha256": "ac4bfecdd6355af187ea6e8d2a3c816b41f02edcee1b2e3363635cd342113839",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/index-Dukm4LLq.css",
+      "bytes": 7498,
+      "sha256": "21b38e072ce6f94381b19643c13c59347142c50a019ac16fe5a330ee9b228b2b",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/pdf-DoKNUIu2.js",
+      "bytes": 503870,
+      "sha256": "49bc1a9fb4780849ffdd3ff0612cfc6b293e8c946b2fd58915e175ef78ebf9b6",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/pdf.worker-CHsg3-Hi.js",
+      "bytes": 1251057,
+      "sha256": "8b4aa2129332a61fca4c0b1b181bc23151edd2bd3afad651999b6e5fa6e889e7",
+      "matchesBuild": true
+    }
+  ],
+  "gitFixtureHashesVerified": true,
+  "gitProtocolHashVerified": true,
+  "frozenEngineUnchanged": true
+}

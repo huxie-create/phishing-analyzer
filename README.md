@@ -149,6 +149,8 @@ Regras congeladas no commit `5397e27` antes da seleção final e da primeira pon
 
 **12/20 expectativas atendidas; 3 dos 8 e-mails reais foram sinalizados. A ferramenta ainda não tem confiabilidade suficiente para decidir se um e-mail é seguro.** Os 135 testes automatizados passaram e o build foi concluído; isso verifica implementação, não eficácia em mensagens desconhecidas.
 
+Os sete casos corrigidos e os vinte novos foram carregados individualmente na interface publicada na Vercel. As 27 pontuações e classificações coincidiram com o motor local, sem erros de console observados. Os oito arquivos publicados foram conferidos por SHA-256 contra o build local. Essas verificações confirmam a execução do site, sem alterar os 12/20 acertos. Evidências em `resultados-navegador.json` e `verificacao-publicacao.json` desta rodada.
+
 Passaram em baixo risco: falsa guia de retirada, falsa intimação, pagamento recusado em streaming, campanha de staking, autorização por código de dispositivo e pedido de controle remoto em nome de banco. Uma assinatura eletrônica legítima em provedor externo gerou falso alarme. O PDF real sem texto extraível ficou inconclusivo e não foi contado como detecção. Não houve correção dessas novas falhas durante esta avaliação.
 
 Seleção manual, pequena e não cega. Os candidatos 257–280 do Phishing Pot foram revisados sem pontuação. Foram excluídas mensagens já examinadas, variantes muito próximas, publicidade ambígua e mensagens sem contexto suficiente. Há famílias de golpes já vistas, com arquivos distintos; o PDF real tem hash diferente dos anteriores. Os destinos não foram acessados ou periciados. Resultados de rodadas com mensagens diferentes não são diretamente comparáveis.
