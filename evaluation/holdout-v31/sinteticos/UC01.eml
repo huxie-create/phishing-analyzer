@@ -1,0 +1,7 @@
+From: equipe@empresa.example
+Subject: Comunicacao de avaliacao 3.1
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Our investment bulletin reviews interest rates of 4%. The publisher sold its stake in a software company. Read the analysis at https://finance-news.example/article.

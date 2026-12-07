@@ -117,6 +117,7 @@ intent-signals.js      Pedidos sensíveis, cobrança, permissões e ameaças
 request-signals.js     Combinações de ação, objeto e contexto da solicitação
 software-signals.js    Pedidos de software e domínios dos destinos
 linked-actions.js      Relação entre instruções, links e destinos
+financial-context.js   Propostas financeiras e verificação coercitiva
 assessment.js          Orientação de triagem e limites da análise
 pdf-reader.js          Links e áreas clicáveis dos PDFs
 pdf-text.js            Extração de texto do PDF em worker
@@ -135,11 +136,45 @@ Os comentários no código resumem cada função. Os testes automatizados cobrem
 
 O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs, anexos MIME, nomes citados no corpo, informações ausentes e versão das regras. Links ficam desarmados no Markdown exportado.
 
-## Avaliação com 20 mensagens
+## Avaliações e limitações
 
 A versão 3 amplia a avaliação para 100 inéditos, incluindo controles legítimos reais. O histórico de vinte mensagens por rodada é mantido abaixo. Inconclusivos continuam separados de acertos e de detecções.
 
-### Validação da versão 3.0 — 07/12/2026
+### Rodada nova da versão 3.1 — 07/12/2026
+
+Os oito ataques não sinalizados e os três falsos alarmes da versão 3.0 foram corrigidos. As regras distinguem códigos promocionais de códigos de acesso e participação societária de instruções de investimento. Também deixam de combinar transferência de arquivos com quantidades monetárias em seções distantes. Novos sinais cobrem liberação de fundos abandonados, doação a destinatário aleatório, custódia por porcentagem, personificação de herdeiro, indenização com coleta de dados, saldo cripto com credenciais fornecidas e KYC coercitivo com destino externo. Não há lista de remetentes, URLs ou hashes para aprovar/reprovar mensagens.
+
+Na regressão dos **260 casos conhecidos**, houve **144 ataques sinalizados, 109 legítimos sem alerta e 7 inconclusivos**: 253 expectativas atendidas, sem falsos alarmes ou ataques não sinalizados entre os conclusivos. Esse conjunto foi usado no desenvolvimento. Os **157 testes de implementação passaram**.
+
+O motor foi congelado em `db9b1cd` antes de selecionar e pontuar outros **20 e-mails inéditos**. As versões 3.0 e 3.1 foram comparadas nos mesmos arquivos; regras, limiar e rótulos foram preservados depois dos resultados.
+
+| Grupo novo | Versão 3.0 | Versão 3.1 |
+| --- | --- | --- |
+| 8 ataques reais | 4 sinalizados, 3 não sinalizados, 1 inconclusivo | 3 sinalizados, 4 não sinalizados, 1 inconclusivo |
+| 6 legítimos reais | 6 sem alerta | 6 sem alerta |
+| 3 ataques fictícios | 3 sinalizados | 3 sinalizados |
+| 3 legítimos fictícios | 1 sem alerta, 2 falsos alarmes | 2 sem alerta, 1 falso alarme |
+
+**Ambas tiveram 14/20 acertos; a rodada não demonstrou ganho de eficácia.** A redução de um falso alarme veio acompanhada de um ataque sinalizado a menos. Na versão atual ficaram quatro falsos negativos (UR01, UR02, UR03 e UR07), um ataque inconclusivo (UR04) e um falso alarme (UC02). A coleta não atende ao mínimo predefinido de 20 ataques reais e 50 legítimos reais e também falha nos critérios de detecção, falsos alarmes e cobertura. Não anunciar confiabilidade geral nem usar resultados como autorização para abrir links ou anexos.
+
+UR01 pede upgrade de carteira sob ameaça de perda; UR02 usa uma falsa renovação para induzir ligação; UR03 propõe contratos superfaturados; UR07 anuncia distribuição de tokens. UR04 é uma isca visual sem texto suficiente. UC02 pressupõe um parceiro legítimo de KYC, mas combina restrição e destino externo: a regra não consegue verificar a parceria. A declaração de aprovação pelo próprio e-mail não deve servir como exceção automática.
+
+Foram revisados candidatos públicos Phishing Pot 361–384, escolhendo oito famílias e excluindo duplicatas próximas e publicidade ambígua sem pontuar. Os controles reais são três `easy_ham` e três `hard_ham`, escolhidos por hash com semente fixa e excluindo arquivos anteriores; são históricos, não representam tráfego atual. Os seis fictícios foram criados por quem conhece as regras. A deduplicação por SHA-256 não elimina repetição de famílias. Nenhum link das mensagens foi aberto, nem conteúdo executado. E-mails reais não são republicados no repositório; suas fontes e hashes estão no [protocolo](evaluation/holdout-v31/protocolo.json).
+
+Reprodução da rodada atual (Python 3 somente para ler o acervo TAR/BZip2):
+
+```sh
+npm ci
+npm test
+node evaluation/holdout-v31/run.mjs --download
+npm run test:reliability
+```
+
+O último comando retorna código 1 devido à reprovação de eficácia e ao tamanho insuficiente da amostra. Os [resultados por mensagem e comparação](evaluation/holdout-v31/comparacao-20.json) e a [regressão dos 260 conhecidos](evaluation/holdout-v31/regressao-260.json) preservam falhas e inconclusivos. Tudo continua no navegador, sem IA remota, reputação externa ou envio da mensagem para análise.
+
+### Validação histórica da versão 3.0 — 07/12/2026
+
+Para reproduzir esta rodada histórica, use o commit `61cd41f` em checkout separado.
 
 Tudo permanece no navegador, sem API de IA, upload para análise, reputação remota ou execução de conteúdo. O resultado distingue evidência de risco, ausência de sinais e análise incompleta; a mensagem de ação e os limites aparecem antes dos detalhes. Anexos sem inspeção, esquemas de link não suportados e caracteres ilegíveis passam a indicar falta de cobertura. Isso não é contado como detecção de phishing.
 

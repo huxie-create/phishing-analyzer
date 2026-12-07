@@ -1,0 +1,7 @@
+From: equipe@empresa.example
+Subject: Comunicacao de avaliacao 3.1
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Enter promo code DEVCLASS for a discount on the programming course. Submit source code through the classroom repository after the first lesson. https://classroom.example/course

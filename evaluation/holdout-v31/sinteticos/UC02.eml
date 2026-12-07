@@ -1,0 +1,7 @@
+From: equipe@empresa.example
+Subject: Comunicacao de avaliacao 3.1
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+KYC verification is required to continue using the regulated account. The account will be restricted until verification is complete. In the onboarding process you requested, verify your identity through our contracted partner at https://identity-partner.example/check. Use the app you already have to confirm the partner before proceeding.

@@ -1,0 +1,7 @@
+From: equipe@empresa.example
+Subject: Comunicacao de avaliacao 3.1
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+O autenticador vai mostrar uma notificação de acesso que você não iniciou. Aprove a solicitação para que o suporte finalize a auditoria da caixa postal.

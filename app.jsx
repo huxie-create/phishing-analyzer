@@ -442,14 +442,15 @@ function App() {
           </div>
         </section>
         <details className="validation">
-          <summary>O que os testes mostram — versão 3.0</summary>
+          <summary>O que os testes mostram — versão 3.1</summary>
           <p>A versão atual não atingiu o critério mínimo definido para detecção de ataques reais. Nenhum resultado certifica segurança.</p>
           <ul>
-            <li>20 ataques reais novos: 11 sinalizados, 8 não sinalizados e 1 inconclusivo.</li>
-            <li>50 legítimos reais: 46 sem alerta, 3 falsos alarmes e 1 inconclusivo.</li>
-            <li>30 exemplos fictícios novos: 15 ataques sinalizados e 15 legítimos sem alerta.</li>
+            <li>8 ataques reais novos: 3 sinalizados, 4 não sinalizados e 1 inconclusivo.</li>
+            <li>6 legítimos reais novos: todos sem alerta.</li>
+            <li>6 exemplos fictícios novos: 3 ataques sinalizados, 2 legítimos sem alerta e 1 falso alarme.</li>
           </ul>
-          <p>Seleção pequena, com ataques escolhidos manualmente e controles reais históricos. Os exemplos fictícios foram criados por quem conhece as regras. Os critérios foram definidos antes da avaliação. Resultados preservados no GitHub.</p>
+          <p>Os 8 ataques e os 3 falsos alarmes anteriores foram corrigidos. Nos 20 inéditos, houve 14 resultados corretos, igual à versão anterior: um falso alarme a menos, mas um ataque sinalizado a menos. Corrigir exemplos conhecidos não comprova eficácia em mensagens novas.</p>
+          <p>Seleção pequena, com ataques escolhidos manualmente e controles reais históricos. Os exemplos fictícios foram criados por quem conhece as regras. Vinte mensagens não atendem ao tamanho mínimo da avaliação de confiabilidade. Regras congeladas antes da pontuação; resultados preservados no GitHub.</p>
         </details>
         <footer>
           <span>Phishing Analyzer · Projeto educacional</span>

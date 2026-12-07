@@ -1,0 +1,7 @@
+From: equipe@empresa.example
+Subject: Comunicacao de avaliacao 3.1
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>Uma mensagem de voz foi deixada no ramal. Abra a transcrição:</p><form action="https://audio-transcript.example/session"><input name="user"><input type="password" name="secret"><button>Ouvir mensagem</button></form>

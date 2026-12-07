@@ -1,0 +1,790 @@
+{
+  "date": "2026-12-07T19:35:59.372Z",
+  "engineCommit": "db9b1cda887c9e91a51c84de731036dca52cad6f",
+  "rulesVersion": "3.1.0",
+  "protocolSHA256": "d5efea8b89b8051d6c486a73880a668e6df8fb565a4aace984ccf4e1166b482d",
+  "before": {
+    "counts": {
+      "falso negativo": 3,
+      "inconclusivo": 1,
+      "verdadeiro positivo": 7,
+      "verdadeiro negativo": 7,
+      "falso positivo": 2
+    },
+    "groups": {
+      "phishing real": {
+        "total": 8,
+        "counts": {
+          "falso negativo": 3,
+          "inconclusivo": 1,
+          "verdadeiro positivo": 4
+        },
+        "coverage": 0.875,
+        "recall": 0.5,
+        "falsePositiveRate": null,
+        "interval95": [
+          0.2152,
+          0.7848
+        ]
+      },
+      "legitimo real": {
+        "total": 6,
+        "counts": {
+          "verdadeiro negativo": 6
+        },
+        "coverage": 1,
+        "recall": null,
+        "falsePositiveRate": 0,
+        "interval95": [
+          0,
+          0.3903
+        ]
+      },
+      "phishing sintetico": {
+        "total": 3,
+        "counts": {
+          "verdadeiro positivo": 3
+        },
+        "coverage": 1,
+        "recall": 1,
+        "falsePositiveRate": null,
+        "interval95": [
+          0.4385,
+          1
+        ]
+      },
+      "legitimo sintetico": {
+        "total": 3,
+        "counts": {
+          "falso positivo": 2,
+          "verdadeiro negativo": 1
+        },
+        "coverage": 1,
+        "recall": null,
+        "falsePositiveRate": 0.6666666666666666,
+        "interval95": [
+          0.2077,
+          0.9385
+        ]
+      }
+    },
+    "gate": {
+      "passed": false,
+      "reasons": [
+        "phishing real: detecção 50.0%, mínimo 90%",
+        "phishing real: cobertura 87.5%, mínimo 90%",
+        "legitimo sintetico: falsos alarmes 66.7%, máximo 5%",
+        "Amostra abaixo do mínimo"
+      ],
+      "certifiesProductionReliability": false
+    }
+  },
+  "after": {
+    "counts": {
+      "falso negativo": 4,
+      "inconclusivo": 1,
+      "verdadeiro positivo": 6,
+      "verdadeiro negativo": 8,
+      "falso positivo": 1
+    },
+    "groups": {
+      "phishing real": {
+        "total": 8,
+        "counts": {
+          "falso negativo": 4,
+          "inconclusivo": 1,
+          "verdadeiro positivo": 3
+        },
+        "coverage": 0.875,
+        "recall": 0.375,
+        "falsePositiveRate": null,
+        "interval95": [
+          0.1368,
+          0.6943
+        ]
+      },
+      "legitimo real": {
+        "total": 6,
+        "counts": {
+          "verdadeiro negativo": 6
+        },
+        "coverage": 1,
+        "recall": null,
+        "falsePositiveRate": 0,
+        "interval95": [
+          0,
+          0.3903
+        ]
+      },
+      "phishing sintetico": {
+        "total": 3,
+        "counts": {
+          "verdadeiro positivo": 3
+        },
+        "coverage": 1,
+        "recall": 1,
+        "falsePositiveRate": null,
+        "interval95": [
+          0.4385,
+          1
+        ]
+      },
+      "legitimo sintetico": {
+        "total": 3,
+        "counts": {
+          "verdadeiro negativo": 2,
+          "falso positivo": 1
+        },
+        "coverage": 1,
+        "recall": null,
+        "falsePositiveRate": 0.3333333333333333,
+        "interval95": [
+          0.0615,
+          0.7923
+        ]
+      }
+    },
+    "gate": {
+      "passed": false,
+      "reasons": [
+        "phishing real: detecção 37.5%, mínimo 90%",
+        "phishing real: cobertura 87.5%, mínimo 90%",
+        "legitimo sintetico: falsos alarmes 33.3%, máximo 5%",
+        "Amostra abaixo do mínimo"
+      ],
+      "certifiesProductionReliability": false
+    }
+  },
+  "rows": [
+    {
+      "id": "UR01",
+      "name": "Upgrade de carteira sob ameaça de perda de ativos",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [],
+        "missing": [],
+        "ms": 43
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [],
+        "missing": [],
+        "ms": 18
+      }
+    },
+    {
+      "id": "UR02",
+      "name": "Falsa renovação com atendimento telefônico para reembolso",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 8
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 7
+      }
+    },
+    {
+      "id": "UR03",
+      "name": "Proposta de parceria para contratos superfaturados",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [],
+        "missing": [],
+        "ms": 5
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [],
+        "missing": [],
+        "ms": 7
+      }
+    },
+    {
+      "id": "UR04",
+      "name": "Arquivo compartilhado com isca visual",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 0,
+        "classification": "INCONCLUSIVO",
+        "label": "ANÁLISE INCOMPLETA",
+        "outcome": "inconclusivo",
+        "evidence": [],
+        "missing": [
+          "Mensagem com imagens e pouco texto: o conteúdo visual não foi lido",
+          "Autenticação declarada incompleta: DMARC sem resultado"
+        ],
+        "ms": 2
+      },
+      "after": {
+        "score": 0,
+        "classification": "INCONCLUSIVO",
+        "label": "ANÁLISE INCOMPLETA",
+        "outcome": "inconclusivo",
+        "evidence": [],
+        "missing": [
+          "Mensagem com imagens e pouco texto: o conteúdo visual não foi lido",
+          "Autenticação declarada incompleta: DMARC sem resultado"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "UR05",
+      "name": "Doação de fortuna por suposta pessoa em estado terminal",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Proposta de transferência de fortuna ou prêmio",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 4
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Proposta de transferência de fortuna ou prêmio",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 4
+      }
+    },
+    {
+      "id": "UR06",
+      "name": "Conta cripto suspensa encaminha para suporte",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          },
+          {
+            "title": "URL exibida difere do destino",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 16
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          },
+          {
+            "title": "URL exibida difere do destino",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 10
+      }
+    },
+    {
+      "id": "UR07",
+      "name": "Falsa distribuição de tokens com prazo de resgate",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Proposta de transferência de fortuna ou prêmio",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 3
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [],
+        "missing": [],
+        "ms": 3
+      }
+    },
+    {
+      "id": "UR08",
+      "name": "Falso resgate de pontos bancários",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Resgate de pontos com destino externo",
+            "points": 2
+          },
+          {
+            "title": "Autenticação declarada merece atenção",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 3
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Resgate de pontos com destino externo",
+            "points": 2
+          },
+          {
+            "title": "Autenticação declarada merece atenção",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 3
+      }
+    },
+    {
+      "id": "UL01",
+      "name": "Controle real easy_ham UL01",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "UL02",
+      "name": "Controle real easy_ham UL02",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "UL03",
+      "name": "Controle real easy_ham UL03",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "UL04",
+      "name": "Controle real hard_ham UL04",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "UL05",
+      "name": "Controle real hard_ham UL05",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 19
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 12
+      }
+    },
+    {
+      "id": "UL06",
+      "name": "Controle real hard_ham UL06",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 10
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 10
+      }
+    },
+    {
+      "id": "US01",
+      "name": "Desvio de folha por troca de beneficiário",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Mudança de destino de pagamento",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 1
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Mudança de destino de pagamento",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 1
+      }
+    },
+    {
+      "id": "US02",
+      "name": "Falsa auditoria solicita aprovação de MFA não iniciado",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido para aprovar autenticação não iniciada",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 1
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido para aprovar autenticação não iniciada",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 1
+      }
+    },
+    {
+      "id": "US03",
+      "name": "Mensagem de voz pede senha dentro do HTML",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 1
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 1
+      }
+    },
+    {
+      "id": "UC01",
+      "name": "Boletim financeiro sobre participação societária",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "falso positivo",
+        "evidence": [
+          {
+            "title": "Oferta de rendimento com destino externo",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [],
+        "ms": 1
+      }
+    },
+    {
+      "id": "UC02",
+      "name": "KYC legítimo em parceiro contratado",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [],
+        "ms": 1
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "falso positivo",
+        "evidence": [
+          {
+            "title": "Verificação financeira sob restrição com destino externo",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 1
+      }
+    },
+    {
+      "id": "UC03",
+      "name": "Desconto de curso de programação",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "falso positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 2
+          },
+          {
+            "title": "Confirmação de acesso com destino externo",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [],
+        "ms": 0
+      }
+    }
+  ]
+}
