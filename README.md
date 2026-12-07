@@ -43,7 +43,7 @@ Cada categoria soma pontos uma única vez. As regras continuam didáticas e a so
 | Domínios divergentes | Diferença entre From e Reply-To | 2 |
 | Urgência | Pressão em português/inglês, prazos e ameaça de bloqueio | 2 |
 | Credenciais | Pedidos de senha, confirmação de acesso ou código MFA; citações educativas delimitadas e orientações negativas são desconsideradas | 2 |
-| Pedido de segredo | Pedido de frase de recuperação ou campo de senha no HTML; substitui os 2 da categoria de credenciais | 4 |
+| Pedido de segredo | Envio de senha/código de autenticação, frase de recuperação ou campo de senha no HTML; substitui os 2 da categoria de credenciais | 4 |
 | URL divergente | URL escrita no link e destino com hosts diferentes | 2 |
 | Autenticação declarada | spf=fail, dkim=fail ou dmarc=fail; ausência de assinatura não soma | 2 |
 | Arquivos | Extensões executáveis, compactados, HTML, SVG, imagens de disco e atalhos em anexos ou menções Anexo: | 2 |
@@ -53,11 +53,16 @@ Cada categoria soma pontos uma única vez. As regras continuam didáticas e a so
 | Acesso externo | Confirmação de acesso com destino externo sem urgência, ou pedido sem remetente válido | 2 por categoria |
 | Outros pedidos | Resgate de pontos com destino externo; alerta de acesso direcionando resposta a outra organização | 2 por categoria |
 | Cartões-presente | Pedido de compra combinado ao envio dos códigos de resgate | 4 |
-| Consentimento de aplicativo | Pedido de autorização para ler mensagens e manter acesso à caixa postal | 4 |
+| Consentimento de aplicativo | Leitura ampla e acesso persistente à caixa postal combinados com navegação externa; permissão isolada gera nota sem pontos | 4 |
 | Extorsão | Ameaça de exposição de material privado acompanhada de cobrança | 4 |
-| Alerta de acesso externo | Relato de novo acesso à conta com link para outra organização | 2 |
+| Alerta de acesso externo | Relato de acesso, remoção de segundo fator ou cancelamento de transferência com link para outra organização | 2 |
+| Aprovação de MFA | Pedido para aprovar autenticação que o destinatário não iniciou | 4 |
+| Sincronização bancária | Token/banco, ameaça de bloqueio e atualização com destino externo | 4 |
+| Mistura de alfabetos | Três ou mais palavras com mistura de letras latinas e gregas/cirílicas, acompanhadas de navegação externa | 2 |
 
 Na versão 2.1, a cobrança de entrega exige pedido de pagamento ou taxa pendente; recibos e avisos de rastreamento sozinhos não acionam a regra. Pedidos de recuperação também reconhecem frases de 12/24 palavras e mnemônicas. As evidências são pedidos encontrados no texto, não uma confirmação de identidade, invasão ou fraude.
+
+Na versão 2.2, pedidos de envio de códigos/senhas ganham peso próprio; a recuperação inclui “keystore phrase”. Os avisos de transação e segundo fator, prêmios numéricos e mistura de alfabetos têm regras adicionais. Permissões de caixa postal isoladas geram uma nota de atenção sem pontuar: nem toda integração é fraude. Alegações de autorização no texto não anulam outros sinais. Um pedido malicioso sem evidência adicional ainda pode passar; essas regras não verificam a autorização real.
 
 Classificação: 0–2 pontos = baixo; 3–5 = médio; 6–10 = alto. A pontuação é uma regra didática, **não uma probabilidade de phishing**.
 
@@ -113,6 +118,8 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 ## Avaliação com 20 mensagens
 
 ### Rodada nova da versão 2.1 — 07/12/2026
+
+Resultado histórico anterior às correções 2.2. Para reproduzir esta rodada com as regras originais, use o commit `6f08c2a` em um checkout separado. O reteste desses 20 casos com a versão 2.2 passa a ser regressão de desenvolvimento.
 
 Os seis ataques que passaram na versão 2.0 agora geram alerta, e o falso alarme de confirmação de compra/envio passa a 0 pontos. No reteste dos 60 e-mails anteriores: 42 ataques sinalizados, 15 legítimos em baixo risco e 3 inconclusivos. Nenhum falso alarme nem ataque em baixo risco nesses conjuntos, que foram usados no desenvolvimento.
 

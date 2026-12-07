@@ -8,7 +8,7 @@ import { inspectCalendar } from "./calendar-reader.js";
 import { domainKey } from "./software-signals.js";
 
 export { MAX_BYTES };
-export const RULES_VERSION = "2.1.0";
+export const RULES_VERSION = "2.2.0";
 const riskyExtension =
   /\.(zip|rar|exe|js|vbs|docm|html?|svg|iso|img|lnk|scr|bat|cmd|ps1|msi)$/i;
 const unique = (values) => [...new Set(values)];
@@ -135,13 +135,14 @@ export async function analyze(input, options = {}) {
     );
   const credentials = signals.credentials;
   if (signals.secretRequest) credentials.push("pedido de frase de recuperação");
+  if (signals.credentialTransfer) credentials.push(signals.credentialTransfer);
   if (html.passwordFields) credentials.push("campo de senha no HTML do e-mail");
   if (credentials.length)
     add(
       "Pedido de credenciais ou confirmação de acesso",
       credentials.join(", "),
-      "Um pedido de acesso merece conferência. Pedido de frase de recuperação ou formulário de senha dentro do e-mail soma 4. Menções isoladas e orientações negativas não pontuam.",
-      signals.secretRequest || html.passwordFields ? 4 : 2,
+      "Um pedido de acesso merece conferência. Solicitar envio de senha/código, frase de recuperação ou usar formulário de senha dentro do e-mail soma 4. Menções isoladas e orientações negativas não pontuam.",
+      signals.secretRequest || signals.credentialTransfer || html.passwordFields ? 4 : 2,
     );
   if (html.mismatches.length)
     add(
@@ -149,7 +150,7 @@ export async function analyze(input, options = {}) {
       html.mismatches.join("; "),
       "O endereço escrito no link aponta para outro host. Redirecionadores legítimos também podem causar essa diferença; confirme por um canal conhecido.",
     );
-  if (credentials.length && external.length && !urgency.length && !html.passwordFields && !signals.secretRequest)
+  if (credentials.length && external.length && !urgency.length && !html.passwordFields && !signals.secretRequest && !signals.credentialTransfer)
     add("Confirmação de acesso com destino externo", "O pedido acompanha link fora da organização do remetente.", "Pedidos de acesso em serviços terceiros precisam ser confirmados por outro canal.");
   if (!sender && reply && credentials.length)
     add("Pedido de acesso sem remetente válido", `Resposta indicada: ${reply}`, "A mensagem pede confirmação de identidade, mas não fornece um endereço de origem válido.");
@@ -157,8 +158,17 @@ export async function analyze(input, options = {}) {
     add("Mudança de destino de pagamento", "Solicitação de nova conta bancária, chave PIX ou dados para transferência.", "Até uma conta de fornecedor autenticada pode estar comprometida. Confirme a alteração por telefone conhecido.", 4);
   if (signals.giftCardRequest)
     add("Compra de cartões-presente com envio dos códigos", signals.giftCardRequest, "O código permite resgatar o saldo. Pedidos por e-mail em nome de uma chefia devem ser confirmados por um canal conhecido.", 4);
-  if (signals.mailboxConsent)
-    add("Pedido de acesso amplo e persistente à caixa postal", signals.mailboxConsent, "Um aplicativo pode obter acesso aos e-mails sem pedir a senha. Confirme o aplicativo e a necessidade dessas permissões; integrações legítimas também podem solicitá-las.", 4);
+  if (signals.mailboxConsent) {
+    notes.push("Permissões sensíveis: o aplicativo pede leitura ampla e acesso persistente aos e-mails. Confirme fornecedor e escopo por um canal conhecido. O texto não comprova autorização; essa permissão isolada não soma pontos de phishing.");
+    if (external.length)
+      add("Acesso amplo à caixa postal com destino externo", signals.mailboxConsent, "O pedido combina leitura ampla e persistente com navegação para outra organização. Integrações legítimas também podem usar terceiros: confirme fornecedor e permissões fora deste e-mail.", 4);
+  }
+  if (signals.unsolicitedMfa)
+    add("Pedido para aprovar autenticação não iniciada", signals.unsolicitedMfa, "Aprovar uma solicitação não iniciada por você pode autorizar a sessão de outra pessoa. Confira diretamente no aplicativo conhecido.", 4);
+  if (signals.tokenSync && external.length)
+    add("Sincronização bancária sob ameaça de bloqueio", signals.tokenSync, "A mensagem associa token ou banco, bloqueio da conta e atualização em outra organização. Confira pelo aplicativo bancário conhecido.", 4);
+  if (signals.mixedWords.length >= 3 && external.length)
+    add("Mistura de alfabetos dentro das palavras", signals.mixedWords.slice(0,8).join(", "), "Várias palavras misturam letras latinas com gregas ou cirílicas e acompanham navegação externa. Isso pode ocultar texto de filtros; palavras inteiras em outro idioma não ativam esta regra.");
   if (signals.extortion)
     add("Ameaça de exposição acompanhada de cobrança", signals.extortion, "A mensagem combina ameaça de divulgação de conteúdo privado com exigência de pagamento. Isso não comprova que o remetente tenha invadido o dispositivo.", 4);
   if (signals.deliveryPayment && external.length)

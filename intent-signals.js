@@ -1,6 +1,6 @@
 // Procura pedidos e combinações de contexto. O texto já chega normalizado.
 // Uma orientação como “não envie” não é tratada como uma solicitação.
-function positiveMatch(text, expression) {
+export function positiveMatch(text, expression) {
   for (const match of text.matchAll(new RegExp(expression.source, "g"))) {
     const before = text.slice(Math.max(0, match.index - 45), match.index);
     if (!/\b(?:nao|nunca|never|do not|don't|evite|avoid|no)\s+(?:please\s+)?$/.test(before))
@@ -11,7 +11,16 @@ function positiveMatch(text, expression) {
 
 export function intentSignals(text) {
   const secretRequest = positiveMatch(text,
-    /\b(?:enter|provide|submit|send|need|update|verify|confirm|restore|informe|envie|digite|atualize|confirme|valide|introduzca)\b[^.!?;]{0,90}\b(?:recovery (?:phrase|words)|seed phrase|mnemonic(?: phrase)?|(?:12|24|twelve|twenty-four)[ -]word(?:s)? (?:phrase|seed)|frase de (?:recuperacao|(?:12|24|doze|vinte e quatro) palavras)|chave privada|private key)\b/);
+    /\b(?:enter|provide|submit|send|need|update|verify|confirm|restore|accept|informe|envie|digite|atualize|confirme|valide|introduzca)\b[^.!?;]{0,90}\b(?:recovery (?:phrase|words)|seed phrase|keystore phrase|mnemonic(?: phrase)?|(?:12|24|twelve|twenty-four)[ -]word(?:s)? (?:phrase|seed)|frase de (?:recuperacao|(?:12|24|doze|vinte e quatro) palavras)|chave privada|private key)\b/);
+
+  // Enviar um segredo a alguém é diferente de confirmar a conta no próprio serviço.
+  const credentialTransfer = positiveMatch(text,
+    /\b(?:send|share|forward|reply with|envie|mande|compartilhe|encaminhe|responda com)\b[^.!?;]{0,75}\b(?:senha|password|contrasena|(?:verification|security|one-time|otp) code|codigo (?:de (?:verificacao|seguranca|acesso|seis digitos)|sms))\b/)
+    || (/\b(?:sms|autenticador|authenticator|one.time|uso unico)\b/.test(text)
+      ? positiveMatch(text, /\b(?:send|share|forward|envie|mande|compartilhe|encaminhe)\b[^.!?;]{0,65}\b(?:codigo|code|otp)\b/) : "");
+  const unsolicitedMfa = /\b(?:autenticador|authenticator|mfa|segundo fator|two.factor)\b/.test(text)
+    && /\b(?:sem (?:voce )?(?:ter )?(?:iniciado|solicitado)|nao (?:iniciou|solicitou)|did not (?:start|request)|didn't (?:start|request)|not initiated|without (?:you )?(?:starting|requesting))\b/.test(text)
+    ? positiveMatch(text, /\b(?:aprove|aprov[ae]r|aceite|approve|accept|tap approve)\b[^.!?;]{0,80}\b(?:solicitacao|notificacao|acesso|request|notification|prompt|sign.in)\b/) : "";
 
   // Recibo e rastreamento não equivalem a pedir uma taxa. Uma nova cobrança continua sendo examinada.
   const paymentDemand = positiveMatch(text,
@@ -44,11 +53,24 @@ export function intentSignals(text) {
   const extortion = threat && privateMaterial && extortionPayment;
 
   const windfallContext = /\b(?:abandoned|unclaimed|heranca|inheritance|next of kin|prize|premio|winner|trunk boxes)\b/.test(text);
-  const largeAmount = /(?:\d[\d.,]*\s*(?:millions?|milhoes|milhao)\b|\bmillions?\b|[$£€]\s*\d+(?:[.,]\d+)?\s*m\b)/.test(text);
+  const numericFortune = [...text.matchAll(/(?:r\$|[$£€]|\busd)\s*([\d][\d.,]*)/g)].some(m => {
+    const units = m[1].replace(/[.,]+$/, "").replace(/[.,]\d{2}$/, "").replace(/[.,]/g, "");
+    return Number(units) >= 1_000_000;
+  });
+  const largeAmount = numericFortune || /(?:\d[\d.,]*\s*(?:millions?|milhoes|milhao)\b|\bmillions?\b|[$£€]\s*\d+(?:[.,]\d+)?\s*m\b)/.test(text);
   const windfallRequest = positiveMatch(text,
     /\b(?:reconfirm|confirm|send|provide|informe|envie|confirme)\b[^.!?;]{0,100}\b(?:full name|full address|phone number|nome completo|endereco|telefone|bank details)\b/);
   const abandonedFortune = windfallContext && largeAmount && windfallRequest;
+  const prizeClaim = /\b(?:won you|you (?:have )?won|selected (?:you|as)|ganhou|foi selecionad[ao]|premiad[ao])\b/.test(text)
+    && largeAmount && positiveMatch(text, /\b(?:get back to me|reply|respond|contact me|claim|responda|entre em contato|resgate)\b/);
 
-  const accountIncident = /\b(?:novo acesso|new sign.in|unusual sign.in|acesso (?:suspeito|desconhecido)|nao reconheco este acesso|report the user|report (?:this |the )?activity)\b/.test(text);
-  return { secretRequest, deliveryPayment, giftCardRequest, mailboxConsent, extortion, abandonedFortune, accountIncident };
+  const accountIncident = /\b(?:novo acesso|new sign.in|unusual sign.in|acesso (?:suspeito|desconhecido)|nao reconheco este acesso|report the user|report (?:this |the )?activity|removeu (?:seu |o )?metodo de duas etapas|(?:two.factor|second factor) (?:was )?(?:removed|disabled)|nao fui eu|nao reconheco (?:esta |essa |a )?(?:transferencia|transacao|compra)|cancele (?:sua |a )?transferencia)\b/.test(text);
+  const tokenSync = /\b(?:itoken|token|bancari[ao]|caixas eletronicos)\b/.test(text)
+    && /\b(?:bloqueio|bloquead[ao]|block|blocked)\b/.test(text)
+    && positiveMatch(text, /\b(?:sincronizacao|sincronia|synchronize|sincronize|atualizacao (?:dos? |de )?(?:seus? )?dados)\b/);
+
+  // Sinal de ofuscação, não uma tradução: palavras inteiras em outro idioma não contam.
+  const mixedWords = [...new Set((text.replace(/https?:\/\/\S+/g," ").match(/[\p{L}]{4,}/gu) || [])
+    .filter(word => /[a-z]/.test(word) && /[\p{Script=Cyrillic}\p{Script=Greek}]/u.test(word)))];
+  return { secretRequest, credentialTransfer, unsolicitedMfa, deliveryPayment, giftCardRequest, mailboxConsent, extortion, abandonedFortune, prizeClaim, accountIncident, tokenSync, mixedWords };
 }

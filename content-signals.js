@@ -1,4 +1,4 @@
-import { intentSignals } from "./intent-signals.js";
+import { intentSignals, positiveMatch } from "./intent-signals.js";
 // Normaliza a escrita para procurar termos, sem alterar as evidências originais.
 export function normalizeText(value) {
   return value
@@ -30,7 +30,7 @@ const urgencyRules = [
 const credentialRules = [
   /\b(?:informe|envie|digite|confirme|introduzca|ingrese|enter|provide|submit|send|confirm)\b[^.!?;]{0,65}\b(?:senha|password|contrasena|credenciais|credentials|codigo|code|dados de acesso)\b/,
   /\bconfirme seus dados\b/,
-  /\b(?:verify|confirm|update) (?:your )?(?:account|email|wallet|information)s?\b/,
+  /\b(?:verify|confirm|update) (?:(?:your|their|the) )?(?:account|email|wallet|information)s?\b/,
   /\b(?:confirme|verifique|valide) (?:o |seu |sua )?(?:acesso|conta|identidade|cadastro|dados)\b/,
   /\b(?:re-identify|identify yourself|identification required|verify it.s really you)\b/,
 ];
@@ -44,7 +44,7 @@ export function actionableText(value) {
 export function contentSignals(value) {
   const text = actionableText(value);
   const find = (rules) => [
-    ...new Set(rules.map((rule) => text.match(rule)?.[0]).filter(Boolean)),
+    ...new Set(rules.map((rule) => positiveMatch(text, rule)).filter(Boolean)),
   ];
   // Pedir o segredo de recuperação da carteira é mais forte que citar uma senha.
   // A expressão não atravessa frases: uma recomendação “never share” não é um pedido.
@@ -56,7 +56,7 @@ export function contentSignals(value) {
     ...intents,
     paymentChange: /\b(?:nova|novo|new|updated|alterad[ao])\b[^.!?;]{0,45}\b(?:chave pix|conta bancaria|bank account|bank details|routing|iban|dados bancarios)\b/.test(text)
       || /\b(?:substitua|altere|change|replace)\b[^.!?;]{0,60}\b(?:conta|iban|bank|pagamento|payment)\b/.test(text),
-    windfall: intents.abandonedFortune || (/\b(?:inheritance|next of kin|heranca|lottery|loteria|million|milhoes)\b/.test(text)
+    windfall: intents.abandonedFortune || intents.prizeClaim || (/\b(?:inheritance|next of kin|heranca|lottery|loteria|million|milhoes)\b/.test(text)
       && /\b(?:transfer|transferring|transferencia|assistance|claim|resgatar|beneficiary|beneficiario)\b/.test(text)),
     yieldOffer: /\b(?:staking|crypto|cripto|investment|investimento)\b/.test(text)
       && /\b\d+(?:[.,]\d+)?\s*%\s*(?:apy|ap[ry]|ao dia|daily|return|por mes)\b/.test(text),
