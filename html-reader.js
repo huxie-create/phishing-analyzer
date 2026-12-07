@@ -40,6 +40,7 @@ const ignoredTags = new Set(["script", "style", "head", "template"]);
 export function readHtml(html = "") {
   const chunks = [];
   const links = [];
+  const navigationLinks = [];
   const mismatches = [];
   let anchor = null;
   let passwordFields = 0;
@@ -62,7 +63,11 @@ export function readHtml(html = "") {
           return;
         }
         if (blockTags.has(name)) chunks.push("\n");
-        if (name === "a") anchor = { href: attributes.href || "", text: "" };
+        if (name === "a") {
+          anchor = { href: attributes.href || "", text: "" };
+          if (/^https?:\/\//i.test(anchor.href.trim()))
+            navigationLinks.push(anchor.href.trim());
+        }
         if (name === "input" && attributes.type?.toLowerCase() === "password")
           passwordFields++;
         for (const field of ["href", "src"]) {
@@ -113,6 +118,7 @@ export function readHtml(html = "") {
       .replace(/\n{3,}/g, "\n\n")
       .trim(),
     links: [...new Set(links)],
+    navigationLinks: [...new Set(navigationLinks)],
     mismatches: [...new Set(mismatches)],
     passwordFields,
   };

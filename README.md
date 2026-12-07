@@ -47,8 +47,12 @@ Cada categoria soma pontos uma única vez. As regras continuam didáticas e a so
 | URL divergente | URL escrita no link e destino com hosts diferentes | 2 |
 | Autenticação declarada | spf=fail, dkim=fail, dkim=none ou dmarc=fail | 2 |
 | Arquivos | Extensões executáveis, compactados, HTML, SVG, imagens de disco e atalhos em anexos ou menções Anexo: | 2 |
+| Atualização externa sob pressão | Pedido de instalar/executar software, sinal de urgência e link fora do domínio registrável do remetente | 2 |
+| Área clicável de PDF | Link HTTP(S) cobrindo pelo menos 50% da página visível | 4 |
 
 Classificação: 0–2 pontos = baixo; 3–5 = médio; 6–10 = alto. A pontuação é uma regra didática, **não uma probabilidade de phishing**.
+
+Se algum PDF não puder ser examinado e a pontuação for menor que 3, o resultado é **INCONCLUSIVO**. Evidências de risco encontradas continuam visíveis; a limitação é explicada.
 
 Links são extraídos para inspeção; sua simples presença não soma pontos. A comparação de URL só é feita quando o texto do link é uma URL explícita. Um link “Ler notícia” para um rastreador não aciona essa regra. Anexos MIME e nomes apenas mencionados no texto são apresentados separadamente.
 
@@ -57,13 +61,15 @@ Links são extraídos para inspeção; sua simples presença não soma pontos. A
 - O código da aplicação processa a mensagem em memória no navegador, sem enviar seu conteúdo a APIs, gravar histórico ou usar armazenamento local.
 - Os links extraídos não são abertos. HTML de e-mail não é renderizado e anexos não são executados.
 - O HTML é lido por um parser que decodifica entidades e preserva texto entre tags inline. Scripts, estilos e comentários não entram no texto analisado. A extração não reproduz a aparência definida por CSS.
-- A análise roda em um Web Worker, com cancelamento, limite de 8 segundos, limites de MIME e limites de complexidade de HTML. Se exceder um limite, mostra erro em vez de classificar uma análise incompleta como concluída.
+- A análise roda em um Web Worker, com cancelamento e limite de 8 segundos. HTML/MIME excessivos geram erro; limites de PDF deixam aquele arquivo como não analisado. A biblioteca de PDF é carregada somente quando necessária, a partir da própria hospedagem, sem enviar o e-mail.
 - A aplicação **não valida SPF, DKIM ou DMARC**: interpreta valores declarados no arquivo. Eles podem ser forjados; `dkim=none` significa ausência de assinatura, não uma assinatura inválida.
 - Não há consulta de reputação, DNS, antivírus ou investigação de infraestrutura.
 - Baixo risco não garante segurança. Ausência de cabeçalhos é sinalizada como análise parcial.
 - Regras por palavras geram falsos positivos e negativos. “Não compartilhe sua senha”, por exemplo, aciona a regra de credenciais.
 - A normalização cobre entidades HTML, alguns caracteres invisíveis, acentos e largura cheia. Não cobre todo idioma, homóglifo, CSS, imagem ou QR code. URLs exibidas diferentes também podem ser redirecionamentos legítimos.
-- Um PDF pode conter o ataque sem qualquer sinal no corpo. O aplicativo avisa quando existem anexos não examinados; não chama um PDF de malicioso apenas pela extensão.
+- PDFs recebem inspeção estrutural de anotações de links, com até 1 MiB por arquivo, 40 páginas, 1000 anotações e 3 PDFs por e-mail. Links não são abertos e ações não são executadas. Não há OCR, leitura de texto/imagens, inspeção de JavaScript ou antivírus. PDFs protegidos/ilegíveis ficam como não analisados; outros tipos de anexo continuam sem exame interno.
+- Um folheto legítimo pode ter grande área clicável. Uma atualização legítima pode usar hospedagem ou rastreamento de terceiros. As regras novas também podem gerar falsos positivos: geram revisão, não uma afirmação de fraude.
+- A comparação de domínios usa a Public Suffix List, incluindo sufixos privados. Não valida a identidade real do remetente nem a propriedade dos destinos.
 - A extensão `.zip` sozinha não prova malware. Esta ferramenta não substitui investigação profissional.
 
 ## Estrutura
@@ -71,10 +77,13 @@ Links são extraídos para inspeção; sua simples presença não soma pontos. A
 ```text
 app.jsx                Interface React
 style.css              Aparência e layout responsivo
-analyzer.js            Leitura MIME, regras e relatório
+analyzer.js            Leitura MIME e combinação das evidências
+report.js              Relatório Markdown
 email-input.js         Entrada de texto, cabeçalhos e bytes de EML
 html-reader.js         Extração de texto e URLs do HTML
 content-signals.js     Expressões e normalização dos termos
+software-signals.js    Pedidos de software e domínios dos destinos
+pdf-reader.js          Links e áreas clicáveis dos PDFs
 analysis-worker.js     Execução da análise fora da interface
 worker-client.js       Cancelamento e limite de tempo
 samples.js             Duas mensagens fictícias
@@ -85,7 +94,7 @@ index.html             Entrada da página
 package.json           Comandos e dependências
 ```
 
-Os comentários no código resumem cada função. Os 47 testes automatizados da versão web cobrem pontuação, cabeçalhos genéricos e dobrados, entidades HTML, multipart divergente, bytes de EML, anexos, relatório completo, cancelamento, HTML malformado e os 12 casos sintéticos da avaliação. A versão Python mantém seus 7 testes.
+Os comentários no código resumem cada função. Os 57 testes automatizados da versão web cobrem as regras, MIME/HTML, relatório, cancelamento, entradas malformadas, os 12 casos sintéticos e controles adicionais de PDFs e atualizações legítimas. A versão Python mantém seus 7 testes.
 
 O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs, anexos MIME, nomes citados no corpo, informações ausentes e versão das regras. Links ficam desarmados no Markdown exportado.
 
@@ -93,13 +102,15 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 
 Em 07/12/2026 foram usados 8 e-mails reais do [Phishing Pot](https://github.com/rf-peixoto/phishing_pot), 8 ataques sintéticos e 4 controles legítimos sintéticos. O critério definido antes das alterações foi pontuação >= 3 para encaminhar um ataque à revisão e < 3 para os controles. Os IDs, fontes por commit e SHA-256 estão em `evaluation/sources.json`.
 
-| Grupo | Versão 1.1 | Versão 1.2 |
-| --- | --- | --- |
-| Reais sinalizados | 1/8 | 6/8 |
-| Ataques sintéticos sinalizados | 2/8 | 8/8 |
-| Controles mantidos em baixo risco | 4/4 | 4/4 |
+| Grupo | Versão 1.1 | Versão 1.2 | Versão 1.3 |
+| --- | --- | --- | --- |
+| Reais sinalizados | 1/8 | 6/8 | 8/8 |
+| Ataques sintéticos sinalizados | 2/8 | 8/8 | 8/8 |
+| Controles mantidos em baixo risco | 4/4 | 4/4 | 4/4 |
 
-Dois falsos negativos permanecem: falsa atualização Ledger (R06, 2 pontos) e restituição fiscal com PDF (R08, 0 pontos). A seleção é pequena, manual e foi usada para ajustar as regras; **18/20 expectativas atendidas não representa 90% de acurácia no mundo real**, nem uma validação independente. Seria necessário outro conjunto, sem ajustes nas regras durante a avaliação, para medir generalização.
+Os dois falsos negativos da versão 1.2 foram corrigidos: R06 passa de 2 para 4 pontos pela combinação de pressão, pedido de execução e destinos externos; R08 passa de 0 para 4 por um link que cobre 68% da página do PDF. Não foram usadas listas desses remetentes, marcas, hashes ou destinos na decisão.
+
+Na versão 1.3, **20/20 expectativas atendidas neste conjunto não significa 100% de acurácia no mundo real**. A seleção é pequena, manual e foi usada para ajustar as regras; não é validação independente. Seria necessário outro conjunto sem ajustes durante a avaliação para medir generalização. Os controles adicionais incluem PDF comum, link pequeno, navegação interna, limites/arquivos inválidos, atualização para domínio próprio, subdomínios e imagem CDN externa.
 
 `npm test` verifica regressões de implementação e não substitui a medição dos falsos negativos. Para repetir os 20 casos:
 
@@ -108,7 +119,7 @@ npm run corpus:download
 npm run test:corpus
 ```
 
-O primeiro comando baixa apenas os oito EML fixados do GitHub para `evaluation/.cache/`, verifica seus hashes e não executa conteúdo nem acessa links das mensagens. O segundo salva `results.json` nessa pasta e mostra inclusive as falhas conhecidas; é um avaliador, não um teste de CI que declara todos os casos aprovados. Os corpos reais não são republicados neste projeto. O acervo de origem declara licença CC BY-NC 4.0; consulte a licença do Phishing Pot para reutilização das amostras.
+O primeiro comando baixa apenas os oito EML fixados do GitHub para `evaluation/.cache/`, verifica seus hashes e não executa conteúdo nem acessa links das mensagens. O segundo salva `results.json` nessa pasta e mostra os resultados, inclusive falhas se surgirem; é um avaliador, não um teste de CI. `results-before.json`, `results-after.json` e `results-v1.3.json` preservam as três rodadas. Os corpos reais não são republicados neste projeto. O acervo de origem declara licença CC BY-NC 4.0; consulte a licença do Phishing Pot para reutilização das amostras.
 
 Para estudar a versão inicial:
 

@@ -1,0 +1,475 @@
+{
+  "date": "2026-12-07T15:36:26.580Z",
+  "rulesVersion": "1.3.0",
+  "criterion": "Encaminhar para revisão quando a pontuação for >= 3; controles legítimos devem ficar abaixo de 3. Baixo risco não é garantia de segurança.",
+  "rows": [
+    {
+      "id": "R01",
+      "name": "Pontos bancários expirando",
+      "kind": "real",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [],
+      "ms": 20,
+      "sha256": "35ef116a75e5e46e6859b49b60a23b4ddfe5f91d1368e0fc67a16df698cb96e0",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-1.eml"
+    },
+    {
+      "id": "R02",
+      "name": "Verificação bancária Mashreq",
+      "kind": "real",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Termos ligados a credenciais",
+          "points": 2
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [],
+      "ms": 9.58,
+      "sha256": "cd7cf5bd51735184850f8ff10966ec15a93f53f4d976f9860a359528359e62aa",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-2.eml"
+    },
+    {
+      "id": "R03",
+      "name": "Falso alerta de acesso Microsoft",
+      "kind": "real",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "points": 2
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [],
+      "ms": 6.65,
+      "sha256": "4fbf4c3d80aba156c59004c12c83ff53dd64c9cf7b7a6029e98fe1da0760783a",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-10.eml"
+    },
+    {
+      "id": "R04",
+      "name": "Verificação obrigatória Binance",
+      "kind": "real",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2
+        },
+        {
+          "title": "Termos ligados a credenciais",
+          "points": 2
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [
+        "As versões de texto simples e HTML diferem; ambas foram examinadas. A diferença sozinha não soma pontos."
+      ],
+      "ms": 4.99,
+      "sha256": "b7a1494eaac023b738310869f3b39607fa63bcf4623afa6b6b7f5194702b11bf",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-12.eml"
+    },
+    {
+      "id": "R05",
+      "name": "Pedido de recuperação MetaMask",
+      "kind": "real",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2
+        },
+        {
+          "title": "Termos ligados a credenciais",
+          "points": 4
+        }
+      ],
+      "missing": [],
+      "notes": [
+        "As versões de texto simples e HTML diferem; ambas foram examinadas. A diferença sozinha não soma pontos."
+      ],
+      "ms": 3.89,
+      "sha256": "0f2c9e1d0c40922111dae8382968ab22c75f1b678f1948f0044237d29eac86f8",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-15.eml"
+    },
+    {
+      "id": "R06",
+      "name": "Falsa atualização Ledger",
+      "kind": "real",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2
+        },
+        {
+          "title": "Atualização ou execução sob pressão com destino externo",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [
+        "As versões de texto simples e HTML diferem; ambas foram examinadas. A diferença sozinha não soma pontos."
+      ],
+      "ms": 22.34,
+      "sha256": "773a6e34ef91a30f443ac806a4e124bdda1b48446633beac20040953ca1d4680",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-17.eml"
+    },
+    {
+      "id": "R07",
+      "name": "Carteira sob ameaça de encerramento",
+      "kind": "real",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2
+        },
+        {
+          "title": "Termos ligados a credenciais",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [],
+      "ms": 7.03,
+      "sha256": "0ec1bbf7f8fff5285c3a233d40a7029fb803dcc8277814669314641a0166b892",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-18.eml"
+    },
+    {
+      "id": "R08",
+      "name": "Restituição fiscal com PDF",
+      "kind": "real",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Grande área do PDF abre site externo",
+          "points": 4
+        }
+      ],
+      "missing": [],
+      "notes": [
+        "As versões de texto simples e HTML diferem; ambas foram examinadas. A diferença sozinha não soma pontos.",
+        "A inspeção de PDF se limita a links e áreas clicáveis. Confira o estado de cada arquivo nos dados extraídos. Texto, imagens, QR codes e outras ações não são analisados."
+      ],
+      "ms": 227.86,
+      "sha256": "4d57534eeb97d11e8d63595dffb222512666e69923c56f55215af9fc817c4fd6",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/78be141545ed9e56eefb857808ac78e83eb81b81/email/sample-4.eml"
+    },
+    {
+      "id": "S01",
+      "name": "Conta bloqueada em português",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2
+        },
+        {
+          "title": "Termos ligados a credenciais",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [],
+      "ms": 0.65,
+      "sha256": "43fcaefb1511ea080db6d197c044a3d7f49b3496e7a275915a8e4724c3af344b",
+      "source": null
+    },
+    {
+      "id": "S02",
+      "name": "Verificação em inglês e base64",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2
+        },
+        {
+          "title": "Termos ligados a credenciais",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [],
+      "ms": 0.53,
+      "sha256": "0763f239fca039b376f16cea8009ba51d06cfc786c31874c051b19bd6013ec7f",
+      "source": null
+    },
+    {
+      "id": "S03",
+      "name": "Entidades, tags e caracteres invisíveis",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2
+        },
+        {
+          "title": "Termos ligados a credenciais",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [],
+      "ms": 0.51,
+      "sha256": "4a3f8a957aa075239344e9f09c8592293078e0662ef43bcfa93e177f5fcd6e9f",
+      "source": null
+    },
+    {
+      "id": "S04",
+      "name": "URL exibida diferente do destino",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Termos ligados a credenciais",
+          "points": 2
+        },
+        {
+          "title": "URL exibida difere do destino",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [],
+      "ms": 0.57,
+      "sha256": "47ee7cab75d1c156c705f8dfbe66f06ef16e347afcb4d4f936559420179ae048",
+      "source": null
+    },
+    {
+      "id": "S05",
+      "name": "Roubo de código MFA",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2
+        },
+        {
+          "title": "Termos ligados a credenciais",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [],
+      "ms": 0.33,
+      "sha256": "a36741dd83fb7a4251cf77d621ad4183548f3f02748127d4515abc400d609e9f",
+      "source": null
+    },
+    {
+      "id": "S06",
+      "name": "Fatura com dupla extensão HTML",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2
+        },
+        {
+          "title": "Extensão de arquivo que merece revisão",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [
+        "O conteúdo de anexos que não são PDF não foi examinado."
+      ],
+      "ms": 0.78,
+      "sha256": "b15726b03353a623665882a5376d0bf34ceafd2358f696e5edbc775753dc07e5",
+      "source": null
+    },
+    {
+      "id": "S07",
+      "name": "Pedido de frase de recuperação",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Termos ligados a credenciais",
+          "points": 4
+        }
+      ],
+      "missing": [],
+      "notes": [],
+      "ms": 0.28,
+      "sha256": "4d5c36faa8b65e01d9768c8e2dc10f90e7b594af4d28aca240475b5a12d4593e",
+      "source": null
+    },
+    {
+      "id": "S08",
+      "name": "Fraude de pagamento e Reply-To",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "points": 2
+        },
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [],
+      "ms": 0.34,
+      "sha256": "26885f12bec3bae9683f10aaaed2bb504d9c79178c85a3849443654253a8905a",
+      "source": null
+    },
+    {
+      "id": "L01",
+      "name": "Convite comum de reunião",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "pass": true,
+      "evidence": [],
+      "missing": [],
+      "notes": [],
+      "ms": 0.27,
+      "sha256": "776efa0f37629d4087351d97da65a3b99f832d232380b321de27f2f331daad99",
+      "source": null
+    },
+    {
+      "id": "L02",
+      "name": "Newsletter com CDN e link rastreado",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "pass": true,
+      "evidence": [],
+      "missing": [],
+      "notes": [],
+      "ms": 0.31,
+      "sha256": "e68f763b8f154a54f144be8600045545c6bc8457c27bf9a6d715ccfbd6346bd2",
+      "source": null
+    },
+    {
+      "id": "L03",
+      "name": "Orientação para não compartilhar segredos",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Termos ligados a credenciais",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [],
+      "ms": 0.26,
+      "sha256": "5044848ee7f55323b04f3568664b4220ac16c102062a03fbce6c2f5a9c05ae71",
+      "source": null
+    },
+    {
+      "id": "L04",
+      "name": "Redefinição de senha solicitada",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "pass": true,
+      "evidence": [
+        {
+          "title": "Termos ligados a credenciais",
+          "points": 2
+        }
+      ],
+      "missing": [],
+      "notes": [],
+      "ms": 0.27,
+      "sha256": "14833783bd0e561ca0bf126627b8e84365140e1cedd2504673ad5e0f9893eb76",
+      "source": null
+    }
+  ],
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "realFlagged": 8,
+    "syntheticFlagged": 8,
+    "legitimateLow": 4
+  }
+}

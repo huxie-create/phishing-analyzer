@@ -31,7 +31,10 @@ for (const item of [...real, ...synthetic]) {
     expected: item.expected,
     score: r.score,
     classification: r.classification,
-    pass: item.expected === "review" ? flagged : !flagged,
+    pass:
+      item.expected === "review"
+        ? flagged
+        : !flagged && r.classification !== "INCONCLUSIVO",
     evidence: r.evidence.map((e) => ({ title: e.title, points: e.points })),
     missing: r.missing,
     notes: r.notes,

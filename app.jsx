@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { report, MAX_BYTES } from "./analyzer.js";
-import { previewEmail } from "./email-input.js";
+import { report } from "./report.js";
+import { previewEmail, MAX_BYTES } from "./email-input.js";
 import { analyzeInWorker } from "./worker-client.js";
 import { suspicious, ordinary } from "./samples.js";
 import "./style.css";
@@ -119,11 +119,13 @@ function App() {
   }
   const level = !result
     ? "idle"
-    : result.score >= 6
-      ? "high"
-      : result.score >= 3
-        ? "medium"
-        : "low";
+    : result.classification === "INCONCLUSIVO"
+      ? "medium"
+      : result.score >= 6
+        ? "high"
+        : result.score >= 3
+          ? "medium"
+          : "low";
   return (
     <>
       <header className="topbar">
@@ -288,11 +290,13 @@ function App() {
                   <div>
                     <span className="risk-label">{result.classification}</span>
                     <h3>
-                      {result.score >= 6
-                        ? "Vale investigar."
-                        : result.score >= 3
-                          ? "Confira com atenção."
-                          : "Poucos sinais detectados."}
+                      {result.classification === "INCONCLUSIVO"
+                        ? "Não foi possível concluir."
+                        : result.score >= 6
+                          ? "Vale investigar."
+                          : result.score >= 3
+                            ? "Confira com atenção."
+                            : "Poucos sinais detectados."}
                     </h3>
                     <p>
                       {result.evidence.length}{" "}
@@ -370,6 +374,21 @@ function App() {
                     </dd>
                     <dt>Nomes mencionados no texto</dt>
                     <dd>{result.mentions.join(", ") || "Nenhum"}</dd>
+                    {!!result.pdfChecks.length && (
+                      <>
+                        <dt>Inspeção estrutural de PDF</dt>
+                        <dd>
+                          {result.pdfChecks.map((pdf) => (
+                            <p key={pdf.filename}>
+                              {pdf.filename}: {pdf.status}
+                              {pdf.error
+                                ? ` — ${pdf.error}`
+                                : `; ${pdf.pages} página(s), ${pdf.links.length} link(s)`}
+                            </p>
+                          ))}
+                        </dd>
+                      </>
+                    )}
                   </dl>
                 </details>
                 {result.notes.map((note) => (
@@ -415,7 +434,8 @@ function App() {
         <footer>
           <span>Phishing Analyzer · Projeto educacional</span>
           <p>
-            Não valida SPF/DKIM/DMARC, reputação de links ou conteúdo de anexos.
+            Não valida SPF/DKIM/DMARC ou reputação de links. Inspeção limitada
+            de PDFs.
           </p>
         </footer>
       </main>

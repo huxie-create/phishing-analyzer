@@ -2,9 +2,11 @@ import PostalMime from "postal-mime";
 import { prepareMessage, MAX_BYTES } from "./email-input.js";
 import { readHtml } from "./html-reader.js";
 import { contentSignals } from "./content-signals.js";
+import { softwareSignals } from "./software-signals.js";
+import { inspectPdf, PDF_LIMITS } from "./pdf-reader.js";
 
 export { MAX_BYTES };
-export const RULES_VERSION = "1.2.0";
+export const RULES_VERSION = "1.3.0";
 const riskyExtension =
   /\.(zip|rar|exe|js|vbs|docm|html?|svg|iso|img|lnk|scr|bat|cmd|ps1|msi)$/i;
 const unique = (values) => [...new Set(values)];
@@ -51,6 +53,29 @@ export async function analyze(input, options = {}) {
   const attachments = (mail.attachments || []).map(
     (a) => a.filename || "sem nome",
   );
+  const pdfChecks = [];
+  for (const attachment of mail.attachments || []) {
+    if (
+      attachment.mimeType?.toLowerCase() !== "application/pdf" &&
+      !/\.pdf$/i.test(attachment.filename || "")
+    )
+      continue;
+    const filename = attachment.filename || "PDF sem nome";
+    pdfChecks.push(
+      pdfChecks.length < PDF_LIMITS.files
+        ? await inspectPdf(attachment.content, filename)
+        : {
+            filename,
+            status: "não analisado",
+            error: "limite de 3 PDFs por mensagem",
+            links: [],
+            largeLinks: [],
+          },
+    );
+  }
+  links.push(...pdfChecks.flatMap((pdf) => pdf.links));
+  if (pdfChecks.some((pdf) => pdf.status === "inspecionado"))
+    representations.push("PDF (estrutura de links)");
   const mentions = unique(
     [...body.matchAll(/^Anexo:[ \t]*([^\n]+)$/gim)].map((m) => m[1].trim()),
   );
@@ -70,6 +95,29 @@ export async function analyze(input, options = {}) {
       "Pressão para agir rápido",
       urgency.join(", "),
       "A urgência pode reduzir o tempo disponível para conferir uma solicitação.",
+    );
+  const software = softwareSignals(body, domain(sender), [
+    ...html.navigationLinks,
+    ...(mail.text?.match(/https?:\/\/[^\s<>"']+/gi) || []),
+  ]);
+  if (urgency.length && software)
+    add(
+      "Atualização ou execução sob pressão com destino externo",
+      `${software.action}; destinos: ${software.hosts.join(", ")}`,
+      "A mensagem pressiona a executar ou atualizar software e inclui links fora do domínio do remetente. Terceiros legítimos também podem ser usados; confirme o pedido no aplicativo ou site oficial.",
+    );
+  const pdfLinks = pdfChecks.flatMap((pdf) =>
+    pdf.largeLinks.map(
+      (link) =>
+        `${pdf.filename}: página ${link.page}, área clicável de ${link.coverage}% → ${link.url}`,
+    ),
+  );
+  if (pdfLinks.length)
+    add(
+      "Grande área do PDF abre site externo",
+      pdfLinks.join("; "),
+      "Um link cobre pelo menos metade da página. Isso pode transformar uma imagem ou documento em isca de navegação. É um sinal para revisão, não uma confirmação de malware; folhetos legítimos também podem usar esse formato.",
+      4,
     );
   const credentials = signals.credentials;
   if (signals.secretRequest) credentials.push("pedido de frase de recuperação");
@@ -126,11 +174,18 @@ export async function analyze(input, options = {}) {
     notes.push(
       `Os sinais somam ${rawScore} pontos; a escala exibida é limitada a 10.`,
     );
-  if (attachments.length)
+  if (pdfChecks.length)
     notes.push(
-      "O conteúdo dos anexos não foi examinado. Um PDF ou outro arquivo pode conter o ataque mesmo com pontuação baixa.",
+      "A inspeção de PDF se limita a links e áreas clicáveis. Confira o estado de cada arquivo nos dados extraídos. Texto, imagens, QR codes e outras ações não são analisados.",
     );
+  if (attachments.length > pdfChecks.length)
+    notes.push("O conteúdo de anexos que não são PDF não foi examinado.");
   const missing = [];
+  missing.push(
+    ...pdfChecks
+      .filter((pdf) => pdf.status !== "inspecionado")
+      .map((pdf) => `${pdf.filename}: ${pdf.error}`),
+  );
   if (!sender) missing.push("Remetente ausente ou inválido");
   if (!authHeaders.length) missing.push("Sem Authentication-Results");
   else {
@@ -144,12 +199,16 @@ export async function analyze(input, options = {}) {
   return {
     score,
     rawScore,
-    classification: classify(score),
+    classification:
+      score < 3 && pdfChecks.some((pdf) => pdf.status !== "inspecionado")
+        ? "INCONCLUSIVO"
+        : classify(score),
     sender,
     reply,
     subject: mail.subject || "",
-    links,
+    links: unique(links),
     attachments,
+    pdfChecks,
     mentions,
     evidence,
     auth,
@@ -161,58 +220,4 @@ export async function analyze(input, options = {}) {
   };
 }
 
-// Cria um relatório legível, mantendo links como texto não clicável.
-const safe = (value) =>
-  String(value)
-    .replace(/https?:\/\//gi, (scheme) =>
-      scheme.toLowerCase().replace("http", "hxxp"),
-    )
-    .replace(/[\\`*_{}\[\]<>#|]/g, (c) => "\\" + c)
-    .replace(/\r?\n/g, " ");
-export function report(result) {
-  const list = (values) =>
-    values.map((value) => "- " + safe(value)).join("\n") || "Nenhum.";
-  const auth = Object.entries(result.auth).map(
-    ([key, values]) => `${key}=${values.join(", ") || "não disponível"}`,
-  );
-  return `# Phishing Analyzer
-
-Análise: ${new Date(result.date).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })} (São Paulo)
-Versão das regras: ${safe(result.rulesVersion)}
-
-Resultado: ${result.classification} — ${result.score}/10 pontos
-
-Assunto: ${safe(result.subject || "não disponível")}
-Remetente: ${safe(result.sender || "não disponível")}
-Reply-To: ${safe(result.reply || "não disponível")}
-Conteúdo examinado: ${safe(result.representations.join(", ") || "corpo ausente")}
-
-## Evidências
-
-${result.evidence.map((e) => `- ${e.title} (+${e.points}): ${safe(e.detail)}. ${e.reason}`).join("\n") || "Nenhum sinal das regras configuradas foi encontrado."}
-
-## Autenticação declarada (não validada)
-
-${list(auth)}
-
-## Links extraídos
-
-${list(result.links)}
-
-## Anexos MIME
-
-${list(result.attachments)}
-
-## Nomes mencionados no texto
-
-${list(result.mentions)}
-
-## Observações e informações ausentes
-
-${list([...result.notes, ...result.missing])}
-
-## Limitações
-
-Triagem educacional por regras; a pontuação não é probabilidade. Baixo risco não garante segurança. SPF, DKIM e DMARC são apenas valores declarados no arquivo, sem validação externa. Anexos não são executados nem inspecionados internamente.
-`;
-}
+export { report } from "./report.js";
