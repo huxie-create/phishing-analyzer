@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-07T16:13:31.434Z",
+  "url": "https://phishing-analyzer-alpha.vercel.app",
+  "deployment": "dpl_2KmUsZg6Wkng49tLJ3FQShpoUN8w",
+  "method": "Upload de cada EML pelo seletor de arquivos, clique em Analisar e leitura de pontuação/classificação na interface usando CUA; sem executar o motor via console.",
+  "consoleErrors": 0,
+  "rows": [
+    {
+      "id": "VR01",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VR02",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VR03",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VR04",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VR05",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VR06",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VR07",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VR08",
+      "score": 0,
+      "classification": "INCONCLUSIVO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VS01",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VS02",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VS03",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VS04",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VS05",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VS06",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VL01",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VL02",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VL03",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VL04",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VL05",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "VL06",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    }
+  ]
+}

@@ -119,6 +119,8 @@ Regras congeladas no commit `2532683` antes da seleção final e da primeira pon
 
 **12/20 expectativas atendidas. A ferramenta ainda não é confiável para decidir sozinha se um e-mail é seguro.** Passaram uma solicitação de troca da frase da carteira, um falso alerta bancário, uma fraude de encomenda milionária, extorsão, compra de cartões-presente e consentimento OAuth abusivo. Uma confirmação legítima de compra/envio recebeu falso alerta de cobrança. O caso visual inconclusivo não foi contado como detecção.
 
+Os 20 arquivos também foram carregados pela interface publicada na Vercel: pontuações e classificações coincidiram com o motor local, sem erros de console observados. Isso verifica a execução do site, não altera os 12/20 acertos. A versão passou em 75 testes automatizados de implementação.
+
 As correções foram desenvolvidas com os dois conjuntos anteriores: 38/40 expectativas atendidas, 2 inconclusivos e nenhum falso alarme nesses conjuntos. Dos 12 ataques que passaram na rodada imediatamente anterior, 11 agora são sinalizados e 1 fica inconclusivo. Os 3 falsos alarmes anteriores foram corrigidos. Uma newsletter antiga passou de baixo risco para inconclusiva pela falta de texto; essa cautela aumenta a necessidade de revisão manual. Esses conjuntos foram usados no desenvolvimento e não medem generalização.
 
 A seleção nova é pequena e manual; o autor dos exemplos sintéticos conhece o código. Não é amostragem aleatória, teste cego nem medida de desempenho em produção. Acurácias de rodadas com mensagens diferentes não são diretamente comparáveis. As mensagens reais vêm do Phishing Pot e incluem também fraude financeira e extorsão; os destinos não foram acessados ou periciados.
