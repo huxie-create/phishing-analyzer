@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-07T19:41:25.328Z",
+  "url": "https://phishing-analyzer-alpha.vercel.app",
+  "id": "dpl_Acr7eCyK5guETdeZkcUpvSXa5wsm",
+  "immutableURL": "https://phishing-analyzer-8iy6kdjdx-hugo1-09ed.vercel.app",
+  "deployedCommit": "c963fe3",
+  "engineCommit": "db9b1cda887c9e91a51c84de731036dca52cad6f",
+  "assets": [
+    {
+      "file": "index.html",
+      "bytes": 909,
+      "sha256": "f3a854fc04e125383185c36b9bfe81a7cb10c510143d4b0a96e8bed2f94a9ce2",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/analysis-worker-B6h7fI5s.js",
+      "bytes": 461256,
+      "sha256": "dff2cf63b18c551163a56a68f1445d4cadc09232ca9d48c9c5ef4e0f0d5e81e5",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/dommatrix-BeJvrYi3.js",
+      "bytes": 7561,
+      "sha256": "198443bb890324c9366eb9529c6d2708debcc38234421741770c746114966408",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/es-Bk9g3l3c.js",
+      "bytes": 421475,
+      "sha256": "a1da759527c2df2d38edc8df17e747189503a2a0cfcf0bacb4e9b69eaae728ea",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/index-B63IBVVT.js",
+      "bytes": 235673,
+      "sha256": "4c744218b9c61826378381d25051319745418b08f9793156117f687fad8cd295",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/index-o9VgXh2Q.css",
+      "bytes": 7986,
+      "sha256": "407d8a56298a07e98f43e6cac6e3ef7e5af1b916c2a7638d7a9bd441a92d57bb",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/pdf-DoKNUIu2.js",
+      "bytes": 503870,
+      "sha256": "49bc1a9fb4780849ffdd3ff0612cfc6b293e8c946b2fd58915e175ef78ebf9b6",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/pdf.worker-CHsg3-Hi.js",
+      "bytes": 1251057,
+      "sha256": "8b4aa2129332a61fca4c0b1b181bc23151edd2bd3afad651999b6e5fa6e889e7",
+      "matchesBuild": true
+    }
+  ],
+  "gitSyntheticFixtureHashesVerified": 6,
+  "gitProtocolHashVerified": true,
+  "frozenEngineUnchanged": true
+}

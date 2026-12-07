@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-07T19:41:24.005Z",
+  "url": "https://phishing-analyzer-alpha.vercel.app",
+  "id": "dpl_Acr7eCyK5guETdeZkcUpvSXa5wsm",
+  "immutableURL": "https://phishing-analyzer-8iy6kdjdx-hugo1-09ed.vercel.app",
+  "deployedCommit": "c963fe3",
+  "rulesVersion": "3.1.0",
+  "method": "Upload de 31 EML pelo seletor de arquivos, clique em Analisar e leitura de pontuação e rótulo visíveis via CUA. Nenhum motor executado pelo console.",
+  "consoleErrorsObserved": 0,
+  "reportVerified": "UC03: relatório exportado com versão 3.1.0, ausência de sinais, identidade não verificada e URL desarmada.",
+  "clearVerified": true,
+  "qualityDisclosureVerified": true,
+  "rows": [
+    {
+      "id": "PR01",
+      "group": "correcao",
+      "score": 6,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR03",
+      "group": "correcao",
+      "score": 6,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR04",
+      "group": "correcao",
+      "score": 6,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR08",
+      "group": "correcao",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR09",
+      "group": "correcao",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR11",
+      "group": "correcao",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR15",
+      "group": "correcao",
+      "score": 6,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR19",
+      "group": "correcao",
+      "score": 6,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "HL31",
+      "group": "correcao",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "HL33",
+      "group": "correcao",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "HL49",
+      "group": "correcao",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UR01",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UR02",
+      "group": "novo",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UR03",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UR04",
+      "group": "novo",
+      "score": 0,
+      "label": "ANÁLISE INCOMPLETA",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UR05",
+      "group": "novo",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UR06",
+      "group": "novo",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UR07",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UR08",
+      "group": "novo",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UL01",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UL02",
+      "group": "novo",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UL03",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UL04",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UL05",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UL06",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "US01",
+      "group": "novo",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "US02",
+      "group": "novo",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "US03",
+      "group": "novo",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UC01",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UC02",
+      "group": "novo",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UC03",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    }
+  ]
+}

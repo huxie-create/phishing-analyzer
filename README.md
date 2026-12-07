@@ -172,6 +172,8 @@ npm run test:reliability
 
 O último comando retorna código 1 devido à reprovação de eficácia e ao tamanho insuficiente da amostra. Os [resultados por mensagem e comparação](evaluation/holdout-v31/comparacao-20.json) e a [regressão dos 260 conhecidos](evaluation/holdout-v31/regressao-260.json) preservam falhas e inconclusivos. Tudo continua no navegador, sem IA remota, reputação externa ou envio da mensagem para análise.
 
+Na versão publicada, os 11 casos corrigidos e os 20 inéditos foram carregados individualmente pelo seletor de arquivos e analisados pelos controles do site. As [31 pontuações e rótulos observados](evaluation/holdout-v31/resultados-navegador.json) coincidem com o motor local, inclusive nos erros de classificação. Download do relatório, limpeza, avisos de limite e divulgação da avaliação foram verificados, sem erros de console observados. Os [oito arquivos publicados correspondem por SHA-256 ao build local](evaluation/holdout-v31/verificacao-publicacao.json); os hashes do protocolo, dos seis fictícios no Git e do motor congelado também foram conferidos.
+
 ### Validação histórica da versão 3.0 — 07/12/2026
 
 Para reproduzir esta rodada histórica, use o commit `61cd41f` em checkout separado.
