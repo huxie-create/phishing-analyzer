@@ -442,13 +442,13 @@ function App() {
           </div>
         </section>
         <details className="validation">
-          <summary>O que os testes mostram — versão 3.2</summary>
+          <summary>O que os testes mostram — versão 3.3</summary>
           <p>A versão atual não atingiu o critério mínimo definido para detecção de ataques reais. Nenhum resultado certifica segurança.</p>
           <ul>
-            <li>10 ataques reais novos: 3 sinalizados, 6 não sinalizados e 1 inconclusivo.</li>
-            <li>10 legítimos reais novos: 8 sem alerta, 1 falso alarme e 1 inconclusivo.</li>
+            <li>10 ataques reais novos: 3 sinalizados e 7 não sinalizados.</li>
+            <li>10 legítimos reais novos: 10 sem alerta; nenhum falso alarme neste lote.</li>
           </ul>
-          <p>Os 4 ataques e o falso alarme anteriores foram corrigidos. Nos 20 inéditos, houve 11 resultados corretos, igual à versão anterior nos mesmos arquivos. Corrigir exemplos conhecidos não comprova eficácia em mensagens novas.</p>
+          <p>Os 6 ataques e o falso alarme anteriores foram corrigidos. Nos 20 inéditos, houve 13 resultados corretos, igual à versão anterior nos mesmos arquivos. Corrigir exemplos conhecidos não comprova eficácia em mensagens novas.</p>
           <p>Demonstração educacional, sem capacidade de certificar segurança. Seleção pequena de acervos públicos, com ataques escolhidos manualmente e controles legítimos históricos. Vinte mensagens não atendem ao tamanho mínimo da avaliação de confiabilidade. Regras congeladas antes da pontuação; resultados preservados no GitHub.</p>
         </details>
         <footer>

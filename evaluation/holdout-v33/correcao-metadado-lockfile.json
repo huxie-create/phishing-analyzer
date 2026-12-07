@@ -1,0 +1,9 @@
+{
+  "file": "package-lock.json",
+  "originalSHA256": "83fdf7a6c408897596108ed8546b04b1a187fbd4516f138a71ac616e5ef8da21",
+  "correctedSHA256": "d87847683e7aaded62d4e38c1cb5468600b167ba917b3d385443d2aa8f30cee9",
+  "field": "packages.node_modules/dom-serializer.version",
+  "originalValue": "3.3.0",
+  "correctedValue": "3.2.0",
+  "reason": "A atualização da versão do projeto alterou por engano esse metadado. O pacote instalado, URL resolvida e integridade sempre corresponderam a 3.2.0; nenhum código de dependência ou regra foi alterado. Correção após pontuação, registrada separadamente sem modificar o protocolo original."
+}

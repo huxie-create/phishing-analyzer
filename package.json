@@ -10,7 +10,7 @@
     "test": "node --test *.test.js",
     "corpus:download": "node evaluation/download.mjs",
     "test:corpus": "node evaluation/run.mjs",
-    "test:reliability": "node evaluation/holdout-v32/run.mjs --check"
+    "test:reliability": "node evaluation/holdout-v33/run.mjs --check"
   },
   "dependencies": {
     "@thednp/dommatrix": "3.0.4",

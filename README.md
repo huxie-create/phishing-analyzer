@@ -42,6 +42,11 @@ Cada categoria soma pontos uma única vez. As regras continuam didáticas e a so
 
 | Categoria | O que procura | Pontos |
 | --- | --- | --- |
+| Contato por imagem | Alerta de acesso combinado com botão/imagem que abre e-mail para outra organização, inclusive CC/BCC | 4 |
+| Pesquisa premiada | Prêmio, escassez e botão de pesquisa externo; cobertura limitada de francês/português/inglês | 2 |
+| Empréstimo e dados | Solicitação de identificador pessoal e renda por e-mail, inclusive em texto extraído de PDF | 4 |
+| Cotação fora da área | Pedido de procurar produto fora da área do destinatário com Reply-To em outra organização | 2, além da divergência de resposta |
+| Patrimônio de terceiro | Convite para ajudar terceiro confidencial a movimentar fundos milionários e pedido de resposta | 4 |
 | Domínios divergentes | Diferença entre From e Reply-To | 2 |
 | Urgência | Pressão em português/inglês, prazos e ameaça de bloqueio | 2 |
 | Credenciais | Pedidos de senha, confirmação de acesso ou código MFA; citações educativas delimitadas e orientações negativas são desconsideradas | 2 |
@@ -140,7 +145,41 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 
 A versão 3 amplia a avaliação para 100 inéditos, incluindo controles legítimos reais. O histórico de vinte mensagens por rodada é mantido abaixo. Inconclusivos continuam separados de acertos e de detecções.
 
-### Rodada nova da versão 3.2 — 07/12/2026
+### Rodada nova da versão 3.3 — 07/12/2026
+
+Os seis ataques que passaram na rodada anterior agora são encaminhados à revisão: BR01, BR02, BR05, BR06, BR07 e BR09. A newsletter BL06 deixa de gerar falso alarme. As regras consideram links `mailto:` em imagens, pesquisa premiada com pressão, coleta de documento/renda em PDF, cotação fora da área e movimentação de patrimônio de terceiro. A regra de prêmio deixou de interpretar **“you won't”** como **“you won”** e passou a exigir valor e resgate próximos. Nenhum remetente foi colocado em lista de confiança.
+
+**172 testes de implementação passaram.** Nos **300 e-mails conhecidos**, houve 163 ataques sinalizados, 127 legítimos sem alerta e 10 inconclusivos: 290 expectativas atendidas, sem falsos positivos/negativos conclusivos. Esses dados participaram do desenvolvimento e não medem generalização.
+
+O motor foi congelado em `b554b47` antes de selecionar e pontuar **20 mensagens reais inéditas**. Os mesmos arquivos foram comparados com a versão 3.2:
+
+| Grupo | Versão 3.2 | Versão 3.3 |
+| --- | --- | --- |
+| 10 ataques reais | 3 sinalizados, 7 não sinalizados | 3 sinalizados, 7 não sinalizados |
+| 10 legítimos reais | 10 sem alerta, nenhum falso alarme | 10 sem alerta, nenhum falso alarme |
+
+**13/20 acertos; detecção de ataques de apenas 30%. Não houve ganho demonstrado neste lote.** Os sete ataques não sinalizados foram CR01–CR06 e CR10: entrega, fatura de telefonia, sincronização bancária, staking, duas propostas de doação/herança e prêmio de computador. Não houve inconclusivos nem erro de execução nesta seleção. Zero falso alarme em dez controles não demonstra ausência desse problema em produção.
+
+**Uso público: demonstração educacional de portfólio, sem confiabilidade para decidir se um e-mail é seguro.** A avaliação reprova o mínimo de detecção de 90% e não atende à amostra mínima de 20 ataques reais e 50 legítimos reais. Ausência de sinais não autoriza abrir links/anexos, pagar ou fornecer dados. As imagens não são interpretadas, os destinos não são visitados e a identidade não é validada.
+
+Os ataques vêm do [Phishing Pot](https://github.com/rf-peixoto/phishing_pot), por commit fixo, e os controles do [corpus SpamAssassin](https://spamassassin.apache.org/old/publiccorpus/readme.html). Foram revisados candidatos 427–480 sem pontuação; publicidade ambígua, arquivos acima de 2 MiB e cópias próximas foram excluídos. Arquivos inéditos não garantem famílias inéditas. Seleção manual, histórica, pequena e não cega; rótulos não equivalem a perícia independente. Regras, amostras, limiar e rótulos permaneceram congelados após a avaliação.
+
+Evidências: [protocolo e fontes](evaluation/holdout-v33/protocolo.json), [comparação por mensagem](evaluation/holdout-v33/comparacao-20.json), [regressão dos 300 conhecidos](evaluation/holdout-v33/regressao-300.json). Os corpos reais não são republicados no repositório. Toda análise permanece local ao navegador, sem IA remota ou envio do e-mail a serviços externos.
+
+Para reproduzir nesta versão:
+
+```sh
+npm ci
+npm test
+node evaluation/holdout-v33/run.mjs --download
+npm run test:reliability
+```
+
+O último comando retorna código 1 pela reprovação dos critérios de eficácia, não por erro de execução. Para reproduzir rodadas históricas, use o commit do motor indicado em cada protocolo.
+
+Nota de reprodução: após a pontuação, foi corrigido somente um metadado de versão no lockfile, alterado por engano ao atualizar a versão do projeto. `dom-serializer` instalado, URL e integridade sempre corresponderam a 3.2.0. A [correção auditada](evaluation/holdout-v33/correcao-metadado-lockfile.json) preserva o hash original e o corrigido; o comando verifica essa diferença exata. Código do motor, dependências executadas, protocolo e resultados foram preservados.
+
+### Histórico: versão 3.2 — 07/12/2026
 
 Os quatro ataques não sinalizados e o falso alarme da rodada 3.1 foram corrigidos. As regras reconhecem atualização de carteira associada a perda/bloqueio, cobrança com prazo para contatar suporte e obter reembolso, colaboração solicitada para liberar contratos superfaturados e botão externo de resgate de tokens com prazo. O domínio coincidir com o remetente não neutraliza uma ameaça de perda de ativos.
 
