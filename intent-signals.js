@@ -43,14 +43,23 @@ export function intentSignals(text) {
   const mailboxConsent = mailboxScope && persistentAccess ? consent : "";
 
   // A evidência é a ameaça junto da cobrança; não comprova que houve invasão.
-  const threat = positiveMatch(text,
-    /\b(?:i|we)\s+(?:will|can|shall)\b[^.!?;]{0,150}\b(?:share[ds]?|leak(?:ed)?|publish|expose|distribute)\b/)
-    || positiveMatch(text, /\b(?:vou|vamos|irei|iremos|posso|podemos|poderei)\b[^.!?;]{0,80}\b(?:divulgar|vazar|publicar|enviar|transmitir|partilhar|compartilhar)\b/);
-  const privateMaterial = /\b(?:videos?|fotos?|photos?|recordings?|gravacoes|dados|data|contacts?|contatos|contactos)\b/.test(text);
+  const threatPatterns = [
+    /\b(?:i|we)\s+(?:will|can|shall)\b[^.!?;]{0,150}\b(?:share[ds]?|leak(?:ed)?|publish|expose|distribute)\b/,
+    /\b(?:vou|vamos|irei|iremos|posso|podemos|poderei)\b[^.!?;]{0,80}\b(?:divulgar|vazar|publicar|enviar|transmitir|partilhar|compartilhar)\b/,
+  ];
+  const threats = threatPatterns.flatMap(pattern => [...text.matchAll(new RegExp(pattern.source, 'g'))])
+    .filter(match => positiveMatch(text.slice(Math.max(0, match.index - 45), match.index + match[0].length), /\b(?:i|we|vou|vamos|irei|iremos|posso|podemos|poderei)\b/));
+  // Publicar a gravação de uma aula não é ameaça. Procura conteúdo do destinatário
+  // ou pagamento explicitamente ligado a impedir a divulgação.
+  const privateThreat = threats.find(match => {
+    const context = text.slice(match.index, match.index + match[0].length + 180).split(/[.!?](?:\s|$)/)[0];
+    return /\b(?:your|suas?|seus?|private|privad[ao]s?|intim[ao]s?)\s+(?:private |personal |intimas? |privad[ao]s? )?(?:videos?|fotos?|photos?|recordings?|gravacoes|dados|data|correspondencia|correspondence|emails?|mensagens|messages)\b/.test(context);
+  })?.[0] || '';
+  const preventDisclosure = /\b(?:prevent|stop|impedir|evitar)\b[^.!?;]{0,50}\b(?:release|exposure|disclosure|divulgacao|publicacao)\b|\b(?:pagar|pagamento|pay|payment)\b[^.!?;]{0,50}\b(?:evita|impede)\b[^.!?;]{0,30}\bdivulgacao\b/.test(text);
   const extortionPayment = positiveMatch(text,
     /\b(?:transfer|send|pay|pague|pagar|transfira|transferir|envie|enviar|make the payment)\b[^.!?;]{0,90}\b(?:bitcoins?|btc|crypto|criptomoedas?|wallet|carteira|payment|pagamento|pix|dollars?|dolares|reais)\b/)
     || positiveMatch(text, /\b(?:pay|pague|transfira|transfer|send)\s+(?:me\s+)?(?:r\$|\$|€|£)\s*\d/);
-  const extortion = threat && privateMaterial && extortionPayment;
+  const extortion = extortionPayment && (privateThreat || (preventDisclosure ? threats[0]?.[0] : ''));
 
   const windfallContext = /\b(?:abandoned|unclaimed|heranca|inheritance|next of kin|prize|premio|winner|trunk boxes)\b/.test(text);
   const numericFortune = [...text.matchAll(/(?:r\$|[$£€]|\busd)\s*([\d][\d.,]*)/g)].some(m => {

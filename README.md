@@ -65,6 +65,9 @@ Cada categoria soma pontos uma única vez. As regras continuam didáticas e a so
 | Carteira encontrada | Saldo em criptomoeda, acesso fornecido e convite para sacar fundos encontrados | 4 |
 | Resgate com carteira | Airdrop/distribuição gratuita, pedido de resgate, conexão de carteira e navegação externa | 4 |
 | Recrutamento e identidade | Envio de documento e selfie em contexto de vaga ou entrevista | 4 |
+| Transferência sigilosa | Pedido monetário, segredo e orientação para não telefonar/contatar | 4 |
+| Macros | Documento ou planilha com instrução para habilitar macros/conteúdo ativo | 4 |
+| Processo e PIX | Encerramento condicionado a pagamento direto e comprovante em resposta | 4 |
 
 Na versão 2.1, a cobrança de entrega exige pedido de pagamento ou taxa pendente; recibos e avisos de rastreamento sozinhos não acionam a regra. Pedidos de recuperação também reconhecem frases de 12/24 palavras e mnemônicas. As evidências são pedidos encontrados no texto, não uma confirmação de identidade, invasão ou fraude.
 
@@ -73,6 +76,8 @@ Na versão 2.2, pedidos de envio de códigos/senhas ganham peso próprio; a recu
 Na versão 2.3, a análise combina ação, objeto e contexto em `request-signals.js`, incluindo verificação indireta de segredo e alteração de conta em espanhol. Consentimento amplo com link externo deixou de ser suficiente para pontuar: a finalidade declarada precisa ser incompatível com o acesso, como abrir um documento exigindo leitura persistente de toda a caixa postal. Não há exceção baseada em “aprovado pela TI”. Migrações legítimas deixam de receber esse alerta, mas pedidos maliciosos sem incompatibilidade explícita também podem passar. A nota de permissão sensível permanece.
 
 Na versão 2.4, citar rendimento percentual deixou de bastar para ativar oferta de investimento: é necessário convite para agir. Pedidos de software respeitam negação. Instruções de varredura explicitamente local são examinadas separadamente de pedidos online; um link dentro da própria instrução ainda merece revisão. Foram incluídos conexão de carteira para resgate, mais formas de ameaça/cobrança, troca de beneficiário no pagamento e envio de fotos dos números de resgate de vouchers. As combinações permanecem heurísticas e podem gerar erros.
+
+Na versão 2.5, a inscrição precisa ter investimento/rendimento como finalidade; inscrever-se em webinar sobre o assunto não basta. Divulgação de aula com cobrança não é tratada como ameaça de exposição de material privado. Pedidos de atualização cadastral, transferência sigilosa sem confirmação, habilitação de macros e encerramento de processo condicionado a PIX recebem sinais adicionais. O texto de PDFs participa das mesmas regras. Essas combinações pedem revisão, sem comprovar fraude ou execução de malware.
 
 Classificação: 0–2 pontos = baixo; 3–5 = médio; 6–10 = alto. A pontuação é uma regra didática, **não uma probabilidade de phishing**.
 
@@ -129,6 +134,8 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 ## Avaliação com 20 mensagens
 
 ### Rodada nova da versão 2.4 — 07/12/2026
+
+Resultado histórico, anterior à versão 2.5. Os cinco falsos negativos e dois falsos alarmes abaixo foram incorporados à regressão. Para reproduzir as regras 2.4, use o commit `a4785a0` em checkout separado.
 
 Os quatro ataques que passaram na versão 2.3 agora geram alerta; o boletim financeiro e a orientação de varredura local ficaram com 0 pontos. No reteste dos 120 e-mails conhecidos: 83 ataques sinalizados, 33 legítimos em baixo risco e 4 inconclusivos (116/120 expectativas atendidas). Esses casos foram usados no desenvolvimento e não medem generalização.
 

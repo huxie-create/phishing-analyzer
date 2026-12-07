@@ -8,7 +8,7 @@ import { inspectCalendar } from "./calendar-reader.js";
 import { domainKey } from "./software-signals.js";
 
 export { MAX_BYTES };
-export const RULES_VERSION = "2.4.0";
+export const RULES_VERSION = "2.5.0";
 const riskyExtension =
   /\.(zip|rar|exe|js|vbs|docm|html?|svg|iso|img|lnk|scr|bat|cmd|ps1|msi)$/i;
 const unique = (values) => [...new Set(values)];
@@ -170,6 +170,12 @@ export async function analyze(input, options = {}) {
     add("Suporte solicita desativação de proteção", signals.unsafeSupport, "Desativar antivírus ou firewall durante instalação ou controle remoto pode facilitar comprometimento. Confirme a necessidade por um canal conhecido.", 4);
   if (signals.covertTransfer)
     add("Transferência de fundos ocultos para conta pessoal", signals.covertTransfer, "A mensagem combina envio de fundos para a conta do destinatário com ocultação de rastros ou falta de beneficiário. Esse arranjo é compatível com fraude financeira.", 4);
+  if (signals.secretPayment)
+    add("Transferência sigilosa com bloqueio de confirmação", signals.secretPayment, "O pedido de dinheiro combina segredo e orientação para não telefonar ou contatar alguém. Confirme por um canal conhecido antes de transferir.", 4);
+  if (signals.activeDocument)
+    add("Documento solicita habilitação de macros", signals.activeDocument, "Habilitar macros ou conteúdo ativo pode executar código. O pedido exige revisão; a ferramenta não executa nem verifica o arquivo Office.", 4);
+  if (signals.processPayment)
+    add("Encerramento de processo condicionado a PIX por mensagem", signals.processPayment, "A mensagem condiciona o encerramento de processo a PIX e pede comprovante em resposta. Confira órgão, processo e cobrança por um canal conhecido; isso não comprova fraude.", 4);
   if (signals.foundWallet)
     add("Carteira encontrada com credenciais e promessa de retirada", "Saldo em criptomoeda, acesso fornecido e convite para sacar dinheiro supostamente encontrado.", "Essa combinação é uma isca de acesso a saldo. Não demonstra que o dinheiro exista ou que possa ser retirado.", 4);
   if (signals.rewardConnection && external.length)

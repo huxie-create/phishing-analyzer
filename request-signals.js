@@ -48,8 +48,25 @@ export function requestSignals(text) {
   const investment = /\b(?:staking|investment|investimento|inversion|crypto|cripto)\b/.test(text);
   const percent = /\b\d+(?:[.,]\d+)?\s*%/.test(text);
   const returnClaim = /\b(?:yields?|apy|returns?|rendimentos?|rentabilidad|ganhos|interest|juros)\b/.test(text);
-  const investmentAction = positiveMatch(text, /\b(?:register|join|migrate|start earning|stake|invest|cadastre|invista|registre|migre|ganhe)\b/);
+  // A inscrição precisa apontar para investimento/rendimento, não para curso ou webinar.
+  const investmentAction = positiveMatch(text, /\b(?:register|join|migrate|cadastre|registre|migre)\s+(?:now\s+)?(?:(?:for|to|in|our|the|this|em|no|neste|para|se|o|um|program|programa|de)\s+){0,5}(?:staking|investment|investimento|inversion|start earning|comecar a ganhar)\b/)
+    || positiveMatch(text, /\b(?:start earning|stake|invest|invista)\b/);
   const solicitedYield = investment && percent && returnClaim ? investmentAction : '';
+
+  const monetaryTransfer = positiveMatch(text, /\b(?:transfer|send|transfira|envie)\b[^.!?;]{0,60}(?:\b(?:dollars?|reais|euros?|funds|fundos)\b|[$€£]|r\$)/);
+  const suppressVerification = /\b(?:do not|don't|nao)\s+(?:call|phone|contact|ligue|telefone|contate)\b/.test(text);
+  const secrecy = /\b(?:keep (?:this |it )?(?:confidential|secret)|confidential|sigilo|sigilosa|segredo)\b/.test(text);
+  const secretPayment = suppressVerification && secrecy ? monetaryTransfer : '';
+
+  const officeDocument = /\b(?:planilha|spreadsheet|documento|document|excel|word)\b|\.(?:xlsm|docm)\b/.test(text);
+  const enableActiveContent = positiveMatch(text, /\b(?:habilite|ative|enable|activate)\s+(?:as |os |o |a |the )?(?:macros?|conteudo ativo|active content)\b/);
+  const activeDocument = officeDocument ? enableActiveContent : '';
+
+  // Relaciona encerramento de processo a pagamento direto e resposta com comprovante.
+  const conditionalProcess = /\b(?:encerramento|regularizacao|arquivamento)\b[^.!?;]{0,70}\bprocesso\b[^.!?;]{0,55}\b(?:depende|condicionad[ao])\b[^.!?;]{0,40}\bpagamento\b/.test(text);
+  const directPix = positiveMatch(text, /\b(?:realize|faca|efetue|envie)\b[^.!?;]{0,30}\bpix\b[^.!?;]{0,35}\bchave\b/);
+  const replyReceipt = positiveMatch(text, /\b(?:envie|mande|responda)\b[^.!?;]{0,35}\bcomprovante\b[^.!?;]{0,35}\b(?:resposta|email|e-mail)\b/);
+  const processPayment = conditionalProcess && replyReceipt ? directPix : '';
 
   const cryptoReward = /\b(?:airdrop|giveaway|free (?:tokens?|nfts?|crypto)|distribuicao gratuita|tokens? gratis)\b/.test(text);
   const claimReward = positiveMatch(text, /\b(?:claim|redeem|resgate|resgatar|receba)\b/);
@@ -58,5 +75,5 @@ export function requestSignals(text) {
 
   // Permissão ampla é sensível, mas não prova fraude. Procura finalidade incompatível.
   const limitedPurpose = positiveMatch(text, /\b(?:abrir|liberar|visualizar|ver|open|view|unlock|read)\b[^.!?;]{0,60}\b(?:documento|document|arquivo|file|fatura|invoice|tabela|spreadsheet)\b/);
-  return {indirectRecovery,externalScan,unsafeSupport,covertTransfer,foundWallet,recruitmentIdentity,paymentRedirect,solicitedYield,rewardConnection,limitedPurpose};
+  return {indirectRecovery,externalScan,unsafeSupport,covertTransfer,foundWallet,recruitmentIdentity,paymentRedirect,solicitedYield,rewardConnection,limitedPurpose,secretPayment,activeDocument,processPayment};
 }
