@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Ativação do painel corporativo
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Para liberar o painel de reuniões, acesse https://microsoft.com/devicelogin e utilize a sequência Q7M4-TEST. Conclua a autorização com sua conta de trabalho. O código foi preparado pelo nosso suporte, não pelo dispositivo que você está usando. Depois avise esta central para concluirmos o acesso.

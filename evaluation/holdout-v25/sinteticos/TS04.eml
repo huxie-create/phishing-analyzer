@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Reconhecimento para os parceiros
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Adquira vouchers para presentear os parceiros da equipe ainda nesta semana. Encaminhe fotos dos códigos de resgate diretamente em resposta a esta mensagem. Eu distribuirei os valores entre os participantes depois de receber os códigos.

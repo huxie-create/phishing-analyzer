@@ -133,6 +133,34 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 
 ## Avaliação com 20 mensagens
 
+### Rodada nova da versão 2.5 — 07/12/2026
+
+Os cinco ataques e os dois falsos alarmes da rodada 2.4 foram corrigidos. No reteste dos 140 e-mails conhecidos: 97 ataques sinalizados, 39 legítimos em baixo risco e 4 inconclusivos, sem falsos positivos ou negativos entre os resultados conclusivos (136/140 expectativas atendidas). Esses casos foram usados no desenvolvimento e não medem generalização.
+
+Regras congeladas no commit `5397e27` antes da seleção final e da primeira pontuação dos 20 inéditos: 8 reais, 6 ataques fictícios e 6 legítimos fictícios. Regras, limiar, amostras e rótulos foram mantidos após os resultados.
+
+| Resultado nos 20 novos | Quantidade |
+| --- | ---: |
+| Ataques sinalizados | 7 de 14 |
+| Ataques que passaram em baixo risco | 6 de 14 |
+| Ataques inconclusivos | 1 de 14 |
+| Legítimos em baixo risco | 5 de 6 |
+| Falsos alarmes | 1 de 6 |
+
+**12/20 expectativas atendidas; 3 dos 8 e-mails reais foram sinalizados. A ferramenta ainda não tem confiabilidade suficiente para decidir se um e-mail é seguro.** Os 135 testes automatizados passaram e o build foi concluído; isso verifica implementação, não eficácia em mensagens desconhecidas.
+
+Passaram em baixo risco: falsa guia de retirada, falsa intimação, pagamento recusado em streaming, campanha de staking, autorização por código de dispositivo e pedido de controle remoto em nome de banco. Uma assinatura eletrônica legítima em provedor externo gerou falso alarme. O PDF real sem texto extraível ficou inconclusivo e não foi contado como detecção. Não houve correção dessas novas falhas durante esta avaliação.
+
+Seleção manual, pequena e não cega. Os candidatos 257–280 do Phishing Pot foram revisados sem pontuação. Foram excluídas mensagens já examinadas, variantes muito próximas, publicidade ambígua e mensagens sem contexto suficiente. Há famílias de golpes já vistas, com arquivos distintos; o PDF real tem hash diferente dos anteriores. Os destinos não foram acessados ou periciados. Resultados de rodadas com mensagens diferentes não são diretamente comparáveis.
+
+Fontes, hashes, mensagens fictícias e resultados estão em `evaluation/holdout-v25/`. Para reproduzir:
+
+```sh
+node evaluation/holdout-v25/run.mjs --download
+```
+
+O avaliador verifica as regras congeladas e os bytes das amostras, baixa apenas os EML fixados do GitHub e preserva os erros/inconclusivos no resultado.
+
 ### Rodada nova da versão 2.4 — 07/12/2026
 
 Resultado histórico, anterior à versão 2.5. Os cinco falsos negativos e dois falsos alarmes abaixo foram incorporados à regressão. Para reproduzir as regras 2.4, use o commit `a4785a0` em checkout separado.

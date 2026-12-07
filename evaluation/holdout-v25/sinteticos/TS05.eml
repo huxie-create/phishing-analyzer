@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Protocolo de proteção da conta
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Uma tentativa de compra foi interrompida pelo setor de prevenção. Instale o AnyDesk em seu computador e envie o identificador de conexão para esta central. Aceite o acesso remoto do nosso técnico para que ele acompanhe sua sessão no internet banking e conclua a proteção da conta.

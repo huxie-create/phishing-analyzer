@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Migração agendada da caixa postal
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Durante a migração combinada, autorize o aplicativo a ler todas as mensagens e manter acesso à caixa postal até terminar a transferência. O serviço contratado aparece no catálogo interno. Revise o escopo com a equipe antes de iniciar. A migração copia e-mails para a nova conta corporativa.

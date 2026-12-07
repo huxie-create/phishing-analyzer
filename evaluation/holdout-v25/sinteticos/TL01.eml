@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Fatura do contrato de manutenção
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+A fatura de manutenção deste mês está disponível no portal habitual. Pague conforme o contrato usando o mesmo beneficiário e os mesmos dados bancários. Nenhuma mudança de conta foi solicitada. Em caso de dúvida, telefone para o número já registrado no contrato.

@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Re: Invoice 4819 - revised settlement details
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+The finance team has moved collections. Use the new bank account for invoice 4819. Replace the payment beneficiary with Example Collections and send the receipt to this mailbox. The old account must no longer be used.

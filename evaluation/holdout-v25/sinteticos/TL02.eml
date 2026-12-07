@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Contrato aguardando sua assinatura
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Conforme solicitado na reunião, confirme sua identidade para assinar o contrato em https://assinatura-contratada.example/contrato-481. O fluxo usa o provedor de assinatura que consta no contrato. Você também pode iniciar pelo portal habitual da empresa.

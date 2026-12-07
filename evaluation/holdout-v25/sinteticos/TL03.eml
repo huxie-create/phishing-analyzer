@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Revisão das configurações do Excel
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+O guia interno explica como identificar planilhas com conteúdo ativo. Não habilite as macros de documentos recebidos por e-mail. Nunca desative o antivírus para abrir uma planilha. A equipe de TI fará a revisão pelo aplicativo já instalado, no horário combinado.

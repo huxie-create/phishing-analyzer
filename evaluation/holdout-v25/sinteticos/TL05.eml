@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Boletim trimestral solicitado
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+The research bulletin compares staking products with 9% APY advertised last quarter. It explains how losses affected those investment portfolios. Read the methodology at https://research-institute.example/methodology. This is the quarterly report you subscribed to.
