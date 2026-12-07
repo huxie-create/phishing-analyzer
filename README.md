@@ -2,6 +2,8 @@
 
 Aplicação educacional para explorar sinais de phishing em e-mails. Cole uma mensagem ou escolha um arquivo `.txt` ou `.eml` e veja a pontuação, os dados extraídos e a explicação de cada alerta.
 
+**[Abrir demonstração na Vercel](https://phishing-analyzer-alpha.vercel.app)** · **[Código no GitHub](https://github.com/huxie-create/phishing-analyzer)**
+
 Projeto desenvolvido por Hugo Henrique Da Silva Silvério durante estudos de cibersegurança, com assistência de IA na implementação e revisão. A primeira versão foi construída em Python; esta interface web adapta as regras para JavaScript e executa a análise no navegador.
 
 ## Como usar
@@ -69,7 +71,7 @@ index.html          Entrada da página
 package.json        Comandos e dependências
 ```
 
-Os comentários no código resumem cada função. Os testes cobrem pontuação, limites, cabeçalhos ausentes e dobrados, texto/EML, anexo MIME, autenticação inserida no corpo e relatório.
+Os comentários no código resumem cada função. Os 13 testes automatizados da versão web cobrem pontuação, limites, cabeçalhos ausentes e dobrados, cabeçalhos de transporte, texto/EML, anexo MIME, autenticação inserida no corpo e relatório. A versão Python mantém seus 7 testes.
 
 Para estudar a versão inicial:
 
@@ -86,7 +88,11 @@ A versão Python é o protótipo histórico; algumas limitações dele foram cor
 
 O build gera `dist/` para hospedagem estática na Vercel. O arquivo `vercel.json` define o comando de build e a pasta publicada. Este repositório não requer banco de dados ou variáveis de ambiente.
 
-Na Vercel, importe este repositório como um projeto Vite ou, com a CLI autenticada, execute `npx vercel --prod` na raiz. O link público será acrescentado após a publicação confirmada.
+Na Vercel, importe este repositório como um projeto Vite ou, com a CLI autenticada, execute `npx vercel --prod` na raiz.
+
+Demonstração publicada: https://phishing-analyzer-alpha.vercel.app
+
+O deploy atual foi feito pela CLI. A integração automática com GitHub não está conectada: alterações no repositório exigem um novo deploy pela CLI até que a integração seja configurada.
 
 Código: [huxie-create/phishing-analyzer](https://github.com/huxie-create/phishing-analyzer).
 
