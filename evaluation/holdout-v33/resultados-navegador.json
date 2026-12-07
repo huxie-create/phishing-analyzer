@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-07T20:10:51.312Z",
+  "url": "https://phishing-analyzer-alpha.vercel.app",
+  "id": "dpl_3bxKVn4nfdJCvZC2yMVEYSrhqrzj",
+  "immutableURL": "https://phishing-analyzer-ohias7gy8-hugo1-09ed.vercel.app",
+  "sourceCommit": "fd8ea80",
+  "rulesVersion": "3.3.0",
+  "method": "27 EML carregados pelo seletor, analisados pelo botão e resultados visíveis lidos via CUA. Nenhuma execução do motor pelo console.",
+  "rows": [
+    {
+      "id": "BR01",
+      "score": 6,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR02",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR05",
+      "score": 6,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR07",
+      "score": 6,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR09",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BL06",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR06",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CR01",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CR02",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CR03",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CR04",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CR05",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CR06",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CR07",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CR08",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CR09",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CR10",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CL01",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CL02",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CL03",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CL04",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CL05",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CL06",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CL07",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CL08",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CL09",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "CL10",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    }
+  ],
+  "consoleErrorsObserved": 0,
+  "clearVerified": true,
+  "qualityDisclosureVerified": true
+}

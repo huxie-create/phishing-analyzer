@@ -179,6 +179,8 @@ O último comando retorna código 1 pela reprovação dos critérios de eficáci
 
 Nota de reprodução: após a pontuação, foi corrigido somente um metadado de versão no lockfile, alterado por engano ao atualizar a versão do projeto. `dom-serializer` instalado, URL e integridade sempre corresponderam a 3.2.0. A [correção auditada](evaluation/holdout-v33/correcao-metadado-lockfile.json) preserva o hash original e o corrigido; o comando verifica essa diferença exata. Código do motor, dependências executadas, protocolo e resultados foram preservados.
 
+As sete correções e os vinte inéditos foram conferidos na interface publicada, pelo seletor de arquivos e botão de análise. As [27 pontuações e rótulos observados](evaluation/holdout-v33/resultados-navegador.json) coincidem com o motor local, inclusive nas sete falhas novas. Download do relatório, avisos de limite, divulgação dos resultados e limpeza foram verificados, sem erro de console observado. Os [oito arquivos publicados correspondem ao build por SHA-256](evaluation/holdout-v33/verificacao-publicacao.json). Essa conferência confirma execução; não transforma os ataques que passaram em acertos.
+
 ### Histórico: versão 3.2 — 07/12/2026
 
 Os quatro ataques não sinalizados e o falso alarme da rodada 3.1 foram corrigidos. As regras reconhecem atualização de carteira associada a perda/bloqueio, cobrança com prazo para contatar suporte e obter reembolso, colaboração solicitada para liberar contratos superfaturados e botão externo de resgate de tokens com prazo. O domínio coincidir com o remetente não neutraliza uma ameaça de perda de ativos.

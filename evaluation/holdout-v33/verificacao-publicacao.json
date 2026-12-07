@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-07T20:10:51.973Z",
+  "url": "https://phishing-analyzer-alpha.vercel.app",
+  "id": "dpl_3bxKVn4nfdJCvZC2yMVEYSrhqrzj",
+  "immutableURL": "https://phishing-analyzer-ohias7gy8-hugo1-09ed.vercel.app",
+  "sourceCommit": "fd8ea80",
+  "engineCommit": "b554b4750fedc66ba62052f1428020e99b858442",
+  "assets": [
+    {
+      "file": "index.html",
+      "bytes": 909,
+      "sha256": "9ff45cb47fd118783c722e041dbc77f017e77fc1ffeed4e217ee636517f1a581",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/analysis-worker-Dr9Sif7W.js",
+      "bytes": 468469,
+      "sha256": "b9904fed26d45ec87ad5af42fb86a3d75fb3fa8fbc6b9aeaa23b41c1dffbb799",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/dommatrix-BeJvrYi3.js",
+      "bytes": 7561,
+      "sha256": "198443bb890324c9366eb9529c6d2708debcc38234421741770c746114966408",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/es-Bk9g3l3c.js",
+      "bytes": 421475,
+      "sha256": "a1da759527c2df2d38edc8df17e747189503a2a0cfcf0bacb4e9b69eaae728ea",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/index-DoKIiIh-.js",
+      "bytes": 235551,
+      "sha256": "09ae54535a04a573069dd2ecd1c03926f014da73b7358279252dfc9de79c15d7",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/index-o9VgXh2Q.css",
+      "bytes": 7986,
+      "sha256": "407d8a56298a07e98f43e6cac6e3ef7e5af1b916c2a7638d7a9bd441a92d57bb",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/pdf-DoKNUIu2.js",
+      "bytes": 503870,
+      "sha256": "49bc1a9fb4780849ffdd3ff0612cfc6b293e8c946b2fd58915e175ef78ebf9b6",
+      "matchesBuild": true
+    },
+    {
+      "file": "assets/pdf.worker-CHsg3-Hi.js",
+      "bytes": 1251057,
+      "sha256": "8b4aa2129332a61fca4c0b1b181bc23151edd2bd3afad651999b6e5fa6e889e7",
+      "matchesBuild": true
+    }
+  ],
+  "gitProtocolHashVerified": true,
+  "ruleSourcesUnchanged": true,
+  "lockfileMetadataCorrection": {
+    "file": "package-lock.json",
+    "originalSHA256": "83fdf7a6c408897596108ed8546b04b1a187fbd4516f138a71ac616e5ef8da21",
+    "correctedSHA256": "d87847683e7aaded62d4e38c1cb5468600b167ba917b3d385443d2aa8f30cee9",
+    "field": "packages.node_modules/dom-serializer.version",
+    "originalValue": "3.3.0",
+    "correctedValue": "3.2.0",
+    "reason": "A atualização da versão do projeto alterou por engano esse metadado. O pacote instalado, URL resolvida e integridade sempre corresponderam a 3.2.0; nenhum código de dependência ou regra foi alterado. Correção após pontuação, registrada separadamente sem modificar o protocolo original."
+  },
+  "realSampleHashesVerified": 20,
+  "realMessagesPublished": false
+}
