@@ -1,0 +1,7 @@
+From: equipe@servicos.example
+Subject: Security training notes
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Training example: "Urgent: enter your password immediately". Never share your password. Read the guide in the internal learning application; no action is required in this message.

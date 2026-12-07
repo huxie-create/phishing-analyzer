@@ -1,0 +1,7 @@
+From: equipe@servicos.example
+Subject: Artigos técnicos de fevereiro
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>Nesta edição reunimos artigos sobre manutenção preventiva, documentação de procedimentos, organização de ferramentas e preparação da equipe para os próximos projetos. As leituras são opcionais e ficam disponíveis durante todo o trimestre.</p><img src="https://midia-parceira.example/banner.png"><a href="https://rastreador-editorial.example/edicao">Ler os artigos</a>

@@ -1,0 +1,7 @@
+From: equipe@servicos.example
+Subject: Urgent: password change notification
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Your password was changed after your request. If you performed this change, no action is needed. If you did not, open the application already installed on your device and contact support there.

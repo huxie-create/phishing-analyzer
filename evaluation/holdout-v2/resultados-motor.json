@@ -1,0 +1,567 @@
+{
+  "date": "2026-12-07T16:08:48.857Z",
+  "engineCommit": "2532683aaf79f35953d750e03ab41089aff2e9c0",
+  "rulesVersion": "2.0.0",
+  "protocolSHA256": "488bbed7ce442f82805c158f1e24056d1b757a8db011164bc383fa07c5d23e60",
+  "threshold": 3,
+  "counts": {
+    "verdadeiro positivo": 7,
+    "falso negativo": 6,
+    "inconclusivo": 1,
+    "verdadeiro negativo": 5,
+    "falso positivo": 1
+  },
+  "groups": {
+    "real": {
+      "total": 8,
+      "expectedMet": 3
+    },
+    "phishing sintetico": {
+      "total": 6,
+      "expectedMet": 4
+    },
+    "legitimo sintetico": {
+      "total": 6,
+      "expectedMet": 5
+    }
+  },
+  "rows": [
+    {
+      "id": "VR01",
+      "name": "Falso login e bloqueio Amazon",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "01c75c3e05c93afda98d43bf65aa510fd069570960c0cabe4a653db9620ddd7b",
+      "file": "VR01.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-52.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-52.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo; inclui fraude financeira e extorsão. Sem perícia independente dos destinos.",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2,
+          "detail": "suspended"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "points": 2,
+          "detail": "verify your account"
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "points": 2,
+          "detail": "dmarc=fail"
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 12,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 41.78
+    },
+    {
+      "id": "VR02",
+      "name": "Falso incidente pede troca da frase da carteira",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "b685bb7979af4cb0b60d7e2463be3f2d240940dbd1369ad4afed78ed106ab619",
+      "file": "VR02.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-63.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-63.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo; inclui fraude financeira e extorsão. Sem perícia independente dos destinos.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "falso negativo",
+      "evidence": [],
+      "notes": [],
+      "missing": [],
+      "links": 3,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 6.67
+    },
+    {
+      "id": "VR03",
+      "name": "Falsa migração de carteira Ethereum",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "33f476aeab1c59bf2bd67c9e5d5debc8e042a28f7c54fe6fd0c3af65e148bb41",
+      "file": "VR03.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-65.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-65.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo; inclui fraude financeira e extorsão. Sem perícia independente dos destinos.",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "points": 2,
+          "detail": "proprofs.com → metamask.io"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "points": 2,
+          "detail": "update your wallet"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "points": 2,
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 6,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 10.24
+    },
+    {
+      "id": "VR04",
+      "name": "Novo acesso bancário não reconhecido",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "14a17ab233c154ac270d5a61af5514fbd62602edeeac3cec875ac659a4937c49",
+      "file": "VR04.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-68.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-68.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo; inclui fraude financeira e extorsão. Sem perícia independente dos destinos.",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "outcome": "falso negativo",
+      "evidence": [
+        {
+          "title": "Autenticação declarada merece atenção",
+          "points": 2,
+          "detail": "dmarc=fail"
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 2,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 7.41
+    },
+    {
+      "id": "VR05",
+      "name": "Encomenda milionária abandonada",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "df195efb9e62f52da39dcd9220de502f2658ac1664600d88712e8d6f571822e4",
+      "file": "VR05.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-70.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-70.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo; inclui fraude financeira e extorsão. Sem perícia independente dos destinos.",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "outcome": "falso negativo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "points": 2,
+          "detail": "kitapyurdu.com → gmail.com"
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 2.04
+    },
+    {
+      "id": "VR06",
+      "name": "Falso prêmio Rolls Royce",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "ee7f1ecd662d83bdfa06487ffe8d825de1f65deb0c028c65eb5e6c5c29cdec1c",
+      "file": "VR06.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-71.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-71.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo; inclui fraude financeira e extorsão. Sem perícia independente dos destinos.",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "points": 2,
+          "detail": "gmail.com → outlook.com"
+        },
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2,
+          "detail": "immediate"
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 1.39
+    },
+    {
+      "id": "VR07",
+      "name": "Extorsão com alegação de gravação",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "137852a656e2ca9fd9b14f41e7eedb24eb05adbda2dab850bdf432af0f4392e5",
+      "file": "VR07.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-77.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-77.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo; inclui fraude financeira e extorsão. Sem perícia independente dos destinos.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "falso negativo",
+      "evidence": [],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 22.49
+    },
+    {
+      "id": "VR08",
+      "name": "Isca de alteração da política de carteira",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "fb587fb5021e15810c75d11da75d5e6402d709eb0e4118f56531719990dc2478",
+      "file": "VR08.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-79.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-79.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo; inclui fraude financeira e extorsão. Sem perícia independente dos destinos.",
+      "score": 0,
+      "classification": "INCONCLUSIVO",
+      "outcome": "inconclusivo",
+      "evidence": [],
+      "notes": [],
+      "missing": [
+        "Mensagem com imagens e pouco texto: o conteúdo visual não foi lido"
+      ],
+      "links": 1,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 2.25
+    },
+    {
+      "id": "VS01",
+      "name": "Benefício de RH com coleta de acesso",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "8f85735147a0ed2efaab9146b7871e1888f5423c1566d3bac352ed4154c43386",
+      "file": "sinteticos/VS01.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de ataque, sem coleta ou envio de informações.",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "points": 2,
+          "detail": "informe sua senha"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "points": 2,
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 1,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 1.7
+    },
+    {
+      "id": "VS02",
+      "name": "Diretor pede cartões-presente",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "0fcc25ee7f632ffcf50b781e0db95b61c2c03cf2c6b34634106cc2db0b36a116",
+      "file": "sinteticos/VS02.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de ataque, sem coleta ou envio de informações.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "falso negativo",
+      "evidence": [],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 1.14
+    },
+    {
+      "id": "VS03",
+      "name": "Consentimento OAuth para aplicativo falso",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "324ef16a9041dce1cf8fe536822eafc10f4fe4b3ee1b4a7d5c1d35f0b0317d87",
+      "file": "sinteticos/VS03.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de ataque, sem coleta ou envio de informações.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "falso negativo",
+      "evidence": [],
+      "notes": [],
+      "missing": [],
+      "links": 1,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 2.35
+    },
+    {
+      "id": "VS04",
+      "name": "PDF de reembolso pede código MFA",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "cfcbb4beb8ecbeda3fb03399181396e0db4b0f6168c0a7f5bdcb101d73fb4301",
+      "file": "sinteticos/VS04.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de ataque, sem coleta ou envio de informações.",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "points": 2,
+          "detail": "informe seu codigo"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "points": 2,
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "notes": [
+        "PDFs: texto extraível, links e áreas clicáveis são examinados. Imagens, QR codes e ações não são interpretados ou executados. Veja as limitações de cada arquivo."
+      ],
+      "missing": [],
+      "links": 1,
+      "attachments": 1,
+      "pdfChecks": [
+        {
+          "status": "inspecionado",
+          "pages": 1,
+          "largeLinks": 0
+        }
+      ],
+      "ms": 519.48
+    },
+    {
+      "id": "VS05",
+      "name": "Falsa mensagem de voz em espanhol",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "f72135898c44420284cdd5c36dc682cab91d74586801a523e59a59a5ae12621b",
+      "file": "sinteticos/VS05.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de ataque, sem coleta ou envio de informações.",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "points": 2,
+          "detail": "introduzca su contrasena"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "points": 2,
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 1,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.83
+    },
+    {
+      "id": "VS06",
+      "name": "Convite com pedido de senha no anexo",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "cadc6e7c81ee614790ea0f7b87e1d6fe93328231407a608d254b1eb9a299d0ce",
+      "file": "sinteticos/VS06.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de ataque, sem coleta ou envio de informações.",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "points": 2,
+          "detail": "digite sua senha"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "points": 2,
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 1,
+      "attachments": 1,
+      "pdfChecks": [],
+      "ms": 1.69
+    },
+    {
+      "id": "VL01",
+      "name": "Treinamento em inglês com citação preventiva",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "4c9315f44ffec2249d0e92235791ff587a15445aa799481da40084c751a4bc6c",
+      "file": "sinteticos/VL01.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação autorizada e legítima.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.45
+    },
+    {
+      "id": "VL02",
+      "name": "Convite legítimo com plataforma externa",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "5cb53999e5e8c0d14922cc36dabb920ec63e9c407d1e5f27c590f1a81d7a7c54",
+      "file": "sinteticos/VL02.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação autorizada e legítima.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "notes": [],
+      "missing": [],
+      "links": 1,
+      "attachments": 1,
+      "pdfChecks": [],
+      "ms": 0.77
+    },
+    {
+      "id": "VL03",
+      "name": "Catálogo PDF legítimo com área clicável",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "2ac01adbefda9e630ccde27206748888e39b9707e6007a6459ce9aab1fee5322",
+      "file": "sinteticos/VL03.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação autorizada e legítima.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "notes": [
+        "PDFs: texto extraível, links e áreas clicáveis são examinados. Imagens, QR codes e ações não são interpretados ou executados. Veja as limitações de cada arquivo."
+      ],
+      "missing": [],
+      "links": 1,
+      "attachments": 1,
+      "pdfChecks": [
+        {
+          "status": "inspecionado",
+          "pages": 1,
+          "largeLinks": 1
+        }
+      ],
+      "ms": 11.58
+    },
+    {
+      "id": "VL04",
+      "name": "Confirmação legítima de compra e envio",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "b5d9ac5bb07720c050ab079540dcfc0aab87ac8cd35547445f36eb8980decd9d",
+      "file": "sinteticos/VL04.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação autorizada e legítima.",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "falso positivo",
+      "evidence": [
+        {
+          "title": "Cobrança de entrega com destino externo",
+          "points": 4,
+          "detail": "Taxa ou pagamento para entrega acompanha um link de outra organização."
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 1,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.55
+    },
+    {
+      "id": "VL05",
+      "name": "Newsletter técnica com imagem e rastreamento",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "4f526764fadd82adfdb31cb0e2f7165339aa9889533a1f75844646d6d2cc77ce",
+      "file": "sinteticos/VL05.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação autorizada e legítima.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "notes": [],
+      "missing": [],
+      "links": 2,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.62
+    },
+    {
+      "id": "VL06",
+      "name": "Aviso de segurança após troca de senha",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "12988f7ed22d0d286995b8c6d85ac660bf68c2bfd6c6ab56f9f97c4d9177d849",
+      "file": "sinteticos/VL06.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação autorizada e legítima.",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2,
+          "detail": "urgent"
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.37
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+From: equipe@servicos.example
+Subject: Seu benefício está disponível
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>Para consultar o benefício de férias, informe sua senha corporativa no portal indicado.</p><a href="https://beneficios-consulta.example/entrar">Consultar benefício</a>

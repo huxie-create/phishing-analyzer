@@ -1,0 +1,7 @@
+From: audio@central-voz.example
+Subject: Tiene un mensaje de voz
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Para escuchar la grabación, introduzca su contraseña en https://buzon-audio.example/escuchar. El audio estará disponible en esa página.

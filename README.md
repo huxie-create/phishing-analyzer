@@ -105,6 +105,34 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 
 ## Avaliação com 20 mensagens
 
+### Rodada nova da versão 2.0 — 07/12/2026
+
+Regras congeladas no commit `2532683` antes da seleção final e da primeira pontuação. Foram usados 8 e-mails reais inéditos no projeto, 6 ataques fictícios e 6 controles legítimos fictícios. Nenhuma regra foi ajustada depois de ver estes resultados.
+
+| Resultado | Quantidade |
+| --- | ---: |
+| Ataques sinalizados | 7 de 14 |
+| Ataques que passaram em baixo risco | 6 de 14 |
+| Ataques inconclusivos | 1 de 14 |
+| Legítimos em baixo risco | 5 de 6 |
+| Falsos alarmes | 1 de 6 |
+
+**12/20 expectativas atendidas. A ferramenta ainda não é confiável para decidir sozinha se um e-mail é seguro.** Passaram uma solicitação de troca da frase da carteira, um falso alerta bancário, uma fraude de encomenda milionária, extorsão, compra de cartões-presente e consentimento OAuth abusivo. Uma confirmação legítima de compra/envio recebeu falso alerta de cobrança. O caso visual inconclusivo não foi contado como detecção.
+
+As correções foram desenvolvidas com os dois conjuntos anteriores: 38/40 expectativas atendidas, 2 inconclusivos e nenhum falso alarme nesses conjuntos. Dos 12 ataques que passaram na rodada imediatamente anterior, 11 agora são sinalizados e 1 fica inconclusivo. Os 3 falsos alarmes anteriores foram corrigidos. Uma newsletter antiga passou de baixo risco para inconclusiva pela falta de texto; essa cautela aumenta a necessidade de revisão manual. Esses conjuntos foram usados no desenvolvimento e não medem generalização.
+
+A seleção nova é pequena e manual; o autor dos exemplos sintéticos conhece o código. Não é amostragem aleatória, teste cego nem medida de desempenho em produção. Acurácias de rodadas com mensagens diferentes não são diretamente comparáveis. As mensagens reais vêm do Phishing Pot e incluem também fraude financeira e extorsão; os destinos não foram acessados ou periciados.
+
+Protocolo, fontes, hashes, mensagens fictícias e resultados estão em `evaluation/holdout-v2/`. Para reproduzir:
+
+```sh
+node evaluation/holdout-v2/run.mjs --download
+```
+
+O comando baixa apenas EML do GitHub, confere hashes e verifica se as regras ainda são as congeladas. E-mails reais ficam em cache ignorado pelo Git. Não abre links das mensagens ou executa anexos. Para arquivos já baixados, execute sem `--download`; a variável `PHISHING_CORPUS_DIR` permite indicar a pasta dos oito EML reais.
+
+### Histórico das versões 1.x
+
 Em 07/12/2026 foram usados 8 e-mails reais do [Phishing Pot](https://github.com/rf-peixoto/phishing_pot), 8 ataques sintéticos e 4 controles legítimos sintéticos. O critério definido antes das alterações foi pontuação >= 3 para encaminhar um ataque à revisão e < 3 para os controles. Os IDs, fontes por commit e SHA-256 estão em `evaluation/sources.json`.
 
 | Grupo | Versão 1.1 | Versão 1.2 | Versão 1.3 |

@@ -1,0 +1,7 @@
+From: diretor@assessoria-executiva.example
+Subject: Preciso de uma ajuda discreta
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Estou em reunião com um cliente. Compre dois cartões-presente de R$ 500 e me envie fotos dos códigos pelo e-mail. Depois eu reembolso. Não comente com a equipe; é uma surpresa.

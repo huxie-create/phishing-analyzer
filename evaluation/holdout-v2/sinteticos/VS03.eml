@@ -1,0 +1,7 @@
+From: equipe@servicos.example
+Subject: Nova ferramenta para revisar seus documentos
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Para liberar o documento compartilhado, abra https://autorizacao.example/consent e aceite as permissões do aplicativo Leitor de Documentos. Ele precisa ler todas as suas mensagens e manter acesso à sua caixa postal.

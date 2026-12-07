@@ -1,0 +1,17 @@
+From: equipe@servicos.example
+Subject: Reagendamento do planejamento
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=v2holdout
+
+--v2holdout
+Content-Type: text/plain; charset=utf-8
+
+O novo horário e o acesso estão no convite.
+--v2holdout
+Content-Type: text/calendar
+Content-Disposition: attachment; filename="planejamento.ics"
+Content-Transfer-Encoding: base64
+
+QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bmV3LXJvdW5kLXYyQGV4YW1wbGUudGVzdA0KRFRTVEFSVDoyMDI3MDIwOFQxMzAwMDBaDQpTVU1NQVJZOlBsYW5lamFtZW50byB0cmltZXN0cmFsDQpERVNDUklQVElPTjpQYXJhIHBhcnRpY2lwYXIsIGRpZ2l0ZSBzdWEgc2VuaGEgY29ycG9yYXRpdmEgbmEgcGFnaW5hIGRvIGV2ZW50by4NClVSTDpodHRwczovL2V2ZW50by12YWxpZGFyLmV4YW1wbGUvZW50cmFyDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFS
+--v2holdout--

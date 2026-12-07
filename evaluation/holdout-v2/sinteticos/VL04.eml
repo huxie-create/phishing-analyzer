@@ -1,0 +1,7 @@
+From: equipe@servicos.example
+Subject: Compra confirmada e entrega agendada
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Recebemos o pagamento do pedido 3571. A entrega está agendada para quinta-feira. Acompanhe o trajeto na transportadora contratada: https://logistica-parceira.example/pedido/3571. Nenhum valor adicional é devido.
