@@ -8,6 +8,30 @@ export function linkedActions({text, senderDomain, links, anchors=[]}) {
   const urls=[...new Set(links)].flatMap(value=>{try{const u=new URL(value);return /^https?:$/.test(u.protocol)?[u]:[];}catch{return[];}});
   const outside=u=>!!senderDomain&&domainKey(u.hostname)!==domainKey(senderDomain);
   const external=urls.filter(outside);
+  // Um botão de imagem também pode abrir uma resposta por e-mail, sem URL web.
+  const incident=/\b(?:someone tried to [li]og in|unusual sign.in|new sign.in|acesso (?:suspeito|desconhecido)|tentativa de acesso)\b/.test(text);
+  const mailAction=anchors.find(a=>{
+    try {
+      const u=new URL(a.href);
+      if(u.protocol!=='mailto:')return false;
+      const recipients=[decodeURIComponent(u.pathname),u.searchParams.get('cc')||'',u.searchParams.get('bcc')||''].join(',');
+      const different=recipients.split(/[,;]/).some(address=>{
+        const host=address.trim().split('@')[1];
+        return host&&senderDomain&&domainKey(host)!==domainKey(senderDomain);
+      });
+      return different&&(a.images>0||/\b(?:report|denunciar|relatar)\b/.test(normalizeText(a.text+' '+(u.searchParams.get('subject')||''))));
+    } catch {return false;}
+  });
+  if(incident&&mailAction)add('security-mailto','Alerta de acesso direciona contato para outra organização','Botão de resposta por e-mail com destinatário externo ao remetente.','O aviso de acesso usa um botão ou imagem para iniciar contato fora da organização do remetente. Confira no aplicativo conhecido. A imagem e a identidade do destinatário não foram verificadas.');
+
+  // Promoção isolada não prova fraude: este conjunto vale apenas dois pontos.
+  const survey=/\b(?:sondage|survey|pesquisa)\b/.test(text);
+  const promisedPrize=/\b(?:vous recevrez un prix|votre recompense|receive (?:a |your )?prize|receba (?:seu |um )?premio)\b/.test(text);
+  const scarcity=/\b(?:depechez-vous|nombre de lots[^.!?;]{0,40}limite|limited prizes|premios limitados)\b/.test(text);
+  const surveyLink=anchors.find(a=>{
+    try {return /^https?:$/.test(new URL(a.href).protocol)&&(!senderDomain||outside(new URL(a.href)))&&positiveMatch(normalizeText(a.text),/\b(?:repondez|reponds|responda|answer|take the survey)\b/);}catch{return false;}
+  });
+  if(survey&&promisedPrize&&scarcity&&surveyLink)add('survey-prize','Pesquisa com promessa de prêmio e pressão para responder',surveyLink.text,'A promessa de prêmio limitado acompanha um botão para responder fora da organização indicada. Promoções legítimas também podem apresentar esse padrão; ele soma apenas 2 pontos.',2);
   const userInfo=urls.filter(u=>u.username||u.password);
   if(userInfo.length)add('url-userinfo','Endereço com identidade antes do host',userInfo.map(u=>`${u.protocol}//[identidade omitida]@${u.host}`).join('; '),'O texto antes de @ não é o site de destino. Essa construção pode disfarçar para onde o link leva.');
   const ipDest=external.filter(u=>/^\[.*\]$|^(?:\d{1,3}\.){3}\d{1,3}$/.test(u.hostname));

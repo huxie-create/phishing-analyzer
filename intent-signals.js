@@ -62,16 +62,20 @@ export function intentSignals(text) {
   const extortion = extortionPayment && (privateThreat || (preventDisclosure ? threats[0]?.[0] : ''));
 
   const windfallContext = /\b(?:abandoned|unclaimed|heranca|inheritance|next of kin|prize|premio|winner|trunk boxes)\b/.test(text);
-  const numericFortune = [...text.matchAll(/(?:r\$|[$£€]|\busd)\s*([\d][\d.,]*)/g)].some(m => {
+  const hasLargeAmount = value => [...value.matchAll(/(?:r\$|[$£€]|\busd)\s*([\d][\d.,]*)/g)].some(m => {
     const units = m[1].replace(/[.,]+$/, "").replace(/[.,]\d{2}$/, "").replace(/[.,]/g, "");
     return Number(units) >= 1_000_000;
-  });
-  const largeAmount = numericFortune || /(?:\d[\d.,]*\s*(?:millions?|milhoes|milhao)\b|\bmillions?\b|[$£€]\s*\d+(?:[.,]\d+)?\s*m\b)/.test(text);
+  }) || /(?:\d[\d.,]*\s*(?:millions?|milhoes|milhao)\b|[$£€]\s*\d+(?:[.,]\d+)?\s*m\b)/.test(value);
+  const largeAmount = hasLargeAmount(text);
   const windfallRequest = positiveMatch(text,
     /\b(?:reconfirm|confirm|send|provide|informe|envie|confirme)\b[^.!?;]{0,100}\b(?:full name|full address|phone number|nome completo|endereco|telefone|bank details)\b/);
   const abandonedFortune = windfallContext && largeAmount && windfallRequest;
-  const prizeClaim = /\b(?:won you|you (?:have )?won|selected (?:you|as)|ganhou|foi selecionad[ao]|premiad[ao])\b/.test(text)
-    && largeAmount && positiveMatch(text, /\b(?:get back to me|reply|respond|contact me|claim|responda|entre em contato|resgate)\b/);
+  // “You won't” não é “you won”. Prêmio, valor e resgate precisam estar próximos.
+  const prizeClaim = [...text.matchAll(/\b(?:won you|you (?:have )?won(?!['’]t)|selected (?:you|as)|ganhou|foi selecionad[ao]|premiad[ao])\b/g)].some(m=>{
+    const nearby=text.slice(Math.max(0,m.index-600),m.index+600);
+    const amount=hasLargeAmount(nearby);
+    return amount && !!positiveMatch(nearby,/\b(?:get back to me|reply|respond|contact me|claim|responda|entre em contato|resgate)\b/);
+  });
 
   const accountIncident = /\b(?:novo acesso|new sign.in|unusual sign.in|acesso (?:suspeito|desconhecido)|nao reconheco este acesso|report the user|report (?:this |the )?activity|removeu (?:seu |o )?metodo de duas etapas|(?:two.factor|second factor) (?:was )?(?:removed|disabled)|nao fui eu|nao reconheco (?:esta |essa |a )?(?:transferencia|transacao|compra)|cancele (?:sua |a )?transferencia)\b/.test(text);
   const tokenSync = /\b(?:itoken|token|bancari[ao]|caixas eletronicos)\b/.test(text)

@@ -68,9 +68,10 @@ export function readHtml(html = "") {
         if (blockTags.has(name)) chunks.push("\n");
         if (name === "img") {
           images++;
+          if (anchor) anchor.images++;
         }
         if (name === "a") {
-          anchor = { href: attributes.href || "", text: "" };
+          anchor = { href: attributes.href || "", text: "", images: 0 };
           if (/^(?:data|javascript|file|vbscript):/i.test(anchor.href.trim()))
             unsupportedLinks.push(anchor.href.trim().split(':')[0].toLowerCase());
           if (/^https?:\/\//i.test(anchor.href.trim()))
@@ -90,7 +91,7 @@ export function readHtml(html = "") {
       },
       onclosetag(name) {
         if (name === "a" && anchor) {
-          anchors.push({href:anchor.href.trim(),text:anchor.text.trim()});
+          anchors.push({href:anchor.href.trim(),text:anchor.text.trim(),images:anchor.images});
           const shown = anchor.text.trim();
           if (
             /^(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:[/:?#][^\s<>]*)?$/i.test(shown) &&

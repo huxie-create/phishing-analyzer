@@ -1,10 +1,26 @@
 import {positiveMatch} from './intent-signals.js';
 
 // Combina pedidos financeiros com a finalidade declarada, sem listas de remetentes.
-export function financialContext(text,{external=false,mixedWords=[],notes=[]}={}) {
+export function financialContext(text,{external=false,replyMismatch=false,mixedWords=[],notes=[]}={}) {
   const evidence=[];
   const add=(id,title,detail,reason)=>evidence.push({id,title,detail,reason,points:4});
   const reply=positiveMatch(text,/\b(?:reply|respond|response|contact me|get back to me|responda|retorne|volte a nos|entre em contato)\b/);
+  const loan=/\b(?:loan|emprestimo|credito pessoal)\b/.test(text);
+  const identityByEmail=positiveMatch(text,/\b(?:send|envie|encaminhe)\s+(?:an? |um |o )?(?:e-?mail|email)\b[^.!?;]{0,80}\b(?:id number|identity number|cpf|numero (?:do documento|de identidade))\b/);
+  if(loan&&identityByEmail&&/\b(?:monthly income|renda mensal|salario)\b/.test(text))
+    add('loan-identity-email','Empréstimo solicita documento e renda por e-mail',identityByEmail,'O pedido reúne identificador pessoal e renda em resposta por e-mail. Confirme a instituição e seu canal de coleta antes de compartilhar; o texto extraído de PDF também é examinado.');
+
+  const procurement=/\b(?:quotation|tender|cotacao|licitacao)\b/.test(text);
+  const outsideScope=/\b(?:out(?:side)? of your scope|outside your (?:normal )?scope|fora (?:da )?sua (?:area|especialidade|atividade))\b/.test(text);
+  const sourceProduct=positiveMatch(text,/\b(?:we would like you to|please|pedimos que|solicitamos que)\s+(?:source|procure|providencie)\b/);
+  if(procurement&&outsideScope&&sourceProduct&&replyMismatch)
+    evidence.push({id:'out-of-scope-procurement',title:'Cotação fora da área com resposta em outro domínio',detail:sourceProduct,reason:'A mensagem reconhece que o produto está fora da área do destinatário e pede que ele o procure, encaminhando a resposta a outro domínio. Confira o comprador por um canal conhecido; terceirização legítima também pode apresentar essa combinação.',points:2});
+
+  const thirdParty=/\b(?:confidential client|cliente confidencial|she is looking for someone|he is looking for someone)\b/.test(text);
+  const manageFunds=positiveMatch(text,/\b(?:help (?:her|him)|ajude (?:ela|ele))\b[^!?;]{0,150}\b(?:funds|assets?|patrimonio|fundos)\b/);
+  const largeFunds=/\b\d+(?:[.,]\d+)?\s*(?:m|millions?|milhoes)\s*(?:usd|dollars?|euros?)\b|[$€£]\s*\d+(?:[.,]\d+)?\s*(?:m|millions?)\b/.test(text);
+  if(thirdParty&&manageFunds&&largeFunds&&reply&&/\b(?:move|receive|manage|reinvest|movimentar|receber|reinvestir)\b/.test(manageFunds))
+    add('third-party-funds','Convite para movimentar patrimônio milionário de terceiro',manageFunds,'A mensagem solicita ajuda para receber ou administrar dinheiro de terceiro confidencial e pede resposta. Confirme identidade, origem dos recursos e vínculo por um canal independente.');
   const abandoned=/\b(?:fundos?|fund)\b[^.!?;]{0,100}\b(?:abandonad[oa]|abandonou|abandoned|unclaimed)\b|\b(?:abandoned|unclaimed)\b[^.!?;]{0,60}\b(?:funds?|money)\b/.test(text);
   if(abandoned&&reply&&/\b(?:transferencia bancaria|bank transfer|wire transfer|liberad[oa]|release)\b/.test(text))
     add('abandoned-release','Liberação de fundos abandonados pede resposta',reply,'A promessa de liberar fundos abandonados por resposta combina elementos de fraude financeira. Confirme a existência do valor por um canal conhecido.');
