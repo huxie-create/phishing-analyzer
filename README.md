@@ -174,6 +174,8 @@ npm run test:reliability
 
 O último comando retorna código 1 porque a avaliação de eficácia falhou e a amostra é insuficiente. A [regressão dos 280 conhecidos](evaluation/holdout-v32/regressao-280.json) é separada da avaliação inédita.
 
+As cinco correções e os vinte inéditos também foram conferidos na interface publicada, pelo seletor de arquivos e botão de análise. As [25 pontuações e rótulos](evaluation/holdout-v32/resultados-navegador.json) coincidem com o motor local, inclusive nos erros de classificação. Relatório exportado, nota sobre KYC, avisos de limite, divulgação dos resultados e limpeza foram verificados, sem erros de console observados. Os [oito arquivos publicados correspondem ao build por SHA-256](evaluation/holdout-v32/verificacao-publicacao.json); o protocolo no Git e o motor congelado permaneceram inalterados.
+
 ### Rodada histórica da versão 3.1 — 07/12/2026
 
 Para reproduzir esta rodada histórica, use o commit `168f271` em checkout separado.

@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-07T19:56:03.180Z",
+  "url": "https://phishing-analyzer-alpha.vercel.app",
+  "id": "dpl_BtfA3uNrnsgc1jamDBUiZU6y5eLk",
+  "immutableURL": "https://phishing-analyzer-okps0pixq-hugo1-09ed.vercel.app",
+  "sourceCommit": "8cd099a",
+  "rulesVersion": "3.2.0",
+  "method": "25 EML carregados pelo seletor, analisados pelo botão e resultados visíveis lidos via CUA; cinco correções e vinte inéditos. Nenhuma execução do motor no console.",
+  "consoleErrorsObserved": 0,
+  "reportVerified": "UC02: versão 3.2.0, nota sobre KYC sem vínculo verificado, ausência de sinais, identidade não verificada e URL desarmada.",
+  "clearVerified": true,
+  "qualityDisclosureVerified": true,
+  "rows": [
+    {
+      "id": "UR01",
+      "group": "correcao",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UR02",
+      "group": "correcao",
+      "score": 6,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UR03",
+      "group": "correcao",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UR07",
+      "group": "correcao",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "UC02",
+      "group": "correcao",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR01",
+      "group": "novo",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR02",
+      "group": "novo",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR03",
+      "group": "novo",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR04",
+      "group": "novo",
+      "score": 2,
+      "label": "ANÁLISE INCOMPLETA",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR05",
+      "group": "novo",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR06",
+      "group": "novo",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR07",
+      "group": "novo",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR08",
+      "group": "novo",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR09",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BR10",
+      "group": "novo",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BL01",
+      "group": "novo",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BL02",
+      "group": "novo",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BL03",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BL04",
+      "group": "novo",
+      "score": 0,
+      "label": "ANÁLISE INCOMPLETA",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BL05",
+      "group": "novo",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BL06",
+      "group": "novo",
+      "score": 6,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BL07",
+      "group": "novo",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BL08",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BL09",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "BL10",
+      "group": "novo",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    }
+  ]
+}
