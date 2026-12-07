@@ -29,7 +29,9 @@ const urgencyRules = [
   /\b(?:duas|dos|two) horas?\b/,
 ];
 const credentialRules = [
-  /\b(?:informe|envie|digite|confirme|introduzca|ingrese|enter|provide|submit|send|confirm)\b[^.!?;]{0,65}\b(?:senha|password|contrasena|credenciais|credentials|codigo|code|dados de acesso)\b/,
+  /\b(?:informe|envie|digite|confirme|introduzca|ingrese|enter|provide|submit|send|confirm)\b[^.!?;]{0,65}\b(?:senha|password|contrasena|credenciais|credentials|dados de acesso)\b/,
+  // Um código promocional ou trecho de programação não é um código de acesso.
+  /\b(?:informe|envie|digite|confirme|introduzca|ingrese|enter|provide|submit|send|confirm)\s+(?:(?:o|seu|your|the|a|one-time|verification|security|authentication|access|sms|mfa|otp)\s+){0,3}(?:codigo|code)\b(?!\s+(?:promocional|de desconto|fonte)\b)/,
   /\bconfirme seus dados\b/,
   /\b(?:atualize|atualizar)\s+(?:os? |seus? |os? seus? )?(?:dados|cadastro)\b/,
   /\b(?:atualize|confirme|update|confirm)\s+(?:suas? |as |as suas |your )?(?:informacoes de pagamento|dados de pagamento|payment (?:information|details)|billing (?:information|details))\b/,
@@ -62,8 +64,7 @@ export function contentSignals(value) {
     ...requests,
     paymentChange: requests.paymentRedirect || /\b(?:nova|novo|new|updated|alterad[ao])\b[^.!?;]{0,45}\b(?:chave pix|conta bancaria|bank account|bank details|routing|iban|dados bancarios)\b/.test(text)
       || /\b(?:substitua|altere|change|replace)\b[^.!?;]{0,60}\b(?:conta|iban|bank|pagamento|payment)\b/.test(text),
-    windfall: intents.abandonedFortune || intents.prizeClaim || (/\b(?:inheritance|next of kin|heranca|lottery|loteria|million|milhoes)\b/.test(text)
-      && /\b(?:transfer|transferring|transferencia|assistance|claim|resgatar|beneficiary|beneficiario)\b/.test(text)),
+    windfall: intents.abandonedFortune || intents.prizeClaim || requests.fortuneTransfer,
     // Um rendimento citado em relatório não é, por si só, uma oferta para agir.
     yieldOffer: requests.solicitedYield,
   };

@@ -49,9 +49,20 @@ export function requestSignals(text) {
   const percent = /\b\d+(?:[.,]\d+)?\s*%/.test(text);
   const returnClaim = /\b(?:yields?|apy|roi|returns?|rendimentos?|rentabilidad|ganhos|interest|juros)\b/.test(text);
   // A inscrição precisa apontar para investimento/rendimento, não para curso ou webinar.
-  const investmentAction = positiveMatch(text, /\b(?:register|join|migrate|cadastre|registre|migre)\s+(?:now\s+)?(?:(?:for|to|in|our|the|this|em|no|neste|para|se|o|um|program|programa|de)\s+){0,5}(?:staking|investment|investimento|inversion|start earning|comecar a ganhar)\b/)
-    || positiveMatch(text, /\b(?:start earning|stake|invest|invista|earn by staking|ganhe com staking)\b/);
-  const solicitedYield = investment && percent && returnClaim ? investmentAction : '';
+  const investmentPattern = /\b(?:register|join|migrate|cadastre|registre|migre)\s+(?:now\s+)?(?:(?:for|to|in|our|the|this|em|no|neste|para|se|o|um|program|programa|de)\s+){0,5}(?:staking|investment|investimento|inversion|start earning|comecar a ganhar)\b|\b(?:start earning|earn (?:[a-z]{2,12} )?by staking|ganhe com staking)\b|\b(?:stake|invest|invista)\s+(?:(?:your|the|seus|em|in|now|agora)\s+){0,2}(?:tokens?|funds|fundos|money|dinheiro|crypto|criptomoedas?|staking|our|this|este|\d|[$€£])/;
+  // Procura ação e rendimento no mesmo trecho. “Its stake in a company” é um substantivo.
+  const solicitedYield = investment && percent && returnClaim ? [...text.matchAll(new RegExp(investmentPattern.source,'g'))].find(m=>{
+    const nearby=text.slice(Math.max(0,m.index-600),m.index+m[0].length+600);
+    return positiveMatch(text.slice(Math.max(0,m.index-45),m.index+m[0].length),investmentPattern)
+      && /\b\d+(?:[.,]\d+)?\s*%/.test(nearby) && /\b(?:yields?|apy|roi|returns?|rendimentos?|rentabilidad|ganhos|interest|juros)\b/.test(nearby);
+  })?.[0] || '' : '';
+
+  // Não combina “transferência de arquivos” com “milhão de vagas” em outra seção.
+  const fortuneTransfer = [...text.matchAll(/\b(?:inheritance|next of kin|heranca|lottery|loteria|millions?|milhoes)\b/g)].some(m=>{
+    const nearby=text.slice(Math.max(0,m.index-220),m.index+300);
+    const money=/\b(?:inheritance|next of kin|heranca|lottery|loteria|funds|fundos|dollars?|dolares|usd|euros?|reais|money|dinheiro)\b|[$€£]/.test(nearby);
+    return money && !!positiveMatch(nearby,/\b(?:transfer|transferring|transferencia|transferir|transfira|assistance|claim|resgatar|beneficiary|beneficiario)\b/);
+  });
 
   const monetaryTransfer = positiveMatch(text, /\b(?:transfer|send|transfira|envie)\b[^.!?;]{0,60}(?:\b(?:dollars?|reais|euros?|funds|fundos)\b|[$€£]|r\$)/);
   const suppressVerification = /\b(?:do not|don't|nao)\s+(?:call|phone|contact|ligue|telefone|contate)\b/.test(text);
@@ -75,5 +86,5 @@ export function requestSignals(text) {
 
   // Permissão ampla é sensível, mas não prova fraude. Procura finalidade incompatível.
   const limitedPurpose = positiveMatch(text, /\b(?:abrir|liberar|visualizar|ver|open|view|unlock|read)\b[^.!?;]{0,60}\b(?:documento|document|arquivo|file|fatura|invoice|tabela|spreadsheet)\b/);
-  return {indirectRecovery,externalScan,unsafeSupport,covertTransfer,foundWallet,recruitmentIdentity,paymentRedirect,solicitedYield,rewardConnection,limitedPurpose,secretPayment,activeDocument,processPayment};
+  return {indirectRecovery,externalScan,unsafeSupport,covertTransfer,foundWallet,recruitmentIdentity,paymentRedirect,solicitedYield,fortuneTransfer,rewardConnection,limitedPurpose,secretPayment,activeDocument,processPayment};
 }

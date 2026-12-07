@@ -8,9 +8,10 @@ import { inspectCalendar } from "./calendar-reader.js";
 import { domainKey } from "./software-signals.js";
 import { linkedActions } from "./linked-actions.js";
 import { assess } from "./assessment.js";
+import { financialContext } from "./financial-context.js";
 
 export { MAX_BYTES };
-export const RULES_VERSION = "3.0.0";
+export const RULES_VERSION = "3.1.0";
 const riskyExtension =
   /\.(zip|rar|exe|js|vbs|docm|html?|svg|iso|img|lnk|scr|bat|cmd|ps1|msi)$/i;
 const unique = (values) => [...new Set(values)];
@@ -181,6 +182,7 @@ export async function analyze(input, options = {}) {
   if (signals.processPayment)
     add("Encerramento de processo condicionado a PIX por mensagem", signals.processPayment, "A mensagem condiciona o encerramento de processo a PIX e pede comprovante em resposta. Confira órgão, processo e cobrança por um canal conhecido; isso não comprova fraude.", 4);
   evidence.push(...linkedActions({text:signals.text,senderDomain:domain(sender),links:navigation,anchors:html.anchors}));
+  evidence.push(...financialContext(signals.text,{external:external.length>0}));
   if (signals.foundWallet)
     add("Carteira encontrada com credenciais e promessa de retirada", "Saldo em criptomoeda, acesso fornecido e convite para sacar dinheiro supostamente encontrado.", "Essa combinação é uma isca de acesso a saldo. Não demonstra que o dinheiro exista ou que possa ser retirado.", 4);
   if (signals.rewardConnection && external.length)
