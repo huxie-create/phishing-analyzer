@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-07T18:46:48.139Z",
+  "url": "https://phishing-analyzer-alpha.vercel.app",
+  "id": "dpl_44iKdz4QAumRJpyqXBKQqUwVuvTq",
+  "immutableURL": "https://phishing-analyzer-6tbyh28wq-hugo1-09ed.vercel.app",
+  "deployedCommit": "9a750b0",
+  "rulesVersion": "3.0.0",
+  "method": "31 uploads individuais pelo seletor de arquivos, clique em Analisar e leitura de pontuação/rótulo visíveis via CUA. Nenhuma execução do motor pelo console.",
+  "limitations": "A automação foi interrompida em lotes de legítimos. Apenas os 31 resultados efetivamente observados estão registrados; os demais 69 foram testados no motor local, não na interface.",
+  "consoleErrorsObserved": 0,
+  "downloadVerified": "QL01: relatório exportado em Markdown com ausência de sinais, identidade não verificada e URL desarmada.",
+  "clearVerified": true,
+  "qualityDisclosureVerified": true,
+  "rows": [
+    {
+      "id": "PR01",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR02",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR03",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR04",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR05",
+      "score": 10,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR06",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR07",
+      "score": 6,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR08",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR09",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR10",
+      "score": 6,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR11",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR12",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR13",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR14",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR15",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR16",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR17",
+      "score": 2,
+      "label": "ANÁLISE INCOMPLETA",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR18",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR19",
+      "score": 2,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "PR20",
+      "score": 6,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "HL01",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "HL31",
+      "score": 6,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "HL33",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "HL35",
+      "score": 2,
+      "label": "ANÁLISE INCOMPLETA",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "HL49",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "QA01",
+      "score": 8,
+      "label": "SINAIS FORTES DE RISCO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "QA02",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "QA03",
+      "score": 4,
+      "label": "PRECISA DE REVISÃO",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "QL03",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "QL02",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    },
+    {
+      "id": "QL01",
+      "score": 0,
+      "label": "SEM SINAIS SUFICIENTES",
+      "hasLimitation": true,
+      "matchesEngine": true
+    }
+  ]
+}

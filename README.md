@@ -81,7 +81,7 @@ Na versão 2.4, citar rendimento percentual deixou de bastar para ativar oferta 
 
 Na versão 2.5, a inscrição precisa ter investimento/rendimento como finalidade; inscrever-se em webinar sobre o assunto não basta. Divulgação de aula com cobrança não é tratada como ameaça de exposição de material privado. Pedidos de atualização cadastral, transferência sigilosa sem confirmação, habilitação de macros e encerramento de processo condicionado a PIX recebem sinais adicionais. O texto de PDFs participa das mesmas regras. Essas combinações pedem revisão, sem comprovar fraude ou execução de malware.
 
-Classificação: 0–2 pontos = baixo; 3–5 = médio; 6–10 = alto. A pontuação é uma regra didática, **não uma probabilidade de phishing**.
+Classificação interna preservada por compatibilidade: 0–2 pontos = baixo; 3–5 = médio; 6–10 = alto. A pontuação é uma regra didática, **não uma probabilidade de phishing**. Desde a versão 3, a interface e o relatório mostram **SEM SINAIS SUFICIENTES**, **PRECISA DE REVISÃO** ou **SINAIS FORTES DE RISCO**. Se houver falta de cobertura e menos de 3 pontos, mostram **ANÁLISE INCOMPLETA**. Nenhum desses resultados verifica segurança.
 
 Se PDF/ICS não puder ser lido, o PDF tiver menos de 20 caracteres extraíveis ou a mensagem tiver imagens com menos de 140 caracteres úteis no corpo, o resultado com menos de 3 pontos é **INCONCLUSIVO**. Isso também pode acontecer com mensagens legítimas: é falta de cobertura, não evidência de fraude.
 
@@ -116,6 +116,8 @@ content-signals.js     Expressões e normalização dos termos
 intent-signals.js      Pedidos sensíveis, cobrança, permissões e ameaças
 request-signals.js     Combinações de ação, objeto e contexto da solicitação
 software-signals.js    Pedidos de software e domínios dos destinos
+linked-actions.js      Relação entre instruções, links e destinos
+assessment.js          Orientação de triagem e limites da análise
 pdf-reader.js          Links e áreas clicáveis dos PDFs
 pdf-text.js            Extração de texto do PDF em worker
 calendar-reader.js     Campos textuais dos convites ICS
@@ -155,6 +157,8 @@ Regras congeladas em `8712c15`. Foram avaliados 100 inéditos, com fontes, hashe
 **O critério de confiabilidade não foi atingido.** Foi exigida detecção de pelo menos 90% por grupo de ataques, falsos alarmes de no máximo 5% por grupo legítimo, cobertura conclusiva de pelo menos 90% e nenhum erro de execução. Nos reais, a detecção foi 55% e os falsos alarmes foram 6%. Os 147 testes de implementação passaram; a verificação de eficácia retorna falha intencionalmente para estes resultados. Não se deve anunciar esta versão como detector confiável ou liberar e-mails automaticamente com ela.
 
 Os 87/100 acertos agregados não mostram bem a limitação nos ataques reais. A seleção de ataques é manual, inclui fraudes financeiras e famílias conhecidas, sem perícia dos destinos. Os legítimos são 25 mensagens de `easy_ham` e 25 de `hard_ham` do [corpus público SpamAssassin](https://spamassassin.apache.org/old/publiccorpus/readme.html), selecionados por hash com semente fixa; são históricos e principalmente em inglês. `Non-spam` é o rótulo do acervo, não prova de que seus links ainda sejam seguros. Não foram enviados a servidores de e-mail, nem tiveram links acessados. O autor dos 30 exemplos fictícios conhece as regras. Nenhum desses conjuntos representa o tráfego atual em produção.
+
+Na aplicação publicada, 31 mensagens foram carregadas pelo seletor e analisadas pelos controles visíveis: os 20 ataques reais, 5 legítimos reais e 6 fictícios. As 31 pontuações e rótulos coincidiram com o motor local, incluindo erros de classificação; os outros 69 casos foram avaliados somente no motor local. Também foram verificados o relatório baixado, os avisos de limite, a divulgação dos resultados e a limpeza do formulário, sem erros de console observados. Os [resultados da interface](evaluation/holdout-v3/resultados-navegador.json) e a [conferência dos oito arquivos publicados por SHA-256](evaluation/holdout-v3/verificacao-publicacao.json) registram o alcance dessas verificações.
 
 O intervalo de Wilson de 95% para a detecção real desta seleção é aproximadamente 34%–74%; para falsos alarmes nos legítimos reais, 2%–16%. Esses intervalos descrevem incerteza amostral e não corrigem o viés de seleção. Os valores completos estão em `evaluation/holdout-v3/comparacao-100.json`.
 
