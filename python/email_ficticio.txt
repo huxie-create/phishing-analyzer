@@ -1,0 +1,8 @@
+De: notificacoes@empresa-exemplo.example
+Reply-To: atendimento@empresa-exemplo-support.example
+Assunto: URGENTE - sua conta será bloqueada
+Authentication-Results: spf=fail; dkim=none; dmarc=fail
+
+Clique aqui: https://login-empresa-exemplo-support.example/validar
+Anexo: atualizacao_seguranca.zip
+Para confirmar sua identidade, informe sua senha atual no portal.

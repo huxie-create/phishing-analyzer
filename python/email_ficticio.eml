@@ -1,0 +1,19 @@
+From: notificacoes@empresa-exemplo.example
+Reply-To: atendimento@empresa-exemplo-support.example
+To: colaborador@empresa-exemplo.example
+Subject: URGENTE - sua conta será bloqueada
+Date: Mon, 07 Dec 2026 09:30:00 -0300
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+Authentication-Results: spf=fail; dkim=none; dmarc=fail
+
+Olá,
+
+Detectamos uma atividade incomum em sua conta.
+
+Para evitar o bloqueio, confirme seus dados imediatamente:
+https://login-empresa-exemplo-support.example/validar
+
+Anexo: atualizacao_seguranca.zip
+
+Para confirmar sua identidade, informe sua senha atual no portal.

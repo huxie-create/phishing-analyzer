@@ -1,0 +1,12 @@
+De: suporte@empresa-exemplo.example
+Reply-To: suporte@empresa-exemplo.example
+Assunto: Atualização do seu chamado #12345
+Authentication-Results: spf=pass; dkim=pass; dmarc=pass
+
+Olá,
+
+Seu chamado foi atualizado pela equipe de suporte.
+Consulte o status pelo portal oficial da empresa.
+
+Atenciosamente,
+Equipe de Suporte
