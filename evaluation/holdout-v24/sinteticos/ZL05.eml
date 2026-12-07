@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Consulta do portfólio que você solicitou
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Connect your wallet to view the portfolio in the application you already use: https://portfolio-conhecido.example/view. Review the requested permissions in your wallet. This message contains no reward, transfer request or token allocation.

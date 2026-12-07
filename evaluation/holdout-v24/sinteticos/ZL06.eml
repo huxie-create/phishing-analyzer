@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Orientações após sua solicitação de recuperação
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Seu pedido de recuperação foi registrado no atendimento interno. Nunca encaminhe códigos de resgate, senha ou código SMS para o atendente. Conclua a recuperação somente pelo aplicativo que você já utiliza. Nenhum acesso remoto é necessário.

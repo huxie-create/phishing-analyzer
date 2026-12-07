@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Private recording notice
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+I will distribute your private videos to your contacts. Pay 900 dollars to my wallet to prevent the release. Once the payment is confirmed I will remove the recordings from my archive.

@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Demonstrativo variável de remuneração
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+O demonstrativo da remuneração foi liberado em https://folha-documentos.example/bonus.xlsm. Abra a planilha e habilite as macros para visualizar os valores. A prévia fica em branco enquanto o conteúdo ativo estiver desabilitado.

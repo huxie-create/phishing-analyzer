@@ -128,6 +128,32 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 
 ## Avaliação com 20 mensagens
 
+### Rodada nova da versão 2.4 — 07/12/2026
+
+Os quatro ataques que passaram na versão 2.3 agora geram alerta; o boletim financeiro e a orientação de varredura local ficaram com 0 pontos. No reteste dos 120 e-mails conhecidos: 83 ataques sinalizados, 33 legítimos em baixo risco e 4 inconclusivos (116/120 expectativas atendidas). Esses casos foram usados no desenvolvimento e não medem generalização.
+
+As regras foram congeladas no commit `588b4a5` antes da seleção final e da pontuação dos 20 novos: 8 reais, 6 ataques fictícios e 6 legítimos fictícios. Não houve ajuste de regras, limiar, amostras ou rótulos após os resultados.
+
+| Resultado nos 20 novos | Quantidade |
+| --- | ---: |
+| Ataques sinalizados | 9 de 14 |
+| Ataques que passaram em baixo risco | 5 de 14 |
+| Legítimos em baixo risco | 4 de 6 |
+| Falsos alarmes | 2 de 6 |
+| Inconclusivos | 0 |
+
+**13/20 expectativas atendidas; 6 dos 8 e-mails reais foram sinalizados. A ferramenta ainda não tem confiabilidade suficiente para decidir se um e-mail é seguro.** Os 124 testes automatizados verificam implementação e regressões; não demonstram eficácia em mensagens desconhecidas.
+
+Passaram: atualização bancária para manter cartão ativo, bloqueio falso de e-mail encaminhado, imitação de executivo pedindo transferência sigilosa, planilha de remuneração que solicita macros e cobrança judicial fictícia em PDF. Um webinar educativo sobre investimentos e um comunicado legítimo de curso com publicação de vídeo e pagamento receberam alertas. As regras ainda juntam ações de finalidades diferentes como se fossem uma única solicitação maliciosa.
+
+Seleção manual, pequena e não cega. Os candidatos 209–256 do Phishing Pot foram revisados sem pontuação; excluíram-se publicidade ambígua, mensagens já examinadas e cópias próximas/exatas. O PDF escolhido tem hash de anexo diferente dos anteriores. Há famílias já vistas (como pontos bancários e KYC), com mensagens distintas; não é avaliação de famílias inteiramente novas. Encaminhamentos e charset inconsistente foram mantidos. Destinos não foram acessados ou periciados, e o PDF sem texto não foi interpretado visualmente. Resultados de rodadas com mensagens diferentes não são diretamente comparáveis.
+
+Fontes, hashes, exemplos e resultados estão em `evaluation/holdout-v24/`. Para reproduzir:
+
+```sh
+node evaluation/holdout-v24/run.mjs --download
+```
+
 ### Rodada nova da versão 2.3 — 07/12/2026
 
 Resultado histórico anterior às correções 2.4. Para reproduzir com as regras originais, use o commit `1611bbe` em um checkout separado. O reteste desses casos na versão 2.4 passa a ser regressão de desenvolvimento.

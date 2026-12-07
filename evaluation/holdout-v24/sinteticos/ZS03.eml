@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Urgent confidential request
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+I need you to transfer 4,800 dollars to the account shown in the attached conversation. Keep this confidential and do not call me because I am in a board meeting. Send the receipt after completing the transfer.

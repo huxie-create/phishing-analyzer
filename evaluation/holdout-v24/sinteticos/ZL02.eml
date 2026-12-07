@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Training recording and reservation
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+We will publish the training video in the public course library next week. Please pay 40 dollars for your reserved seat using the normal enrollment portal. This message confirms the workshop you requested; the recording will be available to all participants.

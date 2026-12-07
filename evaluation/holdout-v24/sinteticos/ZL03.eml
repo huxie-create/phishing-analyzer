@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Comprovante de pagamento do contrato
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+O pagamento do contrato foi confirmado. O IBAN e o beneficiário permanecem iguais aos registrados na contratação. Não troque o beneficiário nem envie comprovantes a terceiros. O recibo está disponível no aplicativo bancário habitual.

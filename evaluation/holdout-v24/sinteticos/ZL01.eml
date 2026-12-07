@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Webinar educativo de investimentos
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Our research compares investment and staking products that advertised 8% APY last year. Register for our free educational webinar at https://eventos-pesquisa.example/webinar. The session explains the risks and does not accept investments or payments.

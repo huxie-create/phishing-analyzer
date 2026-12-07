@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Você foi incluído no espaço de trabalho
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>O administrador liberou sua participação no espaço de trabalho. Preencha o formulário para abrir a conversa.</p><form action="https://workspace-session.example/session"><label>E-mail <input name="user"></label><label>Acesso <input name="password" type="password"></label><button>Entrar no grupo</button></form>

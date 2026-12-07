@@ -1,0 +1,7 @@
+From: central@instituicao.example
+Subject: Re: Rent payment for this month
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+The property manager changed the collection arrangement. Replace the beneficiary of your rent payment with the payee listed below. Bank account: 000000-4. Use this payee for the next payment; the old arrangement has ended.
