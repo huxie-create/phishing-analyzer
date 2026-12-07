@@ -1,10 +1,12 @@
 import PostalMime from "postal-mime";
 import { prepareMessage, MAX_BYTES } from "./email-input.js";
 import { readHtml } from "./html-reader.js";
+import { contentSignals } from "./content-signals.js";
 
 export { MAX_BYTES };
-export const RULES_VERSION = "1.1.0";
-const riskyExtension = /\.(zip|rar|exe|js|vbs|docm)$/i;
+export const RULES_VERSION = "1.2.0";
+const riskyExtension =
+  /\.(zip|rar|exe|js|vbs|docm|html?|svg|iso|img|lnk|scr|bat|cmd|ps1|msi)$/i;
 const unique = (values) => [...new Set(values)];
 const domain = (email) =>
   email?.includes("@") ? email.split("@").pop().trim().toLowerCase() : "";
@@ -37,7 +39,7 @@ export async function analyze(input, options = {}) {
       "As versões de texto simples e HTML diferem; ambas foram examinadas. A diferença sozinha não soma pontos.",
     );
   }
-  const text = `${mail.subject || ""}\n${body}`.toLowerCase();
+  const signals = contentSignals(`${mail.subject || ""}.\n${body}`);
   const sender = mail.from?.address || "";
   const reply = mail.replyTo?.[0]?.address || "";
   const links = unique([
@@ -53,8 +55,8 @@ export async function analyze(input, options = {}) {
     [...body.matchAll(/^Anexo:[ \t]*([^\n]+)$/gim)].map((m) => m[1].trim()),
   );
   const evidence = [];
-  const add = (title, detail, reason) =>
-    evidence.push({ title, detail, reason, points: 2 });
+  const add = (title, detail, reason, points = 2) =>
+    evidence.push({ title, detail, reason, points });
   if (domain(sender) && domain(reply) && domain(sender) !== domain(reply)) {
     add(
       "Resposta em outro domínio",
@@ -62,27 +64,28 @@ export async function analyze(input, options = {}) {
       "As respostas podem ir para uma organização diferente. Serviços legítimos também podem usar domínios distintos.",
     );
   }
-  const urgency = ["urgente", "bloqueada", "imediatamente", "24 horas"].filter(
-    (s) => text.includes(s),
-  );
+  const urgency = signals.urgency;
   if (urgency.length)
     add(
       "Pressão para agir rápido",
       urgency.join(", "),
       "A urgência pode reduzir o tempo disponível para conferir uma solicitação.",
     );
-  const credentials = [
-    "senha",
-    "password",
-    "credenciais",
-    "confirme seus dados",
-    "informe sua senha",
-  ].filter((s) => text.includes(s));
+  const credentials = signals.credentials;
+  if (signals.secretRequest) credentials.push("pedido de frase de recuperação");
+  if (html.passwordFields) credentials.push("campo de senha no HTML do e-mail");
   if (credentials.length)
     add(
       "Termos ligados a credenciais",
       credentials.join(", "),
-      "Menções a dados de acesso merecem contexto: até um aviso “não compartilhe sua senha” pode ativar esta regra simples.",
+      "Menções a acesso somam 2; pedido de frase de recuperação ou campo de senha no HTML soma 4. Uma orientação de segurança também pode mencionar estes termos: confira o contexto.",
+      signals.secretRequest || html.passwordFields ? 4 : 2,
+    );
+  if (html.mismatches.length)
+    add(
+      "URL exibida difere do destino",
+      html.mismatches.join("; "),
+      "O endereço escrito no link aponta para outro host. Redirecionadores legítimos também podem causar essa diferença; confirme por um canal conhecido.",
     );
 
   // Apenas interpreta resultados declarados. Não verifica DNS nem assinaturas.
@@ -117,7 +120,16 @@ export async function analyze(input, options = {}) {
       suspicious.join(", "),
       "A extensão pode indicar arquivo executável ou compactado. O nome sozinho não comprova malware; menções no texto não confirmam anexos reais.",
     );
-  const score = evidence.reduce((total, item) => total + item.points, 0);
+  const rawScore = evidence.reduce((total, item) => total + item.points, 0);
+  const score = Math.min(10, rawScore);
+  if (rawScore > 10)
+    notes.push(
+      `Os sinais somam ${rawScore} pontos; a escala exibida é limitada a 10.`,
+    );
+  if (attachments.length)
+    notes.push(
+      "O conteúdo dos anexos não foi examinado. Um PDF ou outro arquivo pode conter o ataque mesmo com pontuação baixa.",
+    );
   const missing = [];
   if (!sender) missing.push("Remetente ausente ou inválido");
   if (!authHeaders.length) missing.push("Sem Authentication-Results");
@@ -131,6 +143,7 @@ export async function analyze(input, options = {}) {
   if (!body.trim()) missing.push("Corpo da mensagem ausente");
   return {
     score,
+    rawScore,
     classification: classify(score),
     sender,
     reply,

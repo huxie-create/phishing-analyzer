@@ -295,7 +295,10 @@ function App() {
                           : "Poucos sinais detectados."}
                     </h3>
                     <p>
-                      {result.evidence.length} categorias de alerta
+                      {result.evidence.length}{" "}
+                      {result.evidence.length === 1
+                        ? "categoria de alerta"
+                        : "categorias de alerta"}
                       <br />
                       Pontuação por regras, não probabilidade.
                     </p>
@@ -397,7 +400,7 @@ function App() {
           <div>
             <span>02 / ENTENDA</span>
             <p>
-              Cada categoria soma 2 pontos. <br />
+              Sinais somam 2 ou 4 pontos, até 10. <br />
               Abra os alertas para ver o motivo.
             </p>
           </div>

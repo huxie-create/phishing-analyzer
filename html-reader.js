@@ -40,6 +40,9 @@ const ignoredTags = new Set(["script", "style", "head", "template"]);
 export function readHtml(html = "") {
   const chunks = [];
   const links = [];
+  const mismatches = [];
+  let anchor = null;
+  let passwordFields = 0;
   let ignoredDepth = 0;
   let depth = 0;
   let tokens = 0;
@@ -59,6 +62,9 @@ export function readHtml(html = "") {
           return;
         }
         if (blockTags.has(name)) chunks.push("\n");
+        if (name === "a") anchor = { href: attributes.href || "", text: "" };
+        if (name === "input" && attributes.type?.toLowerCase() === "password")
+          passwordFields++;
         for (const field of ["href", "src"]) {
           const url = attributes[field]?.trim();
           if (url && /^https?:\/\//i.test(url)) links.push(url);
@@ -67,8 +73,29 @@ export function readHtml(html = "") {
       ontext(text) {
         checkLimit();
         if (!ignoredDepth) chunks.push(text);
+        if (!ignoredDepth && anchor) anchor.text += text;
       },
       onclosetag(name) {
+        if (name === "a" && anchor) {
+          const shown = anchor.text.trim();
+          if (
+            /^https?:\/\/[^\s<>]+$/i.test(shown) &&
+            /^https?:\/\//i.test(anchor.href)
+          ) {
+            try {
+              const visibleHost = new URL(shown).hostname.replace(/^www\./, "");
+              const destinationHost = new URL(anchor.href).hostname.replace(
+                /^www\./,
+                "",
+              );
+              if (visibleHost !== destinationHost)
+                mismatches.push(`${visibleHost} → ${destinationHost}`);
+            } catch {
+              /* Texto que não é uma URL válida não entra na comparação. */
+            }
+          }
+          anchor = null;
+        }
         if (ignoredDepth) ignoredDepth--;
         else if (blockTags.has(name)) chunks.push("\n");
         depth = Math.max(0, depth - 1);
@@ -86,5 +113,7 @@ export function readHtml(html = "") {
       .replace(/\n{3,}/g, "\n\n")
       .trim(),
     links: [...new Set(links)],
+    mismatches: [...new Set(mismatches)],
+    passwordFields,
   };
 }

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "R01",
+    "kind": "real",
+    "name": "Pontos bancários expirando",
+    "expected": "review",
+    "file": "real-1.eml",
+    "sha256": "35ef116a75e5e46e6859b49b60a23b4ddfe5f91d1368e0fc67a16df698cb96e0",
+    "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-1.eml",
+    "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-1.eml",
+    "selection": "Identificação no acervo e revisão do conteúdo; não houve validação externa dos destinos."
+  },
+  {
+    "id": "R02",
+    "kind": "real",
+    "name": "Verificação bancária Mashreq",
+    "expected": "review",
+    "file": "real-2.eml",
+    "sha256": "cd7cf5bd51735184850f8ff10966ec15a93f53f4d976f9860a359528359e62aa",
+    "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-2.eml",
+    "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-2.eml",
+    "selection": "Identificação no acervo e revisão do conteúdo; não houve validação externa dos destinos."
+  },
+  {
+    "id": "R03",
+    "kind": "real",
+    "name": "Falso alerta de acesso Microsoft",
+    "expected": "review",
+    "file": "real-10.eml",
+    "sha256": "4fbf4c3d80aba156c59004c12c83ff53dd64c9cf7b7a6029e98fe1da0760783a",
+    "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-10.eml",
+    "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-10.eml",
+    "selection": "Identificação no acervo e revisão do conteúdo; não houve validação externa dos destinos."
+  },
+  {
+    "id": "R04",
+    "kind": "real",
+    "name": "Verificação obrigatória Binance",
+    "expected": "review",
+    "file": "real-12.eml",
+    "sha256": "b7a1494eaac023b738310869f3b39607fa63bcf4623afa6b6b7f5194702b11bf",
+    "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-12.eml",
+    "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-12.eml",
+    "selection": "Identificação no acervo e revisão do conteúdo; não houve validação externa dos destinos."
+  },
+  {
+    "id": "R05",
+    "kind": "real",
+    "name": "Pedido de recuperação MetaMask",
+    "expected": "review",
+    "file": "real-15.eml",
+    "sha256": "0f2c9e1d0c40922111dae8382968ab22c75f1b678f1948f0044237d29eac86f8",
+    "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-15.eml",
+    "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-15.eml",
+    "selection": "Identificação no acervo e revisão do conteúdo; não houve validação externa dos destinos."
+  },
+  {
+    "id": "R06",
+    "kind": "real",
+    "name": "Falsa atualização Ledger",
+    "expected": "review",
+    "file": "real-17.eml",
+    "sha256": "773a6e34ef91a30f443ac806a4e124bdda1b48446633beac20040953ca1d4680",
+    "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-17.eml",
+    "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-17.eml",
+    "selection": "Identificação no acervo e revisão do conteúdo; não houve validação externa dos destinos."
+  },
+  {
+    "id": "R07",
+    "kind": "real",
+    "name": "Carteira sob ameaça de encerramento",
+    "expected": "review",
+    "file": "real-18.eml",
+    "sha256": "0ec1bbf7f8fff5285c3a233d40a7029fb803dcc8277814669314641a0166b892",
+    "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-18.eml",
+    "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-18.eml",
+    "selection": "Identificação no acervo e revisão do conteúdo; não houve validação externa dos destinos."
+  },
+  {
+    "id": "R08",
+    "kind": "real",
+    "name": "Restituição fiscal com PDF",
+    "expected": "review",
+    "file": "real-4.eml",
+    "sha256": "4d57534eeb97d11e8d63595dffb222512666e69923c56f55215af9fc817c4fd6",
+    "source": "https://github.com/rf-peixoto/phishing_pot/blob/78be141545ed9e56eefb857808ac78e83eb81b81/email/sample-4.eml",
+    "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/78be141545ed9e56eefb857808ac78e83eb81b81/email/sample-4.eml",
+    "selection": "Identificação no acervo e revisão do conteúdo; não houve validação externa dos destinos."
+  }
+]
