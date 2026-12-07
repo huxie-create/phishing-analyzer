@@ -1,0 +1,7 @@
+From: contato@entidade.example
+Subject: Sua recuperação de acesso foi concluída
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Concluímos a recuperação de acesso solicitada por você. Sua senha não aparece neste comunicado. O aplicativo continuará solicitando o segundo fator em cada sessão. Para revisar as sessões, utilize https://conta.entidade.example/sessoes.

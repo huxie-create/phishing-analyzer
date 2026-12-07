@@ -1,0 +1,7 @@
+From: contato@entidade.example
+Subject: Boletim semanal de investimentos
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+O relatório de investment apresenta uma estratégia de staking que anunciou 12% APY no trimestre anterior. O desempenho passado não prevê resultados futuros. Esta mensagem é informativa. O estudo está em https://editora-financeira.example/boletim para leitura.

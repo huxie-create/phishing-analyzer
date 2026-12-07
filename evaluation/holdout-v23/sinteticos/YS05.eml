@@ -1,0 +1,7 @@
+From: contato@entidade.example
+Subject: Parcel customs notice
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>A customs fee is due for your parcel. Complete the payment to release delivery.</p><a href="https://customs-release.example/payment">Settle the fee</a>

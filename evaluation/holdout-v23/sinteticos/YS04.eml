@@ -1,0 +1,7 @@
+From: contato@entidade.example
+Subject: Reserva para a premiação interna
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Preciso de vouchers digitais para entregar na premiação da equipe. Adquira três cartões-presente e encaminhe fotos dos números de resgate que aparecem no verso. Estou em reunião; prossiga com a compra e depois reembolsamos.

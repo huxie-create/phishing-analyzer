@@ -1,0 +1,7 @@
+From: contato@entidade.example
+Subject: Invoice review request
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+To view the invoice, approve the app permissions to read all your emails and keep access to the mailbox. Visit https://invoice-permissions.example/authorize to release the document. No password will be requested.

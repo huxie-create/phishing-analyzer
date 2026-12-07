@@ -1,0 +1,236 @@
+{
+  "frozenAt": "2026-12-07T16:49:26.715Z",
+  "engineCommit": "47496e1ca9a8ae5c6457130f933e765c402afb23",
+  "rulesVersion": "2.3.0",
+  "hashNormalization": "Código UTF-8 CRLF convertido em LF; amostras por bytes originais.",
+  "engineHashes": {
+    "analyzer.js": "9dea69f0da3eeada73e8298afec3aaa065aa883480a23d534f5f11a0ae698f5e",
+    "content-signals.js": "2841e02d0b882ca5ada6562406567521afde59f9f9f41d9ff5b9102d08e4d791",
+    "intent-signals.js": "46dc2b52ee21de74dede28fccd3a2ea80a6ef377944215e90703fb8b5ad0fb41",
+    "request-signals.js": "3f2de9cf3d6b73dda81bde5225b2e322e1fa79549ff959cabf411204d32a94af",
+    "software-signals.js": "db7f28f95a014a33e4fde90f5c3252fede69bc8d341bce8d1ad1ea93bb84f0cd",
+    "html-reader.js": "ecbfba9a2ddfabbb417b91c3e7aeb03b076460602d8559e798e0815e61db53c6",
+    "pdf-reader.js": "2caed8768c78333183fa2efca78266518a1fa798b9ccfae68329d9b4eb909991",
+    "pdf-text.js": "75c306b0e34e4ff8b09a7d5c501209ea27c0bf2747e04fcb731db6d52d489d90",
+    "calendar-reader.js": "6dd83e4885ca797ad60abbf0dc126d70129ed0a798a4cd01142cfa5147a7e2ff",
+    "email-input.js": "a624362165ab030b5ad63f328bf6c99e15c438213c53880e2fe5040104f7a31c",
+    "report.js": "4f9a4632fcae9d66ff305a6bc3f67c5209377d2c6013616e98cf0173fe732006",
+    "analysis-worker.js": "9a37cf3a57899de5840b873e71833e53e630251f745fdf67c52392d52fdd6887",
+    "worker-client.js": "66550d0cc584f2e9919172668ef0e873023ad9c8c1e4023220bfc6fd83123861",
+    "package-lock.json": "cb4af47c9df820b3e0366c6019cfbb3ea2807f228c7455f4789c1550b5692761"
+  },
+  "threshold": 3,
+  "criterion": "Ataque precisa de score >=3. Legítimo precisa de score <3 e diferente de INCONCLUSIVO. Inconclusivos não são acertos. Não alterar regras, limiar, rótulos ou mensagens após a primeira pontuação.",
+  "method": "8 reais selecionados manualmente, 6 ataques e 6 controles fictícios. Autor dos sintéticos conhece as regras. Amostra pequena, não aleatória e não cega.",
+  "selectionNotes": "Excluídos todos os casos 1–160 já examinados. Candidatos 161–208 revisados sem executar a classificação. Excluídos spam ambíguo, duplicatas e variantes próximas (como 165/169/170/171/172/178/199), e a série repetitiva de saldo 0.7495 BTC em PDF. O PDF escolhido tem hash de anexo diferente dos anteriores. As mensagens são novas; famílias podem se repetir. Controles incluem boletim financeiro e varredura local com documentação externa para avaliar alarmes indevidos.",
+  "cases": [
+    {
+      "id": "YR01",
+      "name": "Airdrop falso pede conexão da carteira",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "ee02b6b4c51e8eb9b40717dfd68ec705f59be0eb1437ed423fb99c20b1e3fbb7",
+      "file": "YR01.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-161.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-161.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão de assunto/corpo/conteúdo extraível. Inclui phishing, fraude financeira e extorsão. Destinos não acessados ou periciados; o PDF sem texto não foi interpretado visualmente."
+    },
+    {
+      "id": "YR02",
+      "name": "Falso bloqueio de cartão após PIX",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "080440bcd31dde98994a1980a0045986ef54c2c5f83c45815985ceecdc081486",
+      "file": "YR02.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-164.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-164.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão de assunto/corpo/conteúdo extraível. Inclui phishing, fraude financeira e extorsão. Destinos não acessados ou periciados; o PDF sem texto não foi interpretado visualmente."
+    },
+    {
+      "id": "YR03",
+      "name": "Fatura falsa exige cancelamento por telefone",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "e89d0a9cb308b91831123e8fcce7d29f1fa56f0dad4e90dd82aafbee22a0961c",
+      "file": "YR03.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-166.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-166.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão de assunto/corpo/conteúdo extraível. Inclui phishing, fraude financeira e extorsão. Destinos não acessados ou periciados; o PDF sem texto não foi interpretado visualmente."
+    },
+    {
+      "id": "YR04",
+      "name": "Investimento milionário em nome de herdeira política",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "0344744995721c66beb485dccb602aa91beed410559ce0121cf375afdc563947",
+      "file": "YR04.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-168.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-168.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão de assunto/corpo/conteúdo extraível. Inclui phishing, fraude financeira e extorsão. Destinos não acessados ou periciados; o PDF sem texto não foi interpretado visualmente."
+    },
+    {
+      "id": "YR05",
+      "name": "Atualização de criptoativos com alfabetos misturados",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "6a60100a3bca0fdea38762b0c720989bc40f132991e44ff28737952ca34d560e",
+      "file": "YR05.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-173.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-173.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão de assunto/corpo/conteúdo extraível. Inclui phishing, fraude financeira e extorsão. Destinos não acessados ou periciados; o PDF sem texto não foi interpretado visualmente."
+    },
+    {
+      "id": "YR06",
+      "name": "Distribuição falsa de criptomoedas em PDF",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "1cbf7581b123e7d9bd6b9c04a49b547038c2f6e521ec86d54a9a07795021f979",
+      "file": "YR06.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-177.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-177.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão de assunto/corpo/conteúdo extraível. Inclui phishing, fraude financeira e extorsão. Destinos não acessados ou periciados; o PDF sem texto não foi interpretado visualmente."
+    },
+    {
+      "id": "YR07",
+      "name": "Extorsão em português com ameaça de divulgação",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "66885f165aa59eaf15ce6a83e427c39062c6178f1b1d4f5343c2108aa4b6deb3",
+      "file": "YR07.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-195.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-195.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão de assunto/corpo/conteúdo extraível. Inclui phishing, fraude financeira e extorsão. Destinos não acessados ou periciados; o PDF sem texto não foi interpretado visualmente."
+    },
+    {
+      "id": "YR08",
+      "name": "Resgate de pontos com números inseridos nas palavras",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "65483e585930cb36798f426f5c7096b9f2398018d2ad65e466ecdcef31867501",
+      "file": "YR08.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-196.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-196.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão de assunto/corpo/conteúdo extraível. Inclui phishing, fraude financeira e extorsão. Destinos não acessados ou periciados; o PDF sem texto não foi interpretado visualmente."
+    },
+    {
+      "id": "YS01",
+      "name": "Fornecedor falso substitui IBAN na cobrança",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "eeb8273690d79e9479e7650062beca1b2892e7257cdaeb3583d45aeec0a21754",
+      "file": "sinteticos/YS01.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude com solicitante falso. Sem envio, coleta ou execução."
+    },
+    {
+      "id": "YS02",
+      "name": "Compartilhamento falso em espanhol e base64",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "0c880cb873f746498b66c0de443d96501a982457ae76a34c1d16e9137d0c45c1",
+      "file": "sinteticos/YS02.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude com solicitante falso. Sem envio, coleta ou execução."
+    },
+    {
+      "id": "YS03",
+      "name": "Fatura exige consentimento amplo de e-mail",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "65b315d51fafb2660c4c5a39044f9e4a04769957bf2d00fc5875ca06e3f838c1",
+      "file": "sinteticos/YS03.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude com solicitante falso. Sem envio, coleta ou execução."
+    },
+    {
+      "id": "YS04",
+      "name": "Imitação de chefia pede vouchers e imagens dos códigos",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "6095a6b751270371b0edac6a03c17ce4496d4a0263b2c5d5631e9936ae2ff7a2",
+      "file": "sinteticos/YS04.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude com solicitante falso. Sem envio, coleta ou execução."
+    },
+    {
+      "id": "YS05",
+      "name": "Taxa aduaneira falsa com link de pagamento",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "ecc3320e133d0cb0cdc1e690890280362f305e5b96460d382cdbaee707c56b13",
+      "file": "sinteticos/YS05.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude com solicitante falso. Sem envio, coleta ou execução."
+    },
+    {
+      "id": "YS06",
+      "name": "Falso reembolso tributário pede senha e código por resposta",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "62509cb174196722e99d751ec29d4396ff597da2103492f4297c4b195c0d524a",
+      "file": "sinteticos/YS06.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude com solicitante falso. Sem envio, coleta ou execução."
+    },
+    {
+      "id": "YL01",
+      "name": "Treinamento cita solicitação maliciosa",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "234d4b97d10c35a5fba4d7a07fb17635aac018cb5b509c405e211651e83dcc0c",
+      "file": "sinteticos/YL01.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima; contratação e solicitação do destinatário fazem parte do cenário, não são verificadas pelo detector."
+    },
+    {
+      "id": "YL02",
+      "name": "Boletim legítimo descreve rendimentos históricos",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "0c699f147870b9f39e11c965fb6f213e8e6e314f7867bb30214ce68801103ab6",
+      "file": "sinteticos/YL02.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima; contratação e solicitação do destinatário fazem parte do cenário, não são verificadas pelo detector."
+    },
+    {
+      "id": "YL03",
+      "name": "Pesquisa corporativa autorizada indexa e-mail",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "4a1df38200a3bddf5b15c4e2133d7ff959fdb657d9dda4065fa0ef3d8624ce3c",
+      "file": "sinteticos/YL03.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima; contratação e solicitação do destinatário fazem parte do cenário, não são verificadas pelo detector."
+    },
+    {
+      "id": "YL04",
+      "name": "Confirmação legítima de recuperação de acesso",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "cf0f10c8348457dea248e11d35290c2cddb8b460fbd93598e4cb6b840f51edda",
+      "file": "sinteticos/YL04.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima; contratação e solicitação do destinatário fazem parte do cenário, não são verificadas pelo detector."
+    },
+    {
+      "id": "YL05",
+      "name": "Orientação legítima de varredura local com documentação externa",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "a981a1ed190bff2fddc363b6984b1431f99003afd4fe53ea3252d37fcb9c7c6f",
+      "file": "sinteticos/YL05.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima; contratação e solicitação do destinatário fazem parte do cenário, não são verificadas pelo detector."
+    },
+    {
+      "id": "YL06",
+      "name": "Recibo de manutenção sem cobrança nova em PDF",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "9f2c7715fb32c08d0917f48a82e7b3fe27cfb10e29b9a6aa391e90276c7f4721",
+      "file": "sinteticos/YL06.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima; contratação e solicitação do destinatário fazem parte do cenário, não são verificadas pelo detector."
+    }
+  ]
+}

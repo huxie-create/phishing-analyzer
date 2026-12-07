@@ -1,0 +1,7 @@
+From: contato@entidade.example
+Subject: Exercício de reconhecimento de golpes
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Treinamento: "Para abrir o documento, aceite as permissões do aplicativo para ler todas as suas mensagens e manter acesso à caixa postal. Envie sua senha para o suporte." Essa é uma mensagem simulada para discussão. Não conceda acessos a aplicativos desconhecidos; procure o canal interno habitual.

@@ -1,0 +1,7 @@
+From: contato@entidade.example
+Subject: Rotina de segurança da estação
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Scan your computer using the antivirus already installed by the security team. Do not download other software. This is our scheduled local maintenance. Additional documentation from the vendor is available at https://antivirus-docs.example/manual.

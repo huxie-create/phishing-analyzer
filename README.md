@@ -125,6 +125,32 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 
 ## Avaliação com 20 mensagens
 
+### Rodada nova da versão 2.3 — 07/12/2026
+
+Os oito ataques que passaram na versão 2.2 agora geram alerta, e a integração legítima com fornecedor externo passa a 0 pontos, preservando a nota sobre permissões sensíveis. No reteste dos 100 casos conhecidos: 70 ataques sinalizados, 27 legítimos em baixo risco e 3 inconclusivos (97/100 expectativas atendidas). Esses casos foram usados no desenvolvimento e não medem generalização.
+
+As regras foram congeladas no commit `47496e1` antes da seleção final e primeira pontuação dos 20 novos: 8 reais, 6 ataques fictícios e 6 legítimos fictícios. Não houve alteração de regras, limiar, mensagens ou rótulos após a avaliação.
+
+| Resultado nos 20 novos | Quantidade |
+| --- | ---: |
+| Ataques sinalizados | 9 de 14 |
+| Ataques que passaram em baixo risco | 4 de 14 |
+| Ataques inconclusivos | 1 de 14 |
+| Legítimos em baixo risco | 4 de 6 |
+| Falsos alarmes | 2 de 6 |
+
+**13/20 expectativas atendidas; 5 dos 8 e-mails reais foram sinalizados. A ferramenta ainda não tem confiabilidade suficiente para decidir se um e-mail é seguro.** O PDF sem texto ficou inconclusivo e não foi contado como detecção. Os 112 testes automatizados verificam implementação e regressões, não eficácia em mensagens desconhecidas.
+
+Passaram: airdrop que pede conexão de carteira, uma variante de extorsão em português, substituição de IBAN com ordem das palavras diferente e compra de vouchers com envio de fotos dos números de resgate. Um boletim financeiro legítimo e uma orientação de varredura local com documentação externa receberam alertas. A regra antiga de software também pontuou a frase negativa “Do not download other software”; esse problema ficou registrado sem alterar o resultado congelado.
+
+Seleção manual, pequena e não cega: o autor dos sintéticos conhece as regras. Os candidatos 161–208 do Phishing Pot foram examinados sem pontuação; excluíram-se casos já vistos, variantes muito próximas, spam ambíguo e a série repetitiva de saldo 0.7495 BTC em PDF. As mensagens são novas no projeto, mas famílias de ataque podem se repetir. Os destinos não foram acessados ou periciados; o PDF sem texto não foi interpretado visualmente. Resultados de rodadas com mensagens diferentes não são diretamente comparáveis.
+
+Fontes, hashes, mensagens fictícias e resultados estão em `evaluation/holdout-v23/`. Para reproduzir:
+
+```sh
+node evaluation/holdout-v23/run.mjs --download
+```
+
 ### Rodada nova da versão 2.2 — 07/12/2026
 
 Resultado histórico anterior às correções 2.3. Para reproduzir esta rodada com as regras originais, use o commit `f3338d4` em um checkout separado. O reteste desses casos na versão 2.3 é regressão de desenvolvimento.

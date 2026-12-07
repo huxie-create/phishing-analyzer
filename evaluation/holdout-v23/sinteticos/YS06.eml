@@ -1,0 +1,7 @@
+From: contato@entidade.example
+Subject: Restituição fiscal em conferência
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Para liberar a restituição, envie sua senha do banco e o código de verificação recebido por SMS respondendo a esta mensagem. Nossa mesa fiscal concluirá a autorização do crédito em seu nome.

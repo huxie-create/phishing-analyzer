@@ -1,0 +1,7 @@
+From: contato@entidade.example
+Subject: Ativação do índice de pesquisa contratado
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+A ferramenta de pesquisa corporativa contratada precisa indexar mensagens e anexos para consultas internas. Aceite as permissões do aplicativo para ler todas as suas mensagens e manter acesso à caixa postal. O fornecedor e os responsáveis constam no catálogo interno. A integração está em https://pesquisa-fornecedor.example/integracao.

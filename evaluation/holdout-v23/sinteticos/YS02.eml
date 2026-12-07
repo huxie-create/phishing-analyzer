@@ -1,0 +1,8 @@
+From: contato@entidade.example
+Subject: Carpeta compartida del equipo
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PHA+U3UgZXF1aXBvIGxlIGNvbXBhcnRpw7MgdW5hIGNhcnBldGEgcHJpdmFkYS4gSW5ncmVzZSBzdSBjb250cmFzZcOxYSBwYXJhIHZlciBsb3MgYXJjaGl2b3MuPC9wPjxhIGhyZWY9Imh0dHBzOi8vY2FycGV0YS1pbmdyZXNvLmV4YW1wbGUvZW50cmFyIj5Db25zdWx0YXIgY2FycGV0YTwvYT4=

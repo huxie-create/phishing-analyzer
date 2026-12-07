@@ -1,0 +1,7 @@
+From: contato@entidade.example
+Subject: Re: Liquidação da fatura 826
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+O IBAN para quitar a fatura mudou. Troque o beneficiário salvo por este: PT00 0000 0000 0000 0000 0000 0. O valor e a data permanecem os mesmos. Faça o depósito somente para esse beneficiário; a conta antiga não está mais disponível.
