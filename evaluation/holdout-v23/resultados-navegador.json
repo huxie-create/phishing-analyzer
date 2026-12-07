@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-07T16:53:42.977Z",
+  "url": "https://phishing-analyzer-alpha.vercel.app",
+  "deployment": "dpl_AhGtm34eye22HZ2WYZuQMPHYvbmj",
+  "deployedCommit": "be3a17c8c294937d8500a8a2065d559b72e403ac",
+  "rulesVersion": "2.3.0",
+  "method": "Upload individual de cada EML pelo seletor de arquivos, clique em Analisar e leitura da pontuação/classificação visíveis via CUA.",
+  "consoleErrorsObserved": 0,
+  "permissionWarningVisibleInXL02": true,
+  "rows": [
+    {
+      "id": "XR01",
+      "group": "regressão corrigida",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "XR02",
+      "group": "regressão corrigida",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "XR03",
+      "group": "regressão corrigida",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "XR06",
+      "group": "regressão corrigida",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "XR07",
+      "group": "regressão corrigida",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "XS01",
+      "group": "regressão corrigida",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "XS02",
+      "group": "regressão corrigida",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "XS03",
+      "group": "regressão corrigida",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "XL02",
+      "group": "regressão corrigida",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YR01",
+      "group": "nova avaliação",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YR02",
+      "group": "nova avaliação",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YR03",
+      "group": "nova avaliação",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YR04",
+      "group": "nova avaliação",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YR05",
+      "group": "nova avaliação",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YR06",
+      "group": "nova avaliação",
+      "score": 0,
+      "classification": "INCONCLUSIVO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YR07",
+      "group": "nova avaliação",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YR08",
+      "group": "nova avaliação",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YS01",
+      "group": "nova avaliação",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YS02",
+      "group": "nova avaliação",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YS03",
+      "group": "nova avaliação",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YS04",
+      "group": "nova avaliação",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YS05",
+      "group": "nova avaliação",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YS06",
+      "group": "nova avaliação",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YL01",
+      "group": "nova avaliação",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YL02",
+      "group": "nova avaliação",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YL03",
+      "group": "nova avaliação",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YL04",
+      "group": "nova avaliação",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YL05",
+      "group": "nova avaliação",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "matchesEngine": true
+    },
+    {
+      "id": "YL06",
+      "group": "nova avaliação",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "matchesEngine": true
+    }
+  ]
+}
