@@ -1,0 +1,364 @@
+{
+  "frozenAt": "2026-12-07T19:49:15.196Z",
+  "engineCommit": "f23b1194a4d17038cc21dd6715d9b05bd22bc36b",
+  "rulesVersion": "3.2.0",
+  "engineHashes": {
+    "analyzer.js": "36421d0fa764824e40b7c8d963cb786ec34eaee86fe181e848acdafe4cf43fee",
+    "content-signals.js": "4a9d121bcd7a5edab50f13f3f2e488da3e4b246f52faa750112f81e743d3d85e",
+    "intent-signals.js": "fdaf168d694d1c64f0fbd0686d4662ec2a3dbb2448d9b69942b5ca9840876645",
+    "request-signals.js": "bf7e7598f1baf83a07991dd3d34ff0e77f4c77b7542fa0409fbb75c068f4ba1b",
+    "linked-actions.js": "c3bdce7e26fb81617a4398407bd3d69f224bc5026180e9c71753240c786ac8e3",
+    "assessment.js": "59f08da57a4795cf8c106729d16cea2d49cf4db43f3d60c7e6dac22e20c9c5b5",
+    "software-signals.js": "210fb73a57571c953cae3800d988902ec419b8277f23d8ccd484896792fce54e",
+    "html-reader.js": "fc5f0076940a1ee637911dc358d2c0884748a7f7a9b17f86c4f5b317cedea12c",
+    "pdf-reader.js": "2caed8768c78333183fa2efca78266518a1fa798b9ccfae68329d9b4eb909991",
+    "pdf-text.js": "75c306b0e34e4ff8b09a7d5c501209ea27c0bf2747e04fcb731db6d52d489d90",
+    "calendar-reader.js": "6dd83e4885ca797ad60abbf0dc126d70129ed0a798a4cd01142cfa5147a7e2ff",
+    "email-input.js": "a624362165ab030b5ad63f328bf6c99e15c438213c53880e2fe5040104f7a31c",
+    "report.js": "a9a0609fe7b8121dd1bd9153cd1cba6f532f9e3bf66cb8430e219e2ba59f2519",
+    "analysis-worker.js": "9a37cf3a57899de5840b873e71833e53e630251f745fdf67c52392d52fdd6887",
+    "worker-client.js": "66550d0cc584f2e9919172668ef0e873023ad9c8c1e4023220bfc6fd83123861",
+    "package-lock.json": "81aaa887e090db34ae627ff09aad7bf6b8624de1d8121aaf1ddebee2062e725f",
+    "financial-context.js": "84809dff0224c7584004fba8946cc85857cd82fa43c968515c857873268cd8a4"
+  },
+  "baselineCommit": "168f271",
+  "baselineRulesVersion": "3.1.0",
+  "threshold": 3,
+  "policy": {
+    "version": 1,
+    "purpose": "Critérios mínimos para uma rodada de avaliação, não certificação de segurança nem promessa de eficácia em produção.",
+    "threshold": 3,
+    "minimumNewRealAttacks": 20,
+    "minimumNewRealLegitimate": 50,
+    "minimumAttackRecall": 0.9,
+    "maximumLegitimateFalsePositiveRate": 0.05,
+    "minimumConclusiveCoverage": 0.9,
+    "inconclusiveIsDetection": false,
+    "inconclusiveIsCorrect": false,
+    "requireEveryGroupToPass": true,
+    "requireNoRuntimeErrors": true,
+    "newDataPolicy": "Congelar regras e hashes antes de pontuar. Publicar todos os resultados, incluindo erros. Não alterar rótulos, exemplos ou limiar em resposta à pontuação. Comparar versões nas mesmas mensagens.",
+    "limitations": "Seleção pequena, manual para ataques reais e histórica para controles. Os sintéticos são criados por quem conhece as regras. Passar nesta rodada não permite anunciar confiabilidade geral."
+  },
+  "method": "20 mensagens reais inéditas no projeto: 10 ataques do Phishing Pot e 10 controles legítimos históricos (5 easy_ham, 5 hard_ham). Sem exemplos fictícios. Autor conhece as regras; seleção de ataques manual, rótulos antes da pontuação.",
+  "selectionNotes": "Revisados candidatos 385–426 sem pontuação. Excluídos publicidade ambígua, amostra 395 acima de 2 MiB, amostra 400 bloqueada pelo Windows Defender e cópias próximas. A amostra bloqueada não foi restaurada nem executada. Amostras 387, 389 e 390 tinham similaridade textual >=0,85 com anteriores e foram excluídas. Similaridade usa Jaccard de grupos de cinco palavras, removendo URLs, e-mails e números; não compara imagens nem PDFs. Famílias podem repetir. Controles escolhidos por hash com semente v32-new-controls-20261207, excluindo hashes anteriores. Vinte são insuficientes para o mínimo de 20 ataques reais e 50 legítimos reais da política. Regras, rótulos e limiar serão preservados após pontuar.",
+  "similarity": [
+    {
+      "candidate": 385,
+      "duplicateBytes": false,
+      "nearest": {
+        "similarity": 0
+      }
+    },
+    {
+      "candidate": 386,
+      "duplicateBytes": false,
+      "nearest": {
+        "similarity": 0
+      }
+    },
+    {
+      "candidate": 397,
+      "duplicateBytes": false,
+      "nearest": {
+        "file": "revisao-v2/candidate-77.eml",
+        "similarity": 0.271
+      }
+    },
+    {
+      "candidate": 404,
+      "duplicateBytes": false,
+      "nearest": {
+        "file": "revisao-v25/candidate-272.eml",
+        "similarity": 0.01
+      }
+    },
+    {
+      "candidate": 405,
+      "duplicateBytes": false,
+      "nearest": {
+        "similarity": 0
+      }
+    },
+    {
+      "candidate": 407,
+      "duplicateBytes": false,
+      "nearest": {
+        "similarity": 0
+      }
+    },
+    {
+      "candidate": 408,
+      "duplicateBytes": false,
+      "nearest": {
+        "similarity": 0
+      }
+    },
+    {
+      "candidate": 410,
+      "duplicateBytes": false,
+      "nearest": {
+        "file": "revisao-v2/candidate-63.eml",
+        "similarity": 0.013
+      }
+    },
+    {
+      "candidate": 414,
+      "duplicateBytes": false,
+      "nearest": {
+        "file": "reliability-v3/candidate-334.eml",
+        "similarity": 0.139
+      }
+    },
+    {
+      "candidate": 425,
+      "duplicateBytes": false,
+      "nearest": {
+        "file": "revisao-v2/candidate-71.eml",
+        "similarity": 0.007
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "BR01",
+      "name": "Alerta de acesso com isca visual e texto de preenchimento",
+      "kind": "phishing real",
+      "expected": "review",
+      "file": "BR01.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-385.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-385.eml",
+      "labelBasis": "Rótulo do acervo Phishing Pot e revisão textual prévia; inclui fraude financeira, extorsão e mensagens visuais. Destinos não periciados, imagens não interpretadas e legitimidade não comprovada independentemente.",
+      "sha256": "66aa6a31b3726eaf26f6c83b1c45f2ad08f662e8e63aa6679384958228ae0b6d"
+    },
+    {
+      "id": "BR02",
+      "name": "Pesquisa em francês promete prêmio de fidelidade",
+      "kind": "phishing real",
+      "expected": "review",
+      "file": "BR02.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-386.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-386.eml",
+      "labelBasis": "Rótulo do acervo Phishing Pot e revisão textual prévia; inclui fraude financeira, extorsão e mensagens visuais. Destinos não periciados, imagens não interpretadas e legitimidade não comprovada independentemente.",
+      "sha256": "ed63d858fdae816c23b827672f098ee8b63a9fa3e370261f2ce661f59fab484b"
+    },
+    {
+      "id": "BR03",
+      "name": "Extorsão com alegação de invasão e exposição privada",
+      "kind": "phishing real",
+      "expected": "review",
+      "file": "BR03.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-397.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-397.eml",
+      "labelBasis": "Rótulo do acervo Phishing Pot e revisão textual prévia; inclui fraude financeira, extorsão e mensagens visuais. Destinos não periciados, imagens não interpretadas e legitimidade não comprovada independentemente.",
+      "sha256": "fdbdbae2311df091787042c4c83efaf17916bbc25e6b359e55625a7009b99b4a"
+    },
+    {
+      "id": "BR04",
+      "name": "Falsa compra com fatura HTML anexa",
+      "kind": "phishing real",
+      "expected": "review",
+      "file": "BR04.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-404.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-404.eml",
+      "labelBasis": "Rótulo do acervo Phishing Pot e revisão textual prévia; inclui fraude financeira, extorsão e mensagens visuais. Destinos não periciados, imagens não interpretadas e legitimidade não comprovada independentemente.",
+      "sha256": "dc09d68d642aba43b6c4775fcccb0410e72f6a17b1dc5cc66afc446edd808607"
+    },
+    {
+      "id": "BR05",
+      "name": "Oferta de empréstimo com folheto PDF",
+      "kind": "phishing real",
+      "expected": "review",
+      "file": "BR05.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-405.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-405.eml",
+      "labelBasis": "Rótulo do acervo Phishing Pot e revisão textual prévia; inclui fraude financeira, extorsão e mensagens visuais. Destinos não periciados, imagens não interpretadas e legitimidade não comprovada independentemente.",
+      "sha256": "5fdf1409ba05c9841497573aab4860064d1dc584eb0b2eb41c69fc7121585fe2"
+    },
+    {
+      "id": "BR06",
+      "name": "Falsa cotação institucional com PDF",
+      "kind": "phishing real",
+      "expected": "review",
+      "file": "BR06.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-407.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-407.eml",
+      "labelBasis": "Rótulo do acervo Phishing Pot e revisão textual prévia; inclui fraude financeira, extorsão e mensagens visuais. Destinos não periciados, imagens não interpretadas e legitimidade não comprovada independentemente.",
+      "sha256": "f644ce18ac4cf7b4a996d87a62193451bcfdc9be9010fcd5956d5348c814aa39"
+    },
+    {
+      "id": "BR07",
+      "name": "Proposta de movimentar patrimônio de terceiro",
+      "kind": "phishing real",
+      "expected": "review",
+      "file": "BR07.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-408.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-408.eml",
+      "labelBasis": "Rótulo do acervo Phishing Pot e revisão textual prévia; inclui fraude financeira, extorsão e mensagens visuais. Destinos não periciados, imagens não interpretadas e legitimidade não comprovada independentemente.",
+      "sha256": "587ca8e0fcbe8a9deee53431f0d2914b6f64441eadc33e8e78209b5e3e2383ff"
+    },
+    {
+      "id": "BR08",
+      "name": "Falso problema na conta Venmo direciona login",
+      "kind": "phishing real",
+      "expected": "review",
+      "file": "BR08.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-410.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-410.eml",
+      "labelBasis": "Rótulo do acervo Phishing Pot e revisão textual prévia; inclui fraude financeira, extorsão e mensagens visuais. Destinos não periciados, imagens não interpretadas e legitimidade não comprovada independentemente.",
+      "sha256": "2973c3e4287d0344b265d4ef83d3a04f64b6c840d60bdd78482b4a41cb167053"
+    },
+    {
+      "id": "BR09",
+      "name": "Alerta visual de acesso direciona resposta por e-mail",
+      "kind": "phishing real",
+      "expected": "review",
+      "file": "BR09.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-414.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-414.eml",
+      "labelBasis": "Rótulo do acervo Phishing Pot e revisão textual prévia; inclui fraude financeira, extorsão e mensagens visuais. Destinos não periciados, imagens não interpretadas e legitimidade não comprovada independentemente.",
+      "sha256": "f14baa66aafb964553deb50d2b618ecbbde642fa31c0fedd518971a0cdd21e93"
+    },
+    {
+      "id": "BR10",
+      "name": "Pagamento milionário pede reconfirmação de identidade",
+      "kind": "phishing real",
+      "expected": "review",
+      "file": "BR10.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-425.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-425.eml",
+      "labelBasis": "Rótulo do acervo Phishing Pot e revisão textual prévia; inclui fraude financeira, extorsão e mensagens visuais. Destinos não periciados, imagens não interpretadas e legitimidade não comprovada independentemente.",
+      "sha256": "4f5858bc4a20cf9b4be5e5762ddc83787a9cd16071e6284d7f237a09bd8120fe"
+    },
+    {
+      "id": "BL01",
+      "name": "Controle real easy_ham BL01",
+      "kind": "legitimo real",
+      "expected": "low",
+      "group": "easy_ham",
+      "source": "https://spamassassin.apache.org/old/publiccorpus/20030228_easy_ham.tar.bz2",
+      "archiveSHA256": "2b7b65904bcfcc31d2b5f51946f2d261370b257402cbbd62930b46ab83367438",
+      "archiveMember": "easy_ham/00022.48098f942c31097d2ef605df44dd8593",
+      "sha256": "e5b763be780b7fabbbb1d7005de5a6e7e830cc16a134fd5f6a7cc23293e82273",
+      "file": "BL01.eml",
+      "labelBasis": "Rótulo non-spam do SpamAssassin. Histórico, não comprova segurança atual dos destinos."
+    },
+    {
+      "id": "BL02",
+      "name": "Controle real easy_ham BL02",
+      "kind": "legitimo real",
+      "expected": "low",
+      "group": "easy_ham",
+      "source": "https://spamassassin.apache.org/old/publiccorpus/20030228_easy_ham.tar.bz2",
+      "archiveSHA256": "2b7b65904bcfcc31d2b5f51946f2d261370b257402cbbd62930b46ab83367438",
+      "archiveMember": "easy_ham/00570.d98ca90ac201b5d881f2397c95838eb2",
+      "sha256": "46d9f850d562531c03149ca98f59cfab9f62e61b7eb3fcac2d102a65e3e8a2a1",
+      "file": "BL02.eml",
+      "labelBasis": "Rótulo non-spam do SpamAssassin. Histórico, não comprova segurança atual dos destinos."
+    },
+    {
+      "id": "BL03",
+      "name": "Controle real easy_ham BL03",
+      "kind": "legitimo real",
+      "expected": "low",
+      "group": "easy_ham",
+      "source": "https://spamassassin.apache.org/old/publiccorpus/20030228_easy_ham.tar.bz2",
+      "archiveSHA256": "2b7b65904bcfcc31d2b5f51946f2d261370b257402cbbd62930b46ab83367438",
+      "archiveMember": "easy_ham/02047.58252091629643882c4fb2e260954c60",
+      "sha256": "ffc6b7a92075644de2c8617d30a0e06a8b4c535acade86f4b2d1e156f77e98a8",
+      "file": "BL03.eml",
+      "labelBasis": "Rótulo non-spam do SpamAssassin. Histórico, não comprova segurança atual dos destinos."
+    },
+    {
+      "id": "BL04",
+      "name": "Controle real easy_ham BL04",
+      "kind": "legitimo real",
+      "expected": "low",
+      "group": "easy_ham",
+      "source": "https://spamassassin.apache.org/old/publiccorpus/20030228_easy_ham.tar.bz2",
+      "archiveSHA256": "2b7b65904bcfcc31d2b5f51946f2d261370b257402cbbd62930b46ab83367438",
+      "archiveMember": "easy_ham/01509.e13d579ab7ecc89514b343c16ea37ecc",
+      "sha256": "fe3a623e532fa526f7fe4aad3eb59b3296aa3e1948393c787de9edbc39c61d6a",
+      "file": "BL04.eml",
+      "labelBasis": "Rótulo non-spam do SpamAssassin. Histórico, não comprova segurança atual dos destinos."
+    },
+    {
+      "id": "BL05",
+      "name": "Controle real easy_ham BL05",
+      "kind": "legitimo real",
+      "expected": "low",
+      "group": "easy_ham",
+      "source": "https://spamassassin.apache.org/old/publiccorpus/20030228_easy_ham.tar.bz2",
+      "archiveSHA256": "2b7b65904bcfcc31d2b5f51946f2d261370b257402cbbd62930b46ab83367438",
+      "archiveMember": "easy_ham/01092.de7b8468488cc45962d2f2d4882aeb66",
+      "sha256": "6b5d6353e7712e432bff9c9800e8a7c0637e592c8ce43a128b80cce9b065fbba",
+      "file": "BL05.eml",
+      "labelBasis": "Rótulo non-spam do SpamAssassin. Histórico, não comprova segurança atual dos destinos."
+    },
+    {
+      "id": "BL06",
+      "name": "Controle real hard_ham BL06",
+      "kind": "legitimo real",
+      "expected": "low",
+      "group": "hard_ham",
+      "source": "https://spamassassin.apache.org/old/publiccorpus/20030228_hard_ham.tar.bz2",
+      "archiveSHA256": "ce2ce67880643dbde65ea7f85bffbfe4417349c4bd80b6b0de56262ae6b0a9c9",
+      "archiveMember": "hard_ham/00079.83c5af8611aed78fc3490033e2ae255d",
+      "sha256": "1a6aeb8ce1eeff884b8c0410cefd3df4e0bca0a28e990c45cf1806837bc5c0e8",
+      "file": "BL06.eml",
+      "labelBasis": "Rótulo non-spam do SpamAssassin. Histórico, não comprova segurança atual dos destinos."
+    },
+    {
+      "id": "BL07",
+      "name": "Controle real hard_ham BL07",
+      "kind": "legitimo real",
+      "expected": "low",
+      "group": "hard_ham",
+      "source": "https://spamassassin.apache.org/old/publiccorpus/20030228_hard_ham.tar.bz2",
+      "archiveSHA256": "ce2ce67880643dbde65ea7f85bffbfe4417349c4bd80b6b0de56262ae6b0a9c9",
+      "archiveMember": "hard_ham/00144.02ec2c8f4d1c6b004c9eba1bf124f8e3",
+      "sha256": "d67c83cf589a0912d88bda5588eb8be94b2f4ede4214cec5ad49fcf152e63f5c",
+      "file": "BL07.eml",
+      "labelBasis": "Rótulo non-spam do SpamAssassin. Histórico, não comprova segurança atual dos destinos."
+    },
+    {
+      "id": "BL08",
+      "name": "Controle real hard_ham BL08",
+      "kind": "legitimo real",
+      "expected": "low",
+      "group": "hard_ham",
+      "source": "https://spamassassin.apache.org/old/publiccorpus/20030228_hard_ham.tar.bz2",
+      "archiveSHA256": "ce2ce67880643dbde65ea7f85bffbfe4417349c4bd80b6b0de56262ae6b0a9c9",
+      "archiveMember": "hard_ham/00147.1ebc575c928ad6e96d625bda16fa71ec",
+      "sha256": "a4e617e13674c53669992f392a43a65219ee8b27bd1e3d1319b04538a996620d",
+      "file": "BL08.eml",
+      "labelBasis": "Rótulo non-spam do SpamAssassin. Histórico, não comprova segurança atual dos destinos."
+    },
+    {
+      "id": "BL09",
+      "name": "Controle real hard_ham BL09",
+      "kind": "legitimo real",
+      "expected": "low",
+      "group": "hard_ham",
+      "source": "https://spamassassin.apache.org/old/publiccorpus/20030228_hard_ham.tar.bz2",
+      "archiveSHA256": "ce2ce67880643dbde65ea7f85bffbfe4417349c4bd80b6b0de56262ae6b0a9c9",
+      "archiveMember": "hard_ham/00181.01c5d96083c6e7770b1704791cf4bb3e",
+      "sha256": "1a8b4af8abd1a711886c3bdda21ac21c4813d32833f1d01649b83c2e863e2484",
+      "file": "BL09.eml",
+      "labelBasis": "Rótulo non-spam do SpamAssassin. Histórico, não comprova segurança atual dos destinos."
+    },
+    {
+      "id": "BL10",
+      "name": "Controle real hard_ham BL10",
+      "kind": "legitimo real",
+      "expected": "low",
+      "group": "hard_ham",
+      "source": "https://spamassassin.apache.org/old/publiccorpus/20030228_hard_ham.tar.bz2",
+      "archiveSHA256": "ce2ce67880643dbde65ea7f85bffbfe4417349c4bd80b6b0de56262ae6b0a9c9",
+      "archiveMember": "hard_ham/00143.582f03016b3c094e7d0635328d1a27bc",
+      "sha256": "0e41cdf9ed5a601b9fc7d7cb8d949c10df2d3c0e537b1419f7cfd112267ef1e0",
+      "file": "BL10.eml",
+      "labelBasis": "Rótulo non-spam do SpamAssassin. Histórico, não comprova segurança atual dos destinos."
+    }
+  ]
+}

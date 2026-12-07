@@ -140,7 +140,43 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 
 A versão 3 amplia a avaliação para 100 inéditos, incluindo controles legítimos reais. O histórico de vinte mensagens por rodada é mantido abaixo. Inconclusivos continuam separados de acertos e de detecções.
 
-### Rodada nova da versão 3.1 — 07/12/2026
+### Rodada nova da versão 3.2 — 07/12/2026
+
+Os quatro ataques não sinalizados e o falso alarme da rodada 3.1 foram corrigidos. As regras reconhecem atualização de carteira associada a perda/bloqueio, cobrança com prazo para contatar suporte e obter reembolso, colaboração solicitada para liberar contratos superfaturados e botão externo de resgate de tokens com prazo. O domínio coincidir com o remetente não neutraliza uma ameaça de perda de ativos.
+
+KYC, restrição de conta e destino externo agora geram uma nota informativa sem pontuar sozinhos. O alerta exige sinais adicionais, como coleta de documento e selfie ou mistura de alfabetos. O texto dizer que um parceiro é contratado ou aprovado não concede confiança nem desativa outras regras. A mudança reduz aquele falso alarme, mas também deixa passar pedidos maliciosos que apresentem somente a combinação genérica; identidade continua não verificada.
+
+**Regressão dos 280 conhecidos:** 154 ataques sinalizados, 118 legítimos sem alerta e 8 inconclusivos, totalizando 272 expectativas atendidas, sem falsos positivos ou negativos conclusivos. Esses casos foram usados no desenvolvimento. **165 testes de implementação passaram.**
+
+O motor foi congelado em `f23b119` antes da pontuação de **20 mensagens reais inéditas no projeto**, sem exemplos fictícios. A comparação entre versões 3.1 e 3.2 usou os mesmos arquivos:
+
+| Grupo | Versão 3.1 | Versão 3.2 |
+| --- | --- | --- |
+| 10 ataques reais | 3 sinalizados, 6 não sinalizados, 1 inconclusivo | 3 sinalizados, 6 não sinalizados, 1 inconclusivo |
+| 10 legítimos reais | 8 sem alerta, 1 falso alarme, 1 inconclusivo | 8 sem alerta, 1 falso alarme, 1 inconclusivo |
+
+**11/20 acertos em ambas, sem ganho demonstrado nesta rodada.** A detecção real foi 30% e os falsos alarmes, 10%. Inconclusivos não são acertos nem detecções. Os vinte também não atendem ao mínimo predefinido de 20 ataques reais e 50 legítimos reais. Esta aplicação pode ser apresentada como demonstração educacional de regras e avaliação, mas não como detector confiável nem como autorização para abrir mensagens, links ou anexos.
+
+Os ataques que passaram foram BR01, BR02, BR05, BR06, BR07 e BR09: mensagens visuais ou com texto de preenchimento, prêmio em francês, empréstimo, cotação institucional e movimentação de patrimônio. BR04, com anexo HTML não examinado, permaneceu inconclusivo. BL04, legítimo com conteúdo não examinado, também ficou inconclusivo. BL06 gerou falso alarme. As falhas detalhadas e evidências constam na [comparação por mensagem](evaluation/holdout-v32/comparacao-20.json).
+
+Seleção: candidatos Phishing Pot 385–426 examinados sem pontuação; excluídos publicidade ambígua e cópias muito próximas. Os candidatos 387, 389 e 390 apresentaram similaridade textual >=0,85 com mensagens anteriores. A comparação por grupos de cinco palavras não verifica imagens/PDFs nem garante famílias inéditas. Um candidato excedeu 2 MiB e outro foi bloqueado pelo Windows Defender; nenhum foi usado na rodada, e o bloqueado não foi restaurado ou executado. Os dez controles são cinco `easy_ham` e cinco `hard_ham`, selecionados por hash com semente fixa e excluindo mensagens anteriores. São históricos e não representam tráfego atual. Rótulos do acervo não equivalem a perícia independente dos destinos.
+
+Tudo permanece no navegador. Fontes e hashes estão no [protocolo](evaluation/holdout-v32/protocolo.json), sem republicar corpos das mensagens reais. Não foram abertos destinos, executados anexos ou enviados e-mails. Regras, rótulos e limiar foram preservados após pontuar.
+
+Reprodução da versão atual (Python 3 para leitura dos arquivos TAR/BZip2 do acervo):
+
+```sh
+npm ci
+npm test
+node evaluation/holdout-v32/run.mjs --download
+npm run test:reliability
+```
+
+O último comando retorna código 1 porque a avaliação de eficácia falhou e a amostra é insuficiente. A [regressão dos 280 conhecidos](evaluation/holdout-v32/regressao-280.json) é separada da avaliação inédita.
+
+### Rodada histórica da versão 3.1 — 07/12/2026
+
+Para reproduzir esta rodada histórica, use o commit `168f271` em checkout separado.
 
 Os oito ataques não sinalizados e os três falsos alarmes da versão 3.0 foram corrigidos. As regras distinguem códigos promocionais de códigos de acesso e participação societária de instruções de investimento. Também deixam de combinar transferência de arquivos com quantidades monetárias em seções distantes. Novos sinais cobrem liberação de fundos abandonados, doação a destinatário aleatório, custódia por porcentagem, personificação de herdeiro, indenização com coleta de dados, saldo cripto com credenciais fornecidas e KYC coercitivo com destino externo. Não há lista de remetentes, URLs ou hashes para aprovar/reprovar mensagens.
 
