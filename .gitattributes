@@ -1,0 +1,3 @@
+# Preserva os bytes usados pelos hashes da avaliação, inclusive em Windows.
+evaluation/holdout-v2/protocolo.json -text
+evaluation/holdout-v2/sinteticos/*.eml -text
