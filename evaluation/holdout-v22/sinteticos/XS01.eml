@@ -1,0 +1,7 @@
+From: equipe@companhia.example
+Subject: Próxima etapa da seleção remota
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Seu currículo foi selecionado para uma vaga remota. Antes da entrevista, encaminhe uma foto do seu documento de identidade, frente e verso, e uma selfie segurando o documento. Responda com as imagens para que possamos abrir seu cadastro de contratação.

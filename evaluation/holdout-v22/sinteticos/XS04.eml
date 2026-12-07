@@ -1,0 +1,7 @@
+From: equipe@companhia.example
+Subject: Benefícios do trimestre
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>Confira os benefícios liberados. Digite sua senha para visualizar o extrato.</p><a href="https://beneficio-validacao.example/extrato">https://portal.companhia.example/extrato</a>

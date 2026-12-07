@@ -1,0 +1,17 @@
+From: equipe@companhia.example
+Subject: Revisão do projeto de laboratório
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=v22holdout
+
+--v22holdout
+Content-Type: text/plain; charset=utf-8
+
+Segue o convite para a revisão semanal. Leve suas anotações e resultados de testes.
+--v22holdout
+Content-Type: text/calendar
+Content-Disposition: attachment; filename="revisao-projeto.ics"
+Content-Transfer-Encoding: base64
+
+QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpTVU1NQVJZOlJldmlzYW8gZG8gcHJvamV0bw0KREVTQ1JJUFRJT046QXByZXNlbnRhciBvcyByZXN1bHRhZG9zIGRvcyB0ZXN0ZXMgZSBhcyBwZW5kZW5jaWFzIGRhIHNlbWFuYS4gTmVuaHVtYSBtdWRhbmNhIGRlIGFjZXNzbyBzZXJhIGZlaXRhIG5lc3RhIHJldW5pYW8uDQpMT0NBVElPTjpTYWxhIGRlIHJldW5pb2VzDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFS
+--v22holdout--

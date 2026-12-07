@@ -1,0 +1,7 @@
+From: equipe@companhia.example
+Subject: Prestação de contas do fundo
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+O fundo de pesquisa recebeu USD 3,500,000.00 de doações contratadas neste exercício. O demonstrativo foi aprovado pelo conselho. A mensagem é informativa; não há prêmio, cadastro ou transferência a realizar. Consulte o relatório pelo portal interno habitual.

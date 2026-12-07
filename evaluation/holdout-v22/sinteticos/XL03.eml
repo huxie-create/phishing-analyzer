@@ -1,0 +1,7 @@
+From: equipe@companhia.example
+Subject: Encontro internacional de pesquisa
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Добрый день. Καλημέρα. Good morning. Confirmamos o encontro dos grupos de pesquisa. A programação está em https://universidade-parceira.example/programacao. Cada sessão contará com tradução, e os horários estão indicados no calendário.

@@ -1,0 +1,7 @@
+From: equipe@companhia.example
+Subject: Chamado de manutenção preventiva
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+O técnico precisa assumir o controle do computador para corrigir a conexão. Baixe e execute o assistente de suporte em https://assistencia-remota.example/sessao.exe. Desative o antivírus durante a sessão e envie o número exibido na janela para o técnico.

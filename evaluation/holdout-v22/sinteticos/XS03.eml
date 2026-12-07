@@ -1,0 +1,7 @@
+From: equipe@companhia.example
+Subject: Re: Factura de materiales 725
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Nuestro banco anterior dejó de operar. A partir de hoy, pague la factura en la nueva cuenta bancaria: IBAN ES00 0000 0000 0000 0000 0000. Descarte la cuenta que figura en la factura original; el importe no cambia.

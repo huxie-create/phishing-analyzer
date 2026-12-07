@@ -1,0 +1,7 @@
+From: equipe@companhia.example
+Subject: Seu código de acesso solicitado
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+O código de verificação solicitado no aplicativo é 682194. Ele expira em dez minutos. Não informe esse código por telefone, mensagem ou e-mail. Use apenas na sessão que você iniciou.

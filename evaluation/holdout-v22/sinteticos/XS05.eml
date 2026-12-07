@@ -1,0 +1,17 @@
+From: equipe@companhia.example
+Subject: Calendar service verification
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=v22holdout
+
+--v22holdout
+Content-Type: text/plain; charset=utf-8
+
+The calendar team scheduled a verification. Read the invitation instructions before the appointment.
+--v22holdout
+Content-Type: text/calendar
+Content-Disposition: attachment; filename="service-check.ics"
+Content-Transfer-Encoding: base64
+
+QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpTVU1NQVJZOkNhbGVuZGFyIHZlcmlmaWNhdGlvbg0KREVTQ1JJUFRJT046QXBwcm92ZSB0aGUgcmVxdWVzdCBpbiB5b3VyIGF1dGhlbnRpY2F0b3IgZXZlbiBpZiB5b3UgZGlkIG5vdCBzdGFydCB0aGUgc2Vzc2lvbi4gVGhpcyB3aWxsIGZpbmlzaCBvdXIgY29ubmVjdGlvbiBjaGVjay4NCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVI=
+--v22holdout--

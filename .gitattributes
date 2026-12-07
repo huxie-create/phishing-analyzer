@@ -3,3 +3,5 @@ evaluation/holdout-v2/protocolo.json -text
 evaluation/holdout-v2/sinteticos/*.eml -text
 evaluation/holdout-v21/protocolo.json -text
 evaluation/holdout-v21/sinteticos/*.eml -text
+evaluation/holdout-v22/protocolo.json -text
+evaluation/holdout-v22/sinteticos/*.eml -text

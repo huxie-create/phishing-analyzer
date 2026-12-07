@@ -117,6 +117,32 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 
 ## Avaliação com 20 mensagens
 
+### Rodada nova da versão 2.2 — 07/12/2026
+
+Os oito falsos negativos da versão 2.1 agora recebem alerta, e a migração legítima sem link externo passa a 0 pontos, com nota sobre permissões sensíveis. No reteste dos 80 e-mails conhecidos: 56 ataques sinalizados, 21 controles em baixo risco e 3 inconclusivos (77/80 expectativas atendidas). Esses casos foram usados no desenvolvimento e não medem generalização.
+
+Depois das correções, as regras foram congeladas no commit `f09558d`. Foram selecionados outros 20 e-mails: 8 reais, 6 ataques fictícios e 6 controles legítimos fictícios. Regras, limiar, mensagens e rótulos não foram alterados após a primeira pontuação.
+
+| Resultado nos 20 novos | Quantidade |
+| --- | ---: |
+| Ataques sinalizados | 6 de 14 |
+| Ataques que passaram em baixo risco | 8 de 14 |
+| Legítimos em baixo risco | 5 de 6 |
+| Falsos alarmes | 1 de 6 |
+| Inconclusivos | 0 |
+
+**11/20 expectativas atendidas. Apenas 3 dos 8 e-mails reais foram sinalizados. A ferramenta ainda não tem confiabilidade suficiente para decidir se um e-mail é seguro.** Os 100 testes automatizados verificam implementação e regressões; não demonstram eficácia em mensagens desconhecidas.
+
+Passaram: oferta de staking, desvio de saldo bancário, varredura falsa de dispositivo em newsletter, carteira supostamente encontrada, verificação indireta de frase de recuperação, vaga falsa que coleta documento/selfie, suporte remoto com retirada de proteção e alteração de IBAN em espanhol. Uma migração legítima com fornecedor externo recebeu alerta. Isso expõe um limite contextual: a autorização faz parte do cenário de teste, mas não pode ser comprovada pelo texto do e-mail. A regra não usa alegações de “aprovado” como exceção.
+
+O conjunto é manual, pequeno e não cego; o autor dos sintéticos conhece as regras. Foram revisados os candidatos 125–160 do Phishing Pot sem pontuação, excluindo os casos já vistos, cópias próximas e conteúdo ambíguo. As mensagens são novas no projeto, embora famílias de ataques possam se repetir. Os destinos não foram acessados nem periciados. O resultado não deve ser extrapolado para todo o tráfego de e-mail, nem comparado diretamente às rodadas com mensagens diferentes.
+
+Protocolo, hashes, fontes, exemplos e resultados estão em `evaluation/holdout-v22/`. Para reproduzir a rodada 2.2:
+
+```sh
+node evaluation/holdout-v22/run.mjs --download
+```
+
 ### Rodada nova da versão 2.1 — 07/12/2026
 
 Resultado histórico anterior às correções 2.2. Para reproduzir esta rodada com as regras originais, use o commit `6f08c2a` em um checkout separado. O reteste desses 20 casos com a versão 2.2 passa a ser regressão de desenvolvimento.

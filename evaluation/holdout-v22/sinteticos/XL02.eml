@@ -1,0 +1,7 @@
+From: equipe@companhia.example
+Subject: Conexão do serviço de migração contratado
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Conforme o contrato e o chamado que você abriu, abra https://migracao-fornecedor.example/conectar e aceite as permissões do aplicativo para ler todas as suas mensagens e manter acesso à caixa postal. A equipe revogará a concessão ao final da migração. Você pode conferir o fornecedor pelo catálogo interno.
