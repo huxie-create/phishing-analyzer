@@ -63,6 +63,7 @@ Cada categoria soma pontos uma única vez. As regras continuam didáticas e a so
 | Suporte sem proteção | Pedido de desativar antivírus/firewall durante suporte ou instalação | 4 |
 | Fundos ocultos | Transferência para conta pessoal combinada com ocultação de rastros ou falta de beneficiário | 4 |
 | Carteira encontrada | Saldo em criptomoeda, acesso fornecido e convite para sacar fundos encontrados | 4 |
+| Resgate com carteira | Airdrop/distribuição gratuita, pedido de resgate, conexão de carteira e navegação externa | 4 |
 | Recrutamento e identidade | Envio de documento e selfie em contexto de vaga ou entrevista | 4 |
 
 Na versão 2.1, a cobrança de entrega exige pedido de pagamento ou taxa pendente; recibos e avisos de rastreamento sozinhos não acionam a regra. Pedidos de recuperação também reconhecem frases de 12/24 palavras e mnemônicas. As evidências são pedidos encontrados no texto, não uma confirmação de identidade, invasão ou fraude.
@@ -70,6 +71,8 @@ Na versão 2.1, a cobrança de entrega exige pedido de pagamento ou taxa pendent
 Na versão 2.2, pedidos de envio de códigos/senhas ganham peso próprio; a recuperação inclui “keystore phrase”. Os avisos de transação e segundo fator, prêmios numéricos e mistura de alfabetos têm regras adicionais. Permissões de caixa postal isoladas geram uma nota de atenção sem pontuar: nem toda integração é fraude. Alegações de autorização no texto não anulam outros sinais. Um pedido malicioso sem evidência adicional ainda pode passar; essas regras não verificam a autorização real.
 
 Na versão 2.3, a análise combina ação, objeto e contexto em `request-signals.js`, incluindo verificação indireta de segredo e alteração de conta em espanhol. Consentimento amplo com link externo deixou de ser suficiente para pontuar: a finalidade declarada precisa ser incompatível com o acesso, como abrir um documento exigindo leitura persistente de toda a caixa postal. Não há exceção baseada em “aprovado pela TI”. Migrações legítimas deixam de receber esse alerta, mas pedidos maliciosos sem incompatibilidade explícita também podem passar. A nota de permissão sensível permanece.
+
+Na versão 2.4, citar rendimento percentual deixou de bastar para ativar oferta de investimento: é necessário convite para agir. Pedidos de software respeitam negação. Instruções de varredura explicitamente local são examinadas separadamente de pedidos online; um link dentro da própria instrução ainda merece revisão. Foram incluídos conexão de carteira para resgate, mais formas de ameaça/cobrança, troca de beneficiário no pagamento e envio de fotos dos números de resgate de vouchers. As combinações permanecem heurísticas e podem gerar erros.
 
 Classificação: 0–2 pontos = baixo; 3–5 = médio; 6–10 = alto. A pontuação é uma regra didática, **não uma probabilidade de phishing**.
 
@@ -126,6 +129,8 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 ## Avaliação com 20 mensagens
 
 ### Rodada nova da versão 2.3 — 07/12/2026
+
+Resultado histórico anterior às correções 2.4. Para reproduzir com as regras originais, use o commit `1611bbe` em um checkout separado. O reteste desses casos na versão 2.4 passa a ser regressão de desenvolvimento.
 
 Os oito ataques que passaram na versão 2.2 agora geram alerta, e a integração legítima com fornecedor externo passa a 0 pontos, preservando a nota sobre permissões sensíveis. No reteste dos 100 casos conhecidos: 70 ataques sinalizados, 27 legítimos em baixo risco e 3 inconclusivos (97/100 expectativas atendidas). Esses casos foram usados no desenvolvimento e não medem generalização.
 

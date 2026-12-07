@@ -1,5 +1,6 @@
 import { getDomain } from "tldts";
 import { normalizeText } from "./content-signals.js";
+import { positiveMatch } from "./intent-signals.js";
 
 export const domainKey = (host) =>
   getDomain(host, { allowPrivateDomains: true }) || host.toLowerCase();
@@ -8,9 +9,9 @@ export const domainKey = (host) =>
 // Não consulta reputação nem usa uma lista de marcas ou domínios maliciosos.
 export function softwareSignals(body, senderDomain, navigationLinks) {
   const text = normalizeText(body);
-  const action = text.match(
+  const action = positiveMatch(text,
     /\b(?:download|install|update|upgrade|run|use|baixe|instale|atualize|execute)\b[^.!?]{0,100}\b(?:app|application|software|firmware|browser|extension|webscan|scan|security update|version checker|aplicativo|programa|navegador|extensao|atualizacao)\b/,
-  )?.[0];
+  );
   if (!action || !senderDomain) return null;
   const external = new Set();
   for (const value of navigationLinks) {

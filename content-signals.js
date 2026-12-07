@@ -61,7 +61,7 @@ export function contentSignals(value) {
       || /\b(?:substitua|altere|change|replace)\b[^.!?;]{0,60}\b(?:conta|iban|bank|pagamento|payment)\b/.test(text),
     windfall: intents.abandonedFortune || intents.prizeClaim || (/\b(?:inheritance|next of kin|heranca|lottery|loteria|million|milhoes)\b/.test(text)
       && /\b(?:transfer|transferring|transferencia|assistance|claim|resgatar|beneficiary|beneficiario)\b/.test(text)),
-    yieldOffer: requests.solicitedYield || /\b(?:staking|crypto|cripto|investment|investimento)\b/.test(text)
-      && /\b\d+(?:[.,]\d+)?\s*%\s*(?:apy|ap[ry]|ao dia|daily|return|por mes)\b/.test(text),
+    // Um rendimento citado em relatório não é, por si só, uma oferta para agir.
+    yieldOffer: requests.solicitedYield,
   };
 }

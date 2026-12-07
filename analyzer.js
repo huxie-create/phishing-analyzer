@@ -8,7 +8,7 @@ import { inspectCalendar } from "./calendar-reader.js";
 import { domainKey } from "./software-signals.js";
 
 export { MAX_BYTES };
-export const RULES_VERSION = "2.3.0";
+export const RULES_VERSION = "2.4.0";
 const riskyExtension =
   /\.(zip|rar|exe|js|vbs|docm|html?|svg|iso|img|lnk|scr|bat|cmd|ps1|msi)$/i;
 const unique = (values) => [...new Set(values)];
@@ -172,6 +172,8 @@ export async function analyze(input, options = {}) {
     add("Transferência de fundos ocultos para conta pessoal", signals.covertTransfer, "A mensagem combina envio de fundos para a conta do destinatário com ocultação de rastros ou falta de beneficiário. Esse arranjo é compatível com fraude financeira.", 4);
   if (signals.foundWallet)
     add("Carteira encontrada com credenciais e promessa de retirada", "Saldo em criptomoeda, acesso fornecido e convite para sacar dinheiro supostamente encontrado.", "Essa combinação é uma isca de acesso a saldo. Não demonstra que o dinheiro exista ou que possa ser retirado.", 4);
+  if (signals.rewardConnection && external.length)
+    add("Recompensa exige conexão de carteira", signals.rewardConnection, "A promessa de distribuição gratuita combina resgate, conexão da carteira e navegação externa. Confira a campanha e as permissões por um canal conhecido; esse conjunto também pode ocorrer em campanhas legítimas.", 4);
   if (signals.recruitmentIdentity)
     add("Recrutamento solicita documento e selfie por mensagem", signals.recruitmentIdentity, "Fotos do documento e do rosto podem permitir uso indevido da identidade. Confirme a vaga e o canal de coleta antes de compartilhar.", 4);
   if (signals.unsolicitedMfa)

@@ -32,7 +32,7 @@ export function intentSignals(text) {
   const giftPurchase = positiveMatch(text,
     /\b(?:compre|comprar|adquira|buy|purchase|get)\b[^.!?;]{0,80}\b(?:cartoes?[ -]presente|cartao[ -]presente|gift[ -]?cards?|vouchers?)\b/);
   const giftCodes = positiveMatch(text,
-    /\b(?:envie|mande|send|email|forward|share)\b[^.!?;]{0,90}\b(?:codigos?|codes?|pins?)\b/);
+    /\b(?:envie|mande|encaminhe|compartilhe|send|email|forward|share)\b[^.!?;]{0,90}\b(?:codigos?|codes?|pins?|numeros? de resgate|redemption numbers?)\b/);
   const giftCardRequest = giftPurchase && giftCodes;
 
   const consent = positiveMatch(text,
@@ -44,11 +44,11 @@ export function intentSignals(text) {
 
   // A evidência é a ameaça junto da cobrança; não comprova que houve invasão.
   const threat = positiveMatch(text,
-    /\b(?:i|we)\s+(?:will|can|shall)\b[^.!?;]{0,150}\b(?:share[ds]?|leak(?:ed)?|publish|expose)\b/)
-    || positiveMatch(text, /\b(?:vou|vamos|irei|iremos)\b[^.!?;]{0,80}\b(?:divulgar|vazar|publicar|enviar)\b/);
-  const privateMaterial = /\b(?:videos?|fotos?|photos?|recordings?|gravacoes|dados|data|contacts?|contatos)\b/.test(text);
+    /\b(?:i|we)\s+(?:will|can|shall)\b[^.!?;]{0,150}\b(?:share[ds]?|leak(?:ed)?|publish|expose|distribute)\b/)
+    || positiveMatch(text, /\b(?:vou|vamos|irei|iremos|posso|podemos|poderei)\b[^.!?;]{0,80}\b(?:divulgar|vazar|publicar|enviar|transmitir|partilhar|compartilhar)\b/);
+  const privateMaterial = /\b(?:videos?|fotos?|photos?|recordings?|gravacoes|dados|data|contacts?|contatos|contactos)\b/.test(text);
   const extortionPayment = positiveMatch(text,
-    /\b(?:transfer|send|pay|pague|transfira|envie|make the payment)\b[^.!?;]{0,90}\b(?:bitcoin|btc|crypto|criptomoeda|wallet|carteira|payment|pagamento|pix|dollars?|dolares|reais)\b/)
+    /\b(?:transfer|send|pay|pague|pagar|transfira|transferir|envie|enviar|make the payment)\b[^.!?;]{0,90}\b(?:bitcoins?|btc|crypto|criptomoedas?|wallet|carteira|payment|pagamento|pix|dollars?|dolares|reais)\b/)
     || positiveMatch(text, /\b(?:pay|pague|transfira|transfer|send)\s+(?:me\s+)?(?:r\$|\$|€|£)\s*\d/);
   const extortion = threat && privateMaterial && extortionPayment;
 
