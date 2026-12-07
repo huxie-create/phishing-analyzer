@@ -53,16 +53,23 @@ Cada categoria soma pontos uma única vez. As regras continuam didáticas e a so
 | Acesso externo | Confirmação de acesso com destino externo sem urgência, ou pedido sem remetente válido | 2 por categoria |
 | Outros pedidos | Resgate de pontos com destino externo; alerta de acesso direcionando resposta a outra organização | 2 por categoria |
 | Cartões-presente | Pedido de compra combinado ao envio dos códigos de resgate | 4 |
-| Consentimento de aplicativo | Leitura ampla e acesso persistente à caixa postal combinados com navegação externa; permissão isolada gera nota sem pontos | 4 |
+| Consentimento de aplicativo | Leitura ampla e acesso persistente à caixa postal para abrir documento/fatura/arquivo; permissões ou destino externo sozinhos geram nota sem pontos | 4 |
 | Extorsão | Ameaça de exposição de material privado acompanhada de cobrança | 4 |
 | Alerta de acesso externo | Relato de acesso, remoção de segundo fator ou cancelamento de transferência com link para outra organização | 2 |
 | Aprovação de MFA | Pedido para aprovar autenticação que o destinatário não iniciou | 4 |
 | Sincronização bancária | Token/banco, ameaça de bloqueio e atualização com destino externo | 4 |
 | Mistura de alfabetos | Três ou mais palavras com mistura de letras latinas e gregas/cirílicas, acompanhadas de navegação externa | 2 |
+| Varredura externa | Pedido de varredura do dispositivo, contexto de segurança e navegação externa | 4 |
+| Suporte sem proteção | Pedido de desativar antivírus/firewall durante suporte ou instalação | 4 |
+| Fundos ocultos | Transferência para conta pessoal combinada com ocultação de rastros ou falta de beneficiário | 4 |
+| Carteira encontrada | Saldo em criptomoeda, acesso fornecido e convite para sacar fundos encontrados | 4 |
+| Recrutamento e identidade | Envio de documento e selfie em contexto de vaga ou entrevista | 4 |
 
 Na versão 2.1, a cobrança de entrega exige pedido de pagamento ou taxa pendente; recibos e avisos de rastreamento sozinhos não acionam a regra. Pedidos de recuperação também reconhecem frases de 12/24 palavras e mnemônicas. As evidências são pedidos encontrados no texto, não uma confirmação de identidade, invasão ou fraude.
 
 Na versão 2.2, pedidos de envio de códigos/senhas ganham peso próprio; a recuperação inclui “keystore phrase”. Os avisos de transação e segundo fator, prêmios numéricos e mistura de alfabetos têm regras adicionais. Permissões de caixa postal isoladas geram uma nota de atenção sem pontuar: nem toda integração é fraude. Alegações de autorização no texto não anulam outros sinais. Um pedido malicioso sem evidência adicional ainda pode passar; essas regras não verificam a autorização real.
+
+Na versão 2.3, a análise combina ação, objeto e contexto em `request-signals.js`, incluindo verificação indireta de segredo e alteração de conta em espanhol. Consentimento amplo com link externo deixou de ser suficiente para pontuar: a finalidade declarada precisa ser incompatível com o acesso, como abrir um documento exigindo leitura persistente de toda a caixa postal. Não há exceção baseada em “aprovado pela TI”. Migrações legítimas deixam de receber esse alerta, mas pedidos maliciosos sem incompatibilidade explícita também podem passar. A nota de permissão sensível permanece.
 
 Classificação: 0–2 pontos = baixo; 3–5 = médio; 6–10 = alto. A pontuação é uma regra didática, **não uma probabilidade de phishing**.
 
@@ -97,6 +104,7 @@ email-input.js         Entrada de texto, cabeçalhos e bytes de EML
 html-reader.js         Extração de texto e URLs do HTML
 content-signals.js     Expressões e normalização dos termos
 intent-signals.js      Pedidos sensíveis, cobrança, permissões e ameaças
+request-signals.js     Combinações de ação, objeto e contexto da solicitação
 software-signals.js    Pedidos de software e domínios dos destinos
 pdf-reader.js          Links e áreas clicáveis dos PDFs
 pdf-text.js            Extração de texto do PDF em worker
@@ -118,6 +126,8 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 ## Avaliação com 20 mensagens
 
 ### Rodada nova da versão 2.2 — 07/12/2026
+
+Resultado histórico anterior às correções 2.3. Para reproduzir esta rodada com as regras originais, use o commit `f3338d4` em um checkout separado. O reteste desses casos na versão 2.3 é regressão de desenvolvimento.
 
 Os oito falsos negativos da versão 2.1 agora recebem alerta, e a migração legítima sem link externo passa a 0 pontos, com nota sobre permissões sensíveis. No reteste dos 80 e-mails conhecidos: 56 ataques sinalizados, 21 controles em baixo risco e 3 inconclusivos (77/80 expectativas atendidas). Esses casos foram usados no desenvolvimento e não medem generalização.
 

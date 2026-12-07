@@ -1,4 +1,5 @@
 import { intentSignals, positiveMatch } from "./intent-signals.js";
+import { requestSignals } from "./request-signals.js";
 // Normaliza a escrita para procurar termos, sem alterar as evidências originais.
 export function normalizeText(value) {
   return value
@@ -49,16 +50,18 @@ export function contentSignals(value) {
   // Pedir o segredo de recuperação da carteira é mais forte que citar uma senha.
   // A expressão não atravessa frases: uma recomendação “never share” não é um pedido.
   const intents = intentSignals(text);
+  const requests = requestSignals(text);
   return {
     text,
     urgency: find(urgencyRules),
     credentials: find(credentialRules),
     ...intents,
-    paymentChange: /\b(?:nova|novo|new|updated|alterad[ao])\b[^.!?;]{0,45}\b(?:chave pix|conta bancaria|bank account|bank details|routing|iban|dados bancarios)\b/.test(text)
+    ...requests,
+    paymentChange: requests.paymentRedirect || /\b(?:nova|novo|new|updated|alterad[ao])\b[^.!?;]{0,45}\b(?:chave pix|conta bancaria|bank account|bank details|routing|iban|dados bancarios)\b/.test(text)
       || /\b(?:substitua|altere|change|replace)\b[^.!?;]{0,60}\b(?:conta|iban|bank|pagamento|payment)\b/.test(text),
     windfall: intents.abandonedFortune || intents.prizeClaim || (/\b(?:inheritance|next of kin|heranca|lottery|loteria|million|milhoes)\b/.test(text)
       && /\b(?:transfer|transferring|transferencia|assistance|claim|resgatar|beneficiary|beneficiario)\b/.test(text)),
-    yieldOffer: /\b(?:staking|crypto|cripto|investment|investimento)\b/.test(text)
+    yieldOffer: requests.solicitedYield || /\b(?:staking|crypto|cripto|investment|investimento)\b/.test(text)
       && /\b\d+(?:[.,]\d+)?\s*%\s*(?:apy|ap[ry]|ao dia|daily|return|por mes)\b/.test(text),
   };
 }

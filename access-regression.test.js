@@ -27,10 +27,11 @@ test('aprovação de MFA exige contexto não iniciado e respeita negação',asyn
  for(const text of ['Never approve the request in the authenticator if you did not start a session.','Aprove a solicitação no autenticador após iniciar sua própria sessão.'])
   assert.equal((await analyze(mail(text))).score,0);
 });
-test('autorização alegada não neutraliza destino externo de consentimento',async()=>{
+test('permissões e destino externo não bastam; finalidade incompatível continua alertando',async()=>{
  const request='Aceite as permissões do aplicativo para ler todas as suas mensagens e manter acesso à caixa postal.';
  assert.equal((await analyze(mail(request))).score,0);
- for(const prefix of ['', 'Aprovado pelo setor de TI. Migração autorizada por você. '])
+ assert.equal((await analyze(mail(request+' https://terceiro.example/consent'))).score,0);
+ for(const prefix of ['Para abrir o documento, ', 'Aprovado pelo setor de TI. Migração autorizada por você. Para abrir o documento, '])
   assert.equal((await analyze(mail(prefix+request+' https://terceiro.example/consent'))).score,4);
 });
 test('remoção de MFA e cancelamento de transação exigem destino externo',async()=>{

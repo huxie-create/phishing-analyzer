@@ -8,7 +8,7 @@ import { inspectCalendar } from "./calendar-reader.js";
 import { domainKey } from "./software-signals.js";
 
 export { MAX_BYTES };
-export const RULES_VERSION = "2.2.0";
+export const RULES_VERSION = "2.3.0";
 const riskyExtension =
   /\.(zip|rar|exe|js|vbs|docm|html?|svg|iso|img|lnk|scr|bat|cmd|ps1|msi)$/i;
 const unique = (values) => [...new Set(values)];
@@ -85,6 +85,7 @@ export async function analyze(input, options = {}) {
     representations.push("PDF (texto e links)");
   if (calendarChecks.some(item => item.status === "inspecionado")) representations.push("calendário ICS");
   const signals = contentSignals([mail.subject || "", body, ...pdfChecks.map(p => p.text || ""), ...calendarChecks.map(c => c.text)].join(".\n"));
+  if (signals.indirectRecovery) signals.secretRequest ||= "verificação pendente da frase de recuperação com pedido de ação";
   const navigation = [...html.navigationLinks, ...(body.match(/https?:\/\/[^\s<>"']+/gi) || []), ...pdfChecks.flatMap(p => p.links), ...calendarChecks.flatMap(c => c.links)];
   const external = navigation.filter(value => {
     try { return !domain(sender) || domainKey(new URL(value).hostname) !== domainKey(domain(sender)); } catch { return false; }
@@ -160,9 +161,19 @@ export async function analyze(input, options = {}) {
     add("Compra de cartões-presente com envio dos códigos", signals.giftCardRequest, "O código permite resgatar o saldo. Pedidos por e-mail em nome de uma chefia devem ser confirmados por um canal conhecido.", 4);
   if (signals.mailboxConsent) {
     notes.push("Permissões sensíveis: o aplicativo pede leitura ampla e acesso persistente aos e-mails. Confirme fornecedor e escopo por um canal conhecido. O texto não comprova autorização; essa permissão isolada não soma pontos de phishing.");
-    if (external.length)
-      add("Acesso amplo à caixa postal com destino externo", signals.mailboxConsent, "O pedido combina leitura ampla e persistente com navegação para outra organização. Integrações legítimas também podem usar terceiros: confirme fornecedor e permissões fora deste e-mail.", 4);
+    if (signals.limitedPurpose)
+      add("Permissões de e-mail incompatíveis com a finalidade", `${signals.limitedPurpose}; ${signals.mailboxConsent}`, "Abrir um documento ou fatura não justifica ler toda a caixa postal e manter acesso a ela. A incompatibilidade exige revisão. Alegações de aprovação não anulam esse sinal.", 4);
   }
+  if (signals.externalScan && external.length)
+    add("Varredura de dispositivo solicitada com link externo", signals.externalScan, "A mensagem orienta uma varredura de segurança e inclui navegação para outra organização. Confirme usando a ferramenta de segurança instalada; a combinação não comprova malware.", 4);
+  if (signals.unsafeSupport)
+    add("Suporte solicita desativação de proteção", signals.unsafeSupport, "Desativar antivírus ou firewall durante instalação ou controle remoto pode facilitar comprometimento. Confirme a necessidade por um canal conhecido.", 4);
+  if (signals.covertTransfer)
+    add("Transferência de fundos ocultos para conta pessoal", signals.covertTransfer, "A mensagem combina envio de fundos para a conta do destinatário com ocultação de rastros ou falta de beneficiário. Esse arranjo é compatível com fraude financeira.", 4);
+  if (signals.foundWallet)
+    add("Carteira encontrada com credenciais e promessa de retirada", "Saldo em criptomoeda, acesso fornecido e convite para sacar dinheiro supostamente encontrado.", "Essa combinação é uma isca de acesso a saldo. Não demonstra que o dinheiro exista ou que possa ser retirado.", 4);
+  if (signals.recruitmentIdentity)
+    add("Recrutamento solicita documento e selfie por mensagem", signals.recruitmentIdentity, "Fotos do documento e do rosto podem permitir uso indevido da identidade. Confirme a vaga e o canal de coleta antes de compartilhar.", 4);
   if (signals.unsolicitedMfa)
     add("Pedido para aprovar autenticação não iniciada", signals.unsolicitedMfa, "Aprovar uma solicitação não iniciada por você pode autorizar a sessão de outra pessoa. Confira diretamente no aplicativo conhecido.", 4);
   if (signals.tokenSync && external.length)
