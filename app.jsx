@@ -288,7 +288,7 @@ function App() {
                     </div>
                   </div>
                   <div>
-                    <span className="risk-label">{result.classification}</span>
+                    <span className="risk-label">{result.assessment.label}</span>
                     <h3>
                       {result.classification === "INCONCLUSIVO"
                         ? "Não foi possível concluir."
@@ -296,7 +296,7 @@ function App() {
                           ? "Vale investigar."
                           : result.score >= 3
                             ? "Confira com atenção."
-                            : "Poucos sinais detectados."}
+                            : "Segurança não verificada."}
                     </h3>
                     <p>
                       {result.evidence.length}{" "}
@@ -307,6 +307,11 @@ function App() {
                       Pontuação por regras, não probabilidade.
                     </p>
                   </div>
+                </div>
+                <div className="assessment" role="note">
+                  <p><strong>{result.assessment.action}</strong></p>
+                  <p>Identidade do remetente e segurança dos links não verificadas.</p>
+                  {result.assessment.coverage.unexamined.length>0 && <p>Conteúdo não examinado: {result.assessment.coverage.unexamined.join('; ')}.</p>}
                 </div>
                 <div className="stats">
                   <div>
@@ -431,7 +436,7 @@ function App() {
             <span>03 / CONFIRME</span>
             <p>
               Confira solicitações por um canal conhecido. <br />
-              Baixo risco não significa mensagem segura.
+              Ausência de sinais não significa segurança.
             </p>
           </div>
         </section>

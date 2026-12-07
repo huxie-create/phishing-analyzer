@@ -6,9 +6,11 @@ import { softwareSignals } from "./software-signals.js";
 import { inspectPdf, PDF_LIMITS } from "./pdf-reader.js";
 import { inspectCalendar } from "./calendar-reader.js";
 import { domainKey } from "./software-signals.js";
+import { linkedActions } from "./linked-actions.js";
+import { assess } from "./assessment.js";
 
 export { MAX_BYTES };
-export const RULES_VERSION = "2.5.0";
+export const RULES_VERSION = "3.0.0";
 const riskyExtension =
   /\.(zip|rar|exe|js|vbs|docm|html?|svg|iso|img|lnk|scr|bat|cmd|ps1|msi)$/i;
 const unique = (values) => [...new Set(values)];
@@ -151,7 +153,9 @@ export async function analyze(input, options = {}) {
       html.mismatches.join("; "),
       "O endereço escrito no link aponta para outro host. Redirecionadores legítimos também podem causar essa diferença; confirme por um canal conhecido.",
     );
-  if (credentials.length && external.length && !urgency.length && !html.passwordFields && !signals.secretRequest && !signals.credentialTransfer)
+  // Confirmar identidade (assinatura, consulta etc.) sozinho não equivale a entregar acesso.
+  const accessCredentials = credentials.some(item => !/\b(?:identidade|identify yourself|identification|required|really you)\b/i.test(item));
+  if (accessCredentials && external.length && !urgency.length && !html.passwordFields && !signals.secretRequest && !signals.credentialTransfer)
     add("Confirmação de acesso com destino externo", "O pedido acompanha link fora da organização do remetente.", "Pedidos de acesso em serviços terceiros precisam ser confirmados por outro canal.");
   if (!sender && reply && credentials.length)
     add("Pedido de acesso sem remetente válido", `Resposta indicada: ${reply}`, "A mensagem pede confirmação de identidade, mas não fornece um endereço de origem válido.");
@@ -176,6 +180,7 @@ export async function analyze(input, options = {}) {
     add("Documento solicita habilitação de macros", signals.activeDocument, "Habilitar macros ou conteúdo ativo pode executar código. O pedido exige revisão; a ferramenta não executa nem verifica o arquivo Office.", 4);
   if (signals.processPayment)
     add("Encerramento de processo condicionado a PIX por mensagem", signals.processPayment, "A mensagem condiciona o encerramento de processo a PIX e pede comprovante em resposta. Confira órgão, processo e cobrança por um canal conhecido; isso não comprova fraude.", 4);
+  evidence.push(...linkedActions({text:signals.text,senderDomain:domain(sender),links:navigation,anchors:html.anchors}));
   if (signals.foundWallet)
     add("Carteira encontrada com credenciais e promessa de retirada", "Saldo em criptomoeda, acesso fornecido e convite para sacar dinheiro supostamente encontrado.", "Essa combinação é uma isca de acesso a saldo. Não demonstra que o dinheiro exista ou que possa ser retirado.", 4);
   if (signals.rewardConnection && external.length)
@@ -255,6 +260,9 @@ export async function analyze(input, options = {}) {
     ...pdfChecks.filter(p => p.status !== "inspecionado" || p.textError).map(p => `${p.filename}: ${p.error || p.textError}`),
     ...calendarChecks.filter(c => c.status !== "inspecionado").map(c => `${c.filename}: ${c.error}`),
     ...(sparseImage ? ["Mensagem com imagens e pouco texto: o conteúdo visual não foi lido"] : []),
+    ...(mail.attachments || []).filter(a=>!(/\.pdf$/i.test(a.filename||'')||a.mimeType?.toLowerCase()==='application/pdf'||/\.ics$/i.test(a.filename||'')||a.mimeType?.toLowerCase()==='text/calendar')).map(a=>`${a.filename||'Anexo sem nome'}: conteúdo não examinado`),
+    ...(html.unsupportedLinks.length ? ['Links com esquema não suportado: '+html.unsupportedLinks.join(', ')] : []),
+    ...((body.match(/\uFFFD/g)||[]).length>=5 ? ['Há caracteres ilegíveis; o charset declarado pode estar incorreto'] : []),
   ];
   missing.push(...coverage);
   if (!sender) missing.push("Remetente ausente ou inválido");
@@ -267,6 +275,7 @@ export async function analyze(input, options = {}) {
       );
   }
   if (!body.trim()) missing.push("Corpo da mensagem ausente");
+  const assessment=assess({score,coverage,representations,sender,auth});
   return {
     score,
     rawScore,
@@ -274,6 +283,7 @@ export async function analyze(input, options = {}) {
       score < 3 && coverage.length > 0
         ? "INCONCLUSIVO"
         : classify(score),
+    assessment,
     sender,
     reply,
     subject: mail.subject || "",

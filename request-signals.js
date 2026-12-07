@@ -47,10 +47,10 @@ export function requestSignals(text) {
     || (paymentContext ? positiveMatch(text, /\b(?:troque|substitua|altere|replace|change)\b[^.!?;]{0,65}\b(?:beneficiario|beneficiary|payee)\b/) : '');
   const investment = /\b(?:staking|investment|investimento|inversion|crypto|cripto)\b/.test(text);
   const percent = /\b\d+(?:[.,]\d+)?\s*%/.test(text);
-  const returnClaim = /\b(?:yields?|apy|returns?|rendimentos?|rentabilidad|ganhos|interest|juros)\b/.test(text);
+  const returnClaim = /\b(?:yields?|apy|roi|returns?|rendimentos?|rentabilidad|ganhos|interest|juros)\b/.test(text);
   // A inscrição precisa apontar para investimento/rendimento, não para curso ou webinar.
   const investmentAction = positiveMatch(text, /\b(?:register|join|migrate|cadastre|registre|migre)\s+(?:now\s+)?(?:(?:for|to|in|our|the|this|em|no|neste|para|se|o|um|program|programa|de)\s+){0,5}(?:staking|investment|investimento|inversion|start earning|comecar a ganhar)\b/)
-    || positiveMatch(text, /\b(?:start earning|stake|invest|invista)\b/);
+    || positiveMatch(text, /\b(?:start earning|stake|invest|invista|earn by staking|ganhe com staking)\b/);
   const solicitedYield = investment && percent && returnClaim ? investmentAction : '';
 
   const monetaryTransfer = positiveMatch(text, /\b(?:transfer|send|transfira|envie)\b[^.!?;]{0,60}(?:\b(?:dollars?|reais|euros?|funds|fundos)\b|[$€£]|r\$)/);

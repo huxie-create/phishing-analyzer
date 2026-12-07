@@ -42,6 +42,8 @@ export function readHtml(html = "") {
   const links = [];
   const navigationLinks = [];
   const mismatches = [];
+  const anchors = [];
+  const unsupportedLinks = [];
   let anchor = null;
   let passwordFields = 0;
   let images = 0;
@@ -69,6 +71,8 @@ export function readHtml(html = "") {
         }
         if (name === "a") {
           anchor = { href: attributes.href || "", text: "" };
+          if (/^(?:data|javascript|file|vbscript):/i.test(anchor.href.trim()))
+            unsupportedLinks.push(anchor.href.trim().split(':')[0].toLowerCase());
           if (/^https?:\/\//i.test(anchor.href.trim()))
             navigationLinks.push(anchor.href.trim());
         }
@@ -86,6 +90,7 @@ export function readHtml(html = "") {
       },
       onclosetag(name) {
         if (name === "a" && anchor) {
+          anchors.push({href:anchor.href.trim(),text:anchor.text.trim()});
           const shown = anchor.text.trim();
           if (
             /^(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:[/:?#][^\s<>]*)?$/i.test(shown) &&
@@ -124,6 +129,8 @@ export function readHtml(html = "") {
     links: [...new Set(links)],
     navigationLinks: [...new Set(navigationLinks)],
     mismatches: [...new Set(mismatches)],
+    anchors,
+    unsupportedLinks: [...new Set(unsupportedLinks)],
     passwordFields,
     images,
   };

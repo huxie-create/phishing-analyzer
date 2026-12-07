@@ -3,7 +3,7 @@
 export function positiveMatch(text, expression) {
   for (const match of text.matchAll(new RegExp(expression.source, "g"))) {
     const before = text.slice(Math.max(0, match.index - 45), match.index);
-    if (!/\b(?:nao|nunca|never|do not|don't|evite|avoid|no)\s+(?:please\s+)?$/.test(before))
+    if (!/\b(?:nao|nunca|never|do not|don't|evite|avoid|no)\s+(?:please\s+|ask you to\s+|lhe pedira para\s+|pedira para\s+)?$/.test(before))
       return match[0];
   }
   return "";

@@ -17,7 +17,11 @@ export function report(result) {
 Análise: ${new Date(result.date).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })} (São Paulo)
 Versão das regras: ${safe(result.rulesVersion)}
 
-Resultado: ${result.classification} — ${result.score}/10 pontos
+Resultado: ${result.assessment?.label || result.classification} — ${result.score}/10 pontos
+
+${result.assessment ? safe(result.assessment.action) : 'A pontuação não verifica a segurança da mensagem.'}
+
+Identidade e segurança dos links: não verificadas.
 
 Assunto: ${safe(result.subject || "não disponível")}
 Remetente: ${safe(result.sender || "não disponível")}

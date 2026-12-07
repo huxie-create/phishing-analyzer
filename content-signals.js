@@ -32,6 +32,7 @@ const credentialRules = [
   /\b(?:informe|envie|digite|confirme|introduzca|ingrese|enter|provide|submit|send|confirm)\b[^.!?;]{0,65}\b(?:senha|password|contrasena|credenciais|credentials|codigo|code|dados de acesso)\b/,
   /\bconfirme seus dados\b/,
   /\b(?:atualize|atualizar)\s+(?:os? |seus? |os? seus? )?(?:dados|cadastro)\b/,
+  /\b(?:atualize|confirme|update|confirm)\s+(?:suas? |as |as suas |your )?(?:informacoes de pagamento|dados de pagamento|payment (?:information|details)|billing (?:information|details))\b/,
   /\b(?:necessari[ao]|obrigatori[ao])\s+(?:efetuar |realizar )?(?:a )?atualizacao\s+(?:dos? |de )?(?:seus? )?(?:dados|cadastro)\b/,
   /\b(?:verify|confirm|update) (?:(?:your|their|the) )?(?:account|email|wallet|information)s?\b/,
   /\b(?:confirme|verifique|valide) (?:o |seu |sua )?(?:acesso|conta|identidade|cadastro|dados)\b/,

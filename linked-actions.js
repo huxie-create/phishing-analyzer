@@ -1,0 +1,39 @@
+import {domainKey} from './software-signals.js';
+import {normalizeText} from './content-signals.js';
+import {positiveMatch} from './intent-signals.js';
+
+// Relaciona o texto do botão ao destino, sem visitar o site ou resolver redirecionamentos.
+export function linkedActions({text, senderDomain, links, anchors=[]}) {
+  const evidence=[], add=(id,title,detail,reason,points=4)=>evidence.push({id,title,detail,reason,points});
+  const urls=[...new Set(links)].flatMap(value=>{try{const u=new URL(value);return /^https?:$/.test(u.protocol)?[u]:[];}catch{return[];}});
+  const outside=u=>!!senderDomain&&domainKey(u.hostname)!==domainKey(senderDomain);
+  const external=urls.filter(outside);
+  const userInfo=urls.filter(u=>u.username||u.password);
+  if(userInfo.length)add('url-userinfo','Endereço com identidade antes do host',userInfo.map(u=>`${u.protocol}//[identidade omitida]@${u.host}`).join('; '),'O texto antes de @ não é o site de destino. Essa construção pode disfarçar para onde o link leva.');
+  const ipDest=external.filter(u=>/^\[.*\]$|^(?:\d{1,3}\.){3}\d{1,3}$/.test(u.hostname));
+  const accountAction=positiveMatch(text,/\b(?:enter|submit|verify|update|digite|informe|atualize|confirme)\b[^.!?;]{0,60}\b(?:password|account|senha|conta|credenciais|dados)\b/);
+  if(ipDest.length&&accountAction)add('access-ip','Pedido de acesso aponta para endereço IP',ipDest.map(u=>u.hostname).join(', '),'O pedido de acesso leva a um IP fora do domínio do remetente. Confira a origem por um canal conhecido.');
+
+  const delivery=/\b(?:correios|postagem|encomenda|retirada|parcel|delivery|shipment)\b/.test(text);
+  const judicial=/\b(?:intimacao|tribunal|processo trabalhista|acao trabalhista|court|subpoena)\b/.test(text);
+  const linkedGuide=anchors.find(a=>{
+    try{return outside(new URL(a.href))&&/\b(?:emitir|emita|baixar|baixe|obter|download|issue)\b[^.!?;]{0,35}\b(?:guia|autorizacao|guide|label)\b/.test(normalizeText(a.text));}catch{return false;}
+  });
+  if(delivery&&linkedGuide)add('external-delivery-guide','Guia de retirada em outra organização',linkedGuide.text,'A mensagem direciona a emissão da guia para fora da organização indicada no remetente. Verifique no portal de entrega conhecido; um intermediário legítimo também pode produzir esse sinal.');
+  const linkedArchive=anchors.find(a=>{
+    try{return outside(new URL(a.href))&&/\.(?:zip|rar|7z|exe|js|vbs|lnk|iso|img)(?:$|[?#\s])/i.test(a.text+' '+new URL(a.href).pathname);}catch{return false;}
+  });
+  if(judicial&&linkedArchive)add('judicial-download','Intimação direciona para arquivo de risco externo',linkedArchive.text||'Arquivo indicado no caminho do link','A combinação de intimação e arquivo compactado/executável em outra organização merece revisão. O destino e o arquivo não foram abertos.');
+
+  const deviceDestination=urls.some(u=>/\/(?:device(?:login|auth)|device)(?:\/|$)/i.test(u.pathname));
+  const suppliedCode=/\b(?:codigo|sequencia|code|sequence)\s*(?:de (?:acesso|autorizacao)\s*)?(?:[:=]|is|e)?\s*[a-z0-9]{4}(?:-[a-z0-9]{4}|[a-z0-9]{2,6})\b/.test(text);
+  const codeAction=positiveMatch(text,/\b(?:use|enter|type|utilize|digite|insira|informe)\b[^.!?;]{0,45}\b(?:code|sequence|codigo|sequencia)\b/);
+  if(deviceDestination&&suppliedCode&&codeAction)add('device-code','Autorização com código fornecido por mensagem',codeAction,'Um código de dispositivo recebido por e-mail pode autorizar a sessão de outra pessoa, mesmo em uma página oficial. Use somente o código gerado no dispositivo e no fluxo que você iniciou.');
+
+  const financial=/\b(?:banco|bancari[ao]|internet banking|bank|banking|cartao|card|fraud|fraude|compra|purchase)\b/.test(text);
+  const remoteTool=/\b(?:anydesk|teamviewer|rustdesk|supremo|remote desktop|acesso remoto|controle remoto|remote (?:access|control))\b/.test(text);
+  const grantRemote=positiveMatch(text,/\b(?:aceite|permita|autorize|allow|accept|grant)\b[^.!?;]{0,40}\b(?:acesso remoto|controle remoto|remote (?:access|control))\b/)
+    || positiveMatch(text,/\b(?:envie|mande|send|share)\b[^.!?;]{0,40}\b(?:identificador de conexao|remote access (?:id|code)|connection id)\b/);
+  if(financial&&remoteTool&&grantRemote)add('financial-remote','Atendimento financeiro solicita controle remoto',grantRemote,'O acesso remoto pode permitir controle do aparelho durante uma operação bancária. Interrompa o fluxo e confira diretamente com a instituição.');
+  return evidence;
+}

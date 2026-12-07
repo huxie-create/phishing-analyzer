@@ -2,6 +2,8 @@
 
 Aplicação educacional para explorar sinais de phishing em e-mails. Cole uma mensagem ou escolha um arquivo `.txt` ou `.eml` e veja a pontuação, os dados extraídos e a explicação de cada alerta.
 
+**Esta aplicação faz triagem e não certifica que um e-mail é seguro.** Na versão 3, a interface distingue sinais de risco, ausência de sinais e análise incompleta. Zero pontos não recebe aprovação visual de segurança. Autenticação e identidade continuam não verificadas, mesmo quando o arquivo declara `pass`.
+
 **[Abrir demonstração na Vercel](https://phishing-analyzer-alpha.vercel.app)** · **[Código no GitHub](https://github.com/huxie-create/phishing-analyzer)**
 
 Projeto desenvolvido por Hugo Henrique Da Silva Silvério durante estudos de cibersegurança, com assistência de IA na implementação e revisão. A primeira versão foi construída em Python; esta interface web adapta as regras para JavaScript e executa a análise no navegador.
@@ -133,7 +135,11 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 
 ## Avaliação com 20 mensagens
 
+A versão 3 amplia a avaliação para 100 inéditos, incluindo controles legítimos reais. O histórico de vinte mensagens por rodada é mantido abaixo. Inconclusivos continuam separados de acertos e de detecções.
+
 ### Rodada nova da versão 2.5 — 07/12/2026
+
+Resultado histórico. Para reproduzir as regras 2.5, use o commit `9001e57` em checkout separado.
 
 Os cinco ataques e os dois falsos alarmes da rodada 2.4 foram corrigidos. No reteste dos 140 e-mails conhecidos: 97 ataques sinalizados, 39 legítimos em baixo risco e 4 inconclusivos, sem falsos positivos ou negativos entre os resultados conclusivos (136/140 expectativas atendidas). Esses casos foram usados no desenvolvimento e não medem generalização.
 

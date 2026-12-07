@@ -358,6 +358,20 @@ footer p {
 .medium {
   --risk: #e7ca79;
 }
+.low {
+  --risk: #c7d2df;
+}
+.assessment {
+  border: 1px solid #63766f;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.assessment p { margin: 0 0 8px; }
+.assessment p:last-child { margin-bottom: 0; }
 .score-row {
   display: flex;
   gap: 22px;

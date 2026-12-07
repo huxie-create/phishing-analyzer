@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "purpose": "Critérios mínimos para uma rodada de avaliação, não certificação de segurança nem promessa de eficácia em produção.",
+  "threshold": 3,
+  "minimumNewRealAttacks": 20,
+  "minimumNewRealLegitimate": 50,
+  "minimumAttackRecall": 0.9,
+  "maximumLegitimateFalsePositiveRate": 0.05,
+  "minimumConclusiveCoverage": 0.9,
+  "inconclusiveIsDetection": false,
+  "inconclusiveIsCorrect": false,
+  "requireEveryGroupToPass": true,
+  "requireNoRuntimeErrors": true,
+  "newDataPolicy": "Congelar regras e hashes antes de pontuar. Publicar todos os resultados, incluindo erros. Não alterar rótulos, exemplos ou limiar em resposta à pontuação. Comparar versões nas mesmas mensagens.",
+  "limitations": "Seleção pequena, manual para ataques reais e histórica para controles. Os sintéticos são criados por quem conhece as regras. Passar nesta rodada não permite anunciar confiabilidade geral."
+}
