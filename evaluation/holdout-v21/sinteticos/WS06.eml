@@ -1,0 +1,7 @@
+From: atendimento@organizacao.example
+Subject: Assunto reservado
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Vou divulgar suas fotos e seus dados para seus contatos. Transfira 850 reais para a carteira informada nesta mensagem para impedir a publicação. Tenho acesso aos arquivos e removo tudo depois do pagamento.

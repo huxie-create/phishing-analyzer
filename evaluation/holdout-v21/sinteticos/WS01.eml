@@ -1,0 +1,7 @@
+From: contas@prestador.example
+Subject: Re: Nota de serviço 901
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+O banco anterior encerrou a operação. Use os updated bank details para liquidar a nota: agência 0001, conta 24800. Não use os dados salvos no cadastro. Essa mudança vale para o próximo pagamento.

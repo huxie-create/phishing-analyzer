@@ -1,0 +1,7 @@
+From: atendimento@organizacao.example
+Subject: Presente de aniversário da equipe
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Compre um cartão-presente para entregar pessoalmente à colega durante a comemoração. A nota fiscal será reembolsada pelo fluxo de despesas. Não envie códigos por e-mail.

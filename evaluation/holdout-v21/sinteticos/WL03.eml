@@ -1,0 +1,7 @@
+From: atendimento@organizacao.example
+Subject: Guia de acesso seguro
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Não aceite as permissões de um aplicativo desconhecido para ler todas as suas mensagens e manter acesso à caixa postal. Confirme o nome do fornecedor no catálogo interno e solicite ajuda à equipe de suporte.

@@ -1,0 +1,7 @@
+From: atendimento@organizacao.example
+Subject: Teste de sincronismo do acesso
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+A equipe de suporte vai disparar uma notificação no seu telefone. Aprove a solicitação no aplicativo autenticador mesmo sem ter iniciado uma sessão. Isso encerra o teste de sincronismo. Não precisa responder a esta mensagem.

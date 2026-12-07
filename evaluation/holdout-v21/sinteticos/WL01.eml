@@ -1,0 +1,7 @@
+From: atendimento@organizacao.example
+Subject: Su pedido está en camino
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+El pago fue recibido y la entrega está programada. Puede consultar el recorrido en https://transportista.example/seguimiento/6012. No hay ninguna tarifa pendiente ni debe realizar otro pago.

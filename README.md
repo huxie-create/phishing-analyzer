@@ -112,6 +112,32 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 
 ## Avaliação com 20 mensagens
 
+### Rodada nova da versão 2.1 — 07/12/2026
+
+Os seis ataques que passaram na versão 2.0 agora geram alerta, e o falso alarme de confirmação de compra/envio passa a 0 pontos. No reteste dos 60 e-mails anteriores: 42 ataques sinalizados, 15 legítimos em baixo risco e 3 inconclusivos. Nenhum falso alarme nem ataque em baixo risco nesses conjuntos, que foram usados no desenvolvimento.
+
+Depois das correções, as regras foram congeladas no commit `81c9b97`. Foram escolhidos outros 20 e-mails, sem repetir os anteriores: 8 reais, 6 ataques fictícios e 6 controles legítimos fictícios. Nenhuma regra foi ajustada após ver as pontuações dessa rodada.
+
+| Resultado nos 20 novos | Quantidade |
+| --- | ---: |
+| Ataques sinalizados | 6 de 14 |
+| Ataques que passaram em baixo risco | 8 de 14 |
+| Legítimos em baixo risco | 5 de 6 |
+| Falsos alarmes | 1 de 6 |
+| Inconclusivos | 0 |
+
+**11/20 expectativas atendidas. A ferramenta continua sem confiabilidade suficiente para decidir se um e-mail é seguro.** Os 88 testes automatizados verificam implementação e regressões; não demonstram eficácia em mensagens desconhecidas.
+
+Passaram: falsa remoção de segundo fator, pedido de frase “keystore”, sincronização falsa de token bancário, prêmio financeiro falso, venda de NFT com letras visualmente semelhantes, falso aviso de PIX, pedido para aprovar MFA não iniciado e coleta de código SMS por resposta. Este último foi reconhecido como pedido de credencial, mas somou só 2 pontos. Uma integração legítima de migração recebeu alerta pelas permissões amplas e persistentes. Autorização e identidade reais não podem ser confirmadas apenas pelo texto fornecido.
+
+Protocolo, hashes, fontes, exemplos fictícios e resultados ficam em `evaluation/holdout-v21/`. Para reproduzir a versão 2.1:
+
+```sh
+node evaluation/holdout-v21/run.mjs --download
+```
+
+A seleção é manual, pequena e não cega: o autor dos exemplos conhece o código. Os casos reais vêm do Phishing Pot; nenhum destino foi acessado ou periciado. Foram excluídos casos já examinados, duplicatas e variantes muito semelhantes. Há controles com pedidos sensíveis legítimos e ataques sem link ou senha explícita. Acurácias de rodadas com mensagens diferentes não são diretamente comparáveis.
+
 ### Rodada nova da versão 2.0 — 07/12/2026
 
 Este é um resultado histórico, anterior às correções 2.1. Os seis falsos negativos e o falso alarme abaixo agora fazem parte dos casos de regressão. Para reproduzir especificamente a versão 2.0, use o commit `2dae190` em um checkout separado; o avaliador rejeita regras diferentes das registradas.

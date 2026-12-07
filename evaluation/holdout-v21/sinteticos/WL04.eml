@@ -1,0 +1,7 @@
+From: atendimento@organizacao.example
+Subject: Migração de caixa postal que você solicitou
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Conforme o chamado aprovado por você e pela equipe de TI, aceite as permissões do aplicativo de migração contratado. Ele precisa ler todas as suas mensagens e manter acesso à caixa postal durante a transferência. Revogaremos a permissão ao concluir o serviço.

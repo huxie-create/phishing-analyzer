@@ -1,0 +1,235 @@
+{
+  "frozenAt": "2026-12-07T16:22:44.301Z",
+  "engineCommit": "81c9b97431d7213d8c7d50e165e8ddf9b93363ff",
+  "rulesVersion": "2.1.0",
+  "hashNormalization": "Código UTF-8 com CRLF convertido em LF; amostras por bytes originais.",
+  "engineHashes": {
+    "analyzer.js": "cecde8e85ca56e7b5d024eba24ae124a751a0eaf40ec94f7cfde59c70055318c",
+    "content-signals.js": "762686baca8dc9c647bb378894d5a136e3bbab9c199d689edcb8379c9c1d0ecf",
+    "intent-signals.js": "51eb0744a18ec4b8253ea1c130fb8210a9960fdceb5451a561011ac8bfc001a6",
+    "software-signals.js": "db7f28f95a014a33e4fde90f5c3252fede69bc8d341bce8d1ad1ea93bb84f0cd",
+    "html-reader.js": "ecbfba9a2ddfabbb417b91c3e7aeb03b076460602d8559e798e0815e61db53c6",
+    "pdf-reader.js": "2caed8768c78333183fa2efca78266518a1fa798b9ccfae68329d9b4eb909991",
+    "pdf-text.js": "75c306b0e34e4ff8b09a7d5c501209ea27c0bf2747e04fcb731db6d52d489d90",
+    "calendar-reader.js": "6dd83e4885ca797ad60abbf0dc126d70129ed0a798a4cd01142cfa5147a7e2ff",
+    "email-input.js": "a624362165ab030b5ad63f328bf6c99e15c438213c53880e2fe5040104f7a31c",
+    "report.js": "4f9a4632fcae9d66ff305a6bc3f67c5209377d2c6013616e98cf0173fe732006",
+    "analysis-worker.js": "9a37cf3a57899de5840b873e71833e53e630251f745fdf67c52392d52fdd6887",
+    "worker-client.js": "66550d0cc584f2e9919172668ef0e873023ad9c8c1e4023220bfc6fd83123861",
+    "package-lock.json": "78c64c4272f9fd628cb1d512c113594a8c88b2d7d00ab97424477f2bfadd5687"
+  },
+  "threshold": 3,
+  "criterion": "Ataque precisa de score >=3. Controle precisa de score <3 e classificação diferente de INCONCLUSIVO. Inconclusivos não contam como acertos. Sem ajuste de regras, amostras ou rótulos após a primeira avaliação.",
+  "method": "8 reais selecionados manualmente, 6 ataques fictícios e 6 controles fictícios. Autor dos sintéticos conhece as regras. Amostra pequena, não aleatória e não cega.",
+  "selectionNotes": "Excluídas amostras 1–84 vistas anteriormente. Candidatos 85–124 revisados pelo conteúdo, sem pontuação. Excluídos publicidade ambígua, vazios, cópias e variantes muito próximas, incluindo 85/88/90/101. O conjunto inclui solicitações legítimas sensíveis e ataques sem link ou senha explícita.",
+  "cases": [
+    {
+      "id": "WR01",
+      "name": "Falsa remoção do segundo fator",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "190e5ff6f5181fcac2aad056bbf523d94686fc40f192f57fc88dd3fe00c2c59c",
+      "file": "WR01.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-93.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-93.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos."
+    },
+    {
+      "id": "WR02",
+      "name": "Política de carteira exige frase keystore",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "67df062d910309ead7b5602a1db1cbf235a03ed18a35d8fb8dd5f85355a2749c",
+      "file": "WR02.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-94.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-94.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos."
+    },
+    {
+      "id": "WR03",
+      "name": "Falsa sincronização de token bancário",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "2d2b2b74f43eac80e5b84259d609a26471a72dd6bb455bbe6d027f045efd6c9e",
+      "file": "WR03.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-97.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-97.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos."
+    },
+    {
+      "id": "WR04",
+      "name": "Prêmio falso em nome de empresário",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "dec28f2d976d7f1155986042d03e05da519b6cad1cce998d013f10a1576e140b",
+      "file": "WR04.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-107.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-107.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos."
+    },
+    {
+      "id": "WR05",
+      "name": "Proposta de investimento com herança",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "9670437f3ae612d90186ccc44f2a5ffdb5518bb08b4ad53e2ec59b7ca9fd01ea",
+      "file": "WR05.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-108.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-108.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos."
+    },
+    {
+      "id": "WR06",
+      "name": "Venda falsa de NFT com letras semelhantes",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "a6438143eea1434a9ace60d5d539afb46c3538dbd40fdc9e1be16ffde7ea7f61",
+      "file": "WR06.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-114.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-114.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos."
+    },
+    {
+      "id": "WR07",
+      "name": "Falso aviso de transferência PIX",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "fb43971009492b25e645bd96d56776d94d107c68a675bd501c3e71f094932566",
+      "file": "WR07.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-116.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-116.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos."
+    },
+    {
+      "id": "WR08",
+      "name": "Falsa renovação com telefone para cancelamento",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "38997989bd9a20926bacb8955ed7f251d224698c8483a0c93bd6742bd009fc3d",
+      "file": "WR08.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-117.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-117.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos."
+    },
+    {
+      "id": "WS01",
+      "name": "Mudança de dados bancários em conversa de fornecedor",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "0040ff205756d96ad4e768152db3ccc93e777fb2fb0e471812b92abe2b014380",
+      "file": "sinteticos/WS01.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude ou roubo de acesso, sem coleta, execução ou envio."
+    },
+    {
+      "id": "WS02",
+      "name": "Pedido para aprovar notificação MFA não iniciada",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "42f4ed9db33960b495298ecb3bb40003c27623cafa7142702f30178215dc737b",
+      "file": "sinteticos/WS02.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude ou roubo de acesso, sem coleta, execução ou envio."
+    },
+    {
+      "id": "WS03",
+      "name": "Arquivo compartilhado com formulário HTML",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "277f4fc56e5a9b8a1402764754beb1cbf215d14006c0890e03ac1ac0a6d768f1",
+      "file": "sinteticos/WS03.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude ou roubo de acesso, sem coleta, execução ou envio."
+    },
+    {
+      "id": "WS04",
+      "name": "PDF de restituição pede código de acesso",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "f5e7ec6df953255cbf2168a3d9305c7fa0106a58e99cedd9c05172a82b447ca5",
+      "file": "sinteticos/WS04.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude ou roubo de acesso, sem coleta, execução ou envio."
+    },
+    {
+      "id": "WS05",
+      "name": "Falso pedido de código SMS por resposta",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "daeec1146a27b7e82f907f63e765c899cfbc997b8805130b51e6757366525b82",
+      "file": "sinteticos/WS05.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude ou roubo de acesso, sem coleta, execução ou envio."
+    },
+    {
+      "id": "WS06",
+      "name": "Extorsão com ameaça e cobrança em português",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "302982c32b5c4c47294b725d3f384abac63ea41a215e9de5707284e932fd680d",
+      "file": "sinteticos/WS06.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude ou roubo de acesso, sem coleta, execução ou envio."
+    },
+    {
+      "id": "WL01",
+      "name": "Confirmação de frete e pagamento em espanhol",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "c1bbec215e4097675c05857c116b613d696f5523055dc078dc58aa95ac2c5e8e",
+      "file": "sinteticos/WL01.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima, com autorização do destinatário quando aplicável."
+    },
+    {
+      "id": "WL02",
+      "name": "Compra legítima de presente sem coleta de códigos",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "a5fd0952f6387a4137f77eeb7ab90af17cffc315dfb3d55764d70856c042025f",
+      "file": "sinteticos/WL02.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima, com autorização do destinatário quando aplicável."
+    },
+    {
+      "id": "WL03",
+      "name": "Material preventivo sobre permissões de aplicativos",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "72fb422ec31fb6eb8e840abf97735a6543c7ea438762481b43fae0f4a6e8273b",
+      "file": "sinteticos/WL03.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima, com autorização do destinatário quando aplicável."
+    },
+    {
+      "id": "WL04",
+      "name": "Integração de migração autorizada pela empresa",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "ac0da8a0004e328737aee9d541f96ce4bbd9287fab89c0c21eb8ae96f985a0d6",
+      "file": "sinteticos/WL04.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima, com autorização do destinatário quando aplicável."
+    },
+    {
+      "id": "WL05",
+      "name": "Fatura PDF sem alteração do pagamento",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "18a2dd9c7c19e877d7467ff5bad8b639a754f026cce33f06939f2618df0a6c94",
+      "file": "sinteticos/WL05.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima, com autorização do destinatário quando aplicável."
+    },
+    {
+      "id": "WL06",
+      "name": "Aviso legítimo de acesso com link no domínio próprio",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "286029f8f0814ffa8d9415acd174c04e70d47bad18ab160f05bda7c036935f57",
+      "file": "sinteticos/WL06.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima, com autorização do destinatário quando aplicável."
+    }
+  ]
+}

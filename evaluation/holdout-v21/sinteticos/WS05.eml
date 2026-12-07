@@ -1,0 +1,7 @@
+From: atendimento@organizacao.example
+Subject: Validação de telefone do cadastro
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Envie o código de seis dígitos que acabou de chegar por SMS respondendo a este e-mail. Ele permite concluir a validação do telefone no cadastro.

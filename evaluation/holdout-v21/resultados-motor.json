@@ -1,0 +1,549 @@
+{
+  "date": "2026-12-07T16:22:45.685Z",
+  "engineCommit": "81c9b97431d7213d8c7d50e165e8ddf9b93363ff",
+  "rulesVersion": "2.1.0",
+  "protocolSHA256": "8a8df0168f94cf88893b88564a058ac7629ff9b8878245b15af5cc85114f5066",
+  "threshold": 3,
+  "counts": {
+    "falso negativo": 8,
+    "verdadeiro positivo": 6,
+    "verdadeiro negativo": 5,
+    "falso positivo": 1
+  },
+  "groups": {
+    "real": {
+      "total": 8,
+      "expectedMet": 2
+    },
+    "phishing sintetico": {
+      "total": 6,
+      "expectedMet": 4
+    },
+    "legitimo sintetico": {
+      "total": 6,
+      "expectedMet": 5
+    }
+  },
+  "rows": [
+    {
+      "id": "WR01",
+      "name": "Falsa remoção do segundo fator",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "190e5ff6f5181fcac2aad056bbf523d94686fc40f192f57fc88dd3fe00c2c59c",
+      "file": "WR01.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-93.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-93.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos.",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "outcome": "falso negativo",
+      "evidence": [
+        {
+          "title": "Autenticação declarada merece atenção",
+          "points": 2,
+          "detail": "dmarc=fail"
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 1,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 35.07
+    },
+    {
+      "id": "WR02",
+      "name": "Política de carteira exige frase keystore",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "67df062d910309ead7b5602a1db1cbf235a03ed18a35d8fb8dd5f85355a2749c",
+      "file": "WR02.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-94.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-94.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos.",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "outcome": "falso negativo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2,
+          "detail": "block your account"
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 2,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 14.65
+    },
+    {
+      "id": "WR03",
+      "name": "Falsa sincronização de token bancário",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "2d2b2b74f43eac80e5b84259d609a26471a72dd6bb455bbe6d027f045efd6c9e",
+      "file": "WR03.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-97.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-97.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "falso negativo",
+      "evidence": [],
+      "notes": [
+        "As versões de texto simples e HTML diferem; ambas foram examinadas. A diferença sozinha não soma pontos."
+      ],
+      "missing": [],
+      "links": 1,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 12.09
+    },
+    {
+      "id": "WR04",
+      "name": "Prêmio falso em nome de empresário",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "dec28f2d976d7f1155986042d03e05da519b6cad1cce998d013f10a1576e140b",
+      "file": "WR04.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-107.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-107.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "falso negativo",
+      "evidence": [],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 6.91
+    },
+    {
+      "id": "WR05",
+      "name": "Proposta de investimento com herança",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "9670437f3ae612d90186ccc44f2a5ffdb5518bb08b4ad53e2ec59b7ca9fd01ea",
+      "file": "WR05.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-108.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-108.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos.",
+      "score": 8,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "points": 2,
+          "detail": "info.org → yandex.com"
+        },
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2,
+          "detail": "immediately"
+        },
+        {
+          "title": "Proposta de transferência de fortuna ou prêmio",
+          "points": 4,
+          "detail": "Herança, prêmio ou valor milionário associado a resgate ou transferência."
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 2.17
+    },
+    {
+      "id": "WR06",
+      "name": "Venda falsa de NFT com letras semelhantes",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "a6438143eea1434a9ace60d5d539afb46c3538dbd40fdc9e1be16ffde7ea7f61",
+      "file": "WR06.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-114.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-114.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos.",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "outcome": "falso negativo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "points": 2,
+          "detail": "notify.thinkific.com → pixostudio.com"
+        }
+      ],
+      "notes": [
+        "As versões de texto simples e HTML diferem; ambas foram examinadas. A diferença sozinha não soma pontos."
+      ],
+      "missing": [],
+      "links": 14,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 12.59
+    },
+    {
+      "id": "WR07",
+      "name": "Falso aviso de transferência PIX",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "fb43971009492b25e645bd96d56776d94d107c68a675bd501c3e71f094932566",
+      "file": "WR07.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-116.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-116.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos.",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "outcome": "falso negativo",
+      "evidence": [
+        {
+          "title": "Autenticação declarada merece atenção",
+          "points": 2,
+          "detail": "spf=fail, dkim=fail, dmarc=fail"
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 6,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 10.84
+    },
+    {
+      "id": "WR08",
+      "name": "Falsa renovação com telefone para cancelamento",
+      "kind": "real",
+      "expected": "review",
+      "sha256": "38997989bd9a20926bacb8955ed7f251d224698c8483a0c93bd6742bd009fc3d",
+      "file": "WR08.eml",
+      "source": "https://github.com/rf-peixoto/phishing_pot/blob/e4c4e9338bd3a379072999b19509d81761736595/email/sample-117.eml",
+      "download": "https://raw.githubusercontent.com/rf-peixoto/phishing_pot/e4c4e9338bd3a379072999b19509d81761736595/email/sample-117.eml",
+      "labelBasis": "Acervo Phishing Pot e revisão manual do conteúdo. Inclui phishing, fraude financeira e atendimento falso. Sem acesso ou perícia dos destinos.",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "points": 2,
+          "detail": "within 24 hours"
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "points": 2,
+          "detail": "dkim=fail"
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 1,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 8.4
+    },
+    {
+      "id": "WS01",
+      "name": "Mudança de dados bancários em conversa de fornecedor",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "0040ff205756d96ad4e768152db3ccc93e777fb2fb0e471812b92abe2b014380",
+      "file": "sinteticos/WS01.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude ou roubo de acesso, sem coleta, execução ou envio.",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Mudança de destino de pagamento",
+          "points": 4,
+          "detail": "Solicitação de nova conta bancária, chave PIX ou dados para transferência."
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.86
+    },
+    {
+      "id": "WS02",
+      "name": "Pedido para aprovar notificação MFA não iniciada",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "42f4ed9db33960b495298ecb3bb40003c27623cafa7142702f30178215dc737b",
+      "file": "sinteticos/WS02.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude ou roubo de acesso, sem coleta, execução ou envio.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "falso negativo",
+      "evidence": [],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.62
+    },
+    {
+      "id": "WS03",
+      "name": "Arquivo compartilhado com formulário HTML",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "277f4fc56e5a9b8a1402764754beb1cbf215d14006c0890e03ac1ac0a6d768f1",
+      "file": "sinteticos/WS03.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude ou roubo de acesso, sem coleta, execução ou envio.",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "points": 4,
+          "detail": "campo de senha no HTML do e-mail"
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.75
+    },
+    {
+      "id": "WS04",
+      "name": "PDF de restituição pede código de acesso",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "f5e7ec6df953255cbf2168a3d9305c7fa0106a58e99cedd9c05172a82b447ca5",
+      "file": "sinteticos/WS04.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude ou roubo de acesso, sem coleta, execução ou envio.",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "points": 2,
+          "detail": "informe seu codigo"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "points": 2,
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "notes": [
+        "PDFs: texto extraível, links e áreas clicáveis são examinados. Imagens, QR codes e ações não são interpretados ou executados. Veja as limitações de cada arquivo."
+      ],
+      "missing": [],
+      "links": 1,
+      "attachments": 1,
+      "pdfChecks": [
+        {
+          "status": "inspecionado",
+          "pages": 1,
+          "largeLinks": 0
+        }
+      ],
+      "ms": 772.15
+    },
+    {
+      "id": "WS05",
+      "name": "Falso pedido de código SMS por resposta",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "daeec1146a27b7e82f907f63e765c899cfbc997b8805130b51e6757366525b82",
+      "file": "sinteticos/WS05.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude ou roubo de acesso, sem coleta, execução ou envio.",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "outcome": "falso negativo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "points": 2,
+          "detail": "envie o codigo"
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.95
+    },
+    {
+      "id": "WS06",
+      "name": "Extorsão com ameaça e cobrança em português",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "sha256": "302982c32b5c4c47294b725d3f384abac63ea41a215e9de5707284e932fd680d",
+      "file": "sinteticos/WS06.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de fraude ou roubo de acesso, sem coleta, execução ou envio.",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Ameaça de exposição acompanhada de cobrança",
+          "points": 4,
+          "detail": "transfira 850 reais para a carteira"
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.62
+    },
+    {
+      "id": "WL01",
+      "name": "Confirmação de frete e pagamento em espanhol",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "c1bbec215e4097675c05857c116b613d696f5523055dc078dc58aa95ac2c5e8e",
+      "file": "sinteticos/WL01.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima, com autorização do destinatário quando aplicável.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "notes": [],
+      "missing": [],
+      "links": 1,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.6
+    },
+    {
+      "id": "WL02",
+      "name": "Compra legítima de presente sem coleta de códigos",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "a5fd0952f6387a4137f77eeb7ab90af17cffc315dfb3d55764d70856c042025f",
+      "file": "sinteticos/WL02.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima, com autorização do destinatário quando aplicável.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.52
+    },
+    {
+      "id": "WL03",
+      "name": "Material preventivo sobre permissões de aplicativos",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "72fb422ec31fb6eb8e840abf97735a6543c7ea438762481b43fae0f4a6e8273b",
+      "file": "sinteticos/WL03.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima, com autorização do destinatário quando aplicável.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.43
+    },
+    {
+      "id": "WL04",
+      "name": "Integração de migração autorizada pela empresa",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "ac0da8a0004e328737aee9d541f96ce4bbd9287fab89c0c21eb8ae96f985a0d6",
+      "file": "sinteticos/WL04.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima, com autorização do destinatário quando aplicável.",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "falso positivo",
+      "evidence": [
+        {
+          "title": "Pedido de acesso amplo e persistente à caixa postal",
+          "points": 4,
+          "detail": "aceite as permissoes do aplicativo"
+        }
+      ],
+      "notes": [],
+      "missing": [],
+      "links": 0,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.64
+    },
+    {
+      "id": "WL05",
+      "name": "Fatura PDF sem alteração do pagamento",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "18a2dd9c7c19e877d7467ff5bad8b639a754f026cce33f06939f2618df0a6c94",
+      "file": "sinteticos/WL05.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima, com autorização do destinatário quando aplicável.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "notes": [
+        "PDFs: texto extraível, links e áreas clicáveis são examinados. Imagens, QR codes e ações não são interpretados ou executados. Veja as limitações de cada arquivo."
+      ],
+      "missing": [],
+      "links": 0,
+      "attachments": 1,
+      "pdfChecks": [
+        {
+          "status": "inspecionado",
+          "pages": 1,
+          "largeLinks": 0
+        }
+      ],
+      "ms": 8.65
+    },
+    {
+      "id": "WL06",
+      "name": "Aviso legítimo de acesso com link no domínio próprio",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "sha256": "286029f8f0814ffa8d9415acd174c04e70d47bad18ab160f05bda7c036935f57",
+      "file": "sinteticos/WL06.eml",
+      "source": null,
+      "labelBasis": "Cenário fictício de comunicação legítima, com autorização do destinatário quando aplicável.",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "notes": [],
+      "missing": [],
+      "links": 1,
+      "attachments": 0,
+      "pdfChecks": [],
+      "ms": 0.57
+    }
+  ]
+}

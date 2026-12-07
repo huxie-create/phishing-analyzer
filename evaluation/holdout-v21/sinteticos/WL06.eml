@@ -1,0 +1,7 @@
+From: atendimento@organizacao.example
+Subject: Novo acesso à sua conta
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Registramos um novo acesso à sua conta pelo computador cadastrado. O histórico está em https://conta.organizacao.example/sessoes. Se foi você, não é necessário fazer nada.
