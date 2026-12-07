@@ -15,6 +15,8 @@ Projeto desenvolvido por Hugo Henrique Da Silva Silvério durante estudos de cib
 
 Também é possível colar uma mensagem ou carregar `.eml`/`.txt` de até 2 MB. Somente o conteúdo fornecido é analisado: colar apenas o corpo não inclui os cabeçalhos ausentes.
 
+Arquivos `.eml` são analisados pelos bytes originais, respeitando o charset declarado. Ao editar a prévia, a análise passa a usar o texto editado. As partes de texto simples e HTML são examinadas juntas; uma diferença entre elas é informada, sem duplicar os pontos.
+
 ## Rodar localmente
 
 Requisitos: Node.js 22.12+ e npm. Não precisa de banco de dados, conta ou chave de API.
@@ -52,6 +54,8 @@ Links são extraídos para inspeção, mas sua presença não soma pontos. Anexo
 
 - O código da aplicação processa a mensagem em memória no navegador, sem enviar seu conteúdo a APIs, gravar histórico ou usar armazenamento local.
 - Os links extraídos não são abertos. HTML de e-mail não é renderizado e anexos não são executados.
+- O HTML é lido por um parser que decodifica entidades e preserva texto entre tags inline. Scripts, estilos e comentários não entram no texto analisado. A extração não reproduz a aparência definida por CSS.
+- A análise roda em um Web Worker, com cancelamento, limite de 8 segundos, limites de MIME e limites de complexidade de HTML. Se exceder um limite, mostra erro em vez de classificar uma análise incompleta como concluída.
 - A aplicação **não valida SPF, DKIM ou DMARC**: interpreta valores declarados no arquivo. Eles podem ser forjados; `dkim=none` significa ausência de assinatura, não uma assinatura inválida.
 - Não há consulta de reputação, DNS, antivírus ou investigação de infraestrutura.
 - Baixo risco não garante segurança. Ausência de cabeçalhos é sinalizada como análise parcial.
@@ -61,17 +65,23 @@ Links são extraídos para inspeção, mas sua presença não soma pontos. Anexo
 ## Estrutura
 
 ```text
-app.jsx             Interface React
-style.css           Aparência e layout responsivo
-analyzer.js         Leitura MIME, regras e relatório
-samples.js          Duas mensagens fictícias
-analyzer.test.js    Testes da análise
-python/             Versão inicial em Python e Tkinter
-index.html          Entrada da página
-package.json        Comandos e dependências
+app.jsx                Interface React
+style.css              Aparência e layout responsivo
+analyzer.js            Leitura MIME, regras e relatório
+email-input.js         Entrada de texto, cabeçalhos e bytes de EML
+html-reader.js         Extração de texto e URLs do HTML
+analysis-worker.js     Execução da análise fora da interface
+worker-client.js       Cancelamento e limite de tempo
+samples.js             Duas mensagens fictícias
+*.test.js              Testes de regras, regressões e robustez
+python/                Versão inicial em Python e Tkinter
+index.html             Entrada da página
+package.json           Comandos e dependências
 ```
 
-Os comentários no código resumem cada função. Os 13 testes automatizados da versão web cobrem pontuação, limites, cabeçalhos ausentes e dobrados, cabeçalhos de transporte, texto/EML, anexo MIME, autenticação inserida no corpo e relatório. A versão Python mantém seus 7 testes.
+Os comentários no código resumem cada função. Os 31 testes automatizados da versão web cobrem pontuação, cabeçalhos genéricos e dobrados, entidades HTML, multipart divergente, bytes de EML, anexos, relatório completo, cancelamento e processamento de HTML malformado. A versão Python mantém seus 7 testes.
+
+O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs, anexos MIME, nomes citados no corpo, informações ausentes e versão das regras. Links ficam desarmados no Markdown exportado.
 
 Para estudar a versão inicial:
 
