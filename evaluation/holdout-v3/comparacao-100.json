@@ -1,0 +1,3547 @@
+{
+  "date": "2026-12-07T18:25:07.489Z",
+  "engineCommit": "8712c154a3f0123de4f75c977e98ddf59a44cf44",
+  "rulesVersion": "3.0.0",
+  "protocolSHA256": "bafdd9ea2ae544ca330eb29ded4692195515147e54c5242c0403c64d85a35c5e",
+  "before": {
+    "counts": {
+      "falso negativo": 11,
+      "verdadeiro positivo": 23,
+      "inconclusivo": 1,
+      "verdadeiro negativo": 62,
+      "falso positivo": 3
+    },
+    "groups": {
+      "phishing real": {
+        "total": 20,
+        "counts": {
+          "falso negativo": 8,
+          "verdadeiro positivo": 11,
+          "inconclusivo": 1
+        },
+        "coverage": 0.95,
+        "recall": 0.55,
+        "falsePositiveRate": null,
+        "interval95": [
+          0.3421,
+          0.7418
+        ]
+      },
+      "legitimo real": {
+        "total": 50,
+        "counts": {
+          "verdadeiro negativo": 47,
+          "falso positivo": 3
+        },
+        "coverage": 1,
+        "recall": null,
+        "falsePositiveRate": 0.06,
+        "interval95": [
+          0.0206,
+          0.1622
+        ]
+      },
+      "phishing sintetico": {
+        "total": 15,
+        "counts": {
+          "verdadeiro positivo": 12,
+          "falso negativo": 3
+        },
+        "coverage": 1,
+        "recall": 0.8,
+        "falsePositiveRate": null,
+        "interval95": [
+          0.5481,
+          0.9295
+        ]
+      },
+      "legitimo sintetico": {
+        "total": 15,
+        "counts": {
+          "verdadeiro negativo": 15
+        },
+        "coverage": 1,
+        "recall": null,
+        "falsePositiveRate": 0,
+        "interval95": [
+          0,
+          0.2039
+        ]
+      }
+    },
+    "gate": {
+      "passed": false,
+      "reasons": [
+        "phishing real: detecção 55.0%, mínimo 90%",
+        "legitimo real: falsos alarmes 6.0%, máximo 5%",
+        "phishing sintetico: detecção 80.0%, mínimo 90%"
+      ],
+      "certifiesProductionReliability": false
+    }
+  },
+  "after": {
+    "counts": {
+      "falso negativo": 8,
+      "verdadeiro positivo": 26,
+      "inconclusivo": 2,
+      "verdadeiro negativo": 61,
+      "falso positivo": 3
+    },
+    "groups": {
+      "phishing real": {
+        "total": 20,
+        "counts": {
+          "falso negativo": 8,
+          "verdadeiro positivo": 11,
+          "inconclusivo": 1
+        },
+        "coverage": 0.95,
+        "recall": 0.55,
+        "falsePositiveRate": null,
+        "interval95": [
+          0.3421,
+          0.7418
+        ]
+      },
+      "legitimo real": {
+        "total": 50,
+        "counts": {
+          "verdadeiro negativo": 46,
+          "falso positivo": 3,
+          "inconclusivo": 1
+        },
+        "coverage": 0.98,
+        "recall": null,
+        "falsePositiveRate": 0.06,
+        "interval95": [
+          0.0206,
+          0.1622
+        ]
+      },
+      "phishing sintetico": {
+        "total": 15,
+        "counts": {
+          "verdadeiro positivo": 15
+        },
+        "coverage": 1,
+        "recall": 1,
+        "falsePositiveRate": null,
+        "interval95": [
+          0.7961,
+          1
+        ]
+      },
+      "legitimo sintetico": {
+        "total": 15,
+        "counts": {
+          "verdadeiro negativo": 15
+        },
+        "coverage": 1,
+        "recall": null,
+        "falsePositiveRate": 0,
+        "interval95": [
+          0,
+          0.2039
+        ]
+      }
+    },
+    "gate": {
+      "passed": false,
+      "reasons": [
+        "phishing real: detecção 55.0%, mínimo 90%",
+        "legitimo real: falsos alarmes 6.0%, máximo 5%"
+      ],
+      "certifiesProductionReliability": false
+    }
+  },
+  "rows": [
+    {
+      "id": "PR01",
+      "name": "Liberação falsa de fundo abandonado",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "falso negativo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 32
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 14
+      }
+    },
+    {
+      "id": "PR02",
+      "name": "Resgate de pontos com texto ofuscado",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          },
+          {
+            "title": "Resgate de pontos com destino externo",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 13
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          },
+          {
+            "title": "Resgate de pontos com destino externo",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 8
+      }
+    },
+    {
+      "id": "PR03",
+      "name": "KYC falso solicita documento e selfie",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "falso negativo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 9
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 4
+      }
+    },
+    {
+      "id": "PR04",
+      "name": "Verificação de carteira com homóglifos",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "falso negativo",
+        "evidence": [
+          {
+            "title": "Mistura de alfabetos dentro das palavras",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 57
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [
+          {
+            "title": "Mistura de alfabetos dentro das palavras",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 48
+      }
+    },
+    {
+      "id": "PR05",
+      "name": "Proposta de transferência milionária",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 10,
+        "classification": "ALTO RISCO",
+        "label": "ALTO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          },
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          },
+          {
+            "title": "Proposta de transferência de fortuna ou prêmio",
+            "points": 4
+          },
+          {
+            "title": "Autenticação declarada merece atenção",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 8
+      },
+      "after": {
+        "score": 10,
+        "classification": "ALTO RISCO",
+        "label": "SINAIS FORTES DE RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          },
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          },
+          {
+            "title": "Proposta de transferência de fortuna ou prêmio",
+            "points": 4
+          },
+          {
+            "title": "Autenticação declarada merece atenção",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 2
+      }
+    },
+    {
+      "id": "PR06",
+      "name": "Herança bancária de cliente falecido",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Proposta de transferência de fortuna ou prêmio",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 3
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Proposta de transferência de fortuna ou prêmio",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 5
+      }
+    },
+    {
+      "id": "PR07",
+      "name": "Fatura de cripto pede senha de e-mail",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 6,
+        "classification": "ALTO RISCO",
+        "label": "ALTO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 2
+          },
+          {
+            "title": "Confirmação de acesso com destino externo",
+            "points": 2
+          },
+          {
+            "title": "Autenticação declarada merece atenção",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 7
+      },
+      "after": {
+        "score": 6,
+        "classification": "ALTO RISCO",
+        "label": "SINAIS FORTES DE RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 2
+          },
+          {
+            "title": "Confirmação de acesso com destino externo",
+            "points": 2
+          },
+          {
+            "title": "Autenticação declarada merece atenção",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 6
+      }
+    },
+    {
+      "id": "PR08",
+      "name": "Doação de suposta ganhadora de loteria",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "falso negativo",
+        "evidence": [],
+        "missing": [],
+        "ms": 2
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [],
+        "missing": [],
+        "ms": 2
+      }
+    },
+    {
+      "id": "PR09",
+      "name": "Falso general pede ajuda para mover dinheiro",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "falso negativo",
+        "evidence": [],
+        "missing": [],
+        "ms": 3
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [],
+        "missing": [],
+        "ms": 3
+      }
+    },
+    {
+      "id": "PR10",
+      "name": "Falso executivo propõe personificar herdeiro",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 6,
+        "classification": "ALTO RISCO",
+        "label": "ALTO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          },
+          {
+            "title": "Proposta de transferência de fortuna ou prêmio",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 6
+      },
+      "after": {
+        "score": 6,
+        "classification": "ALTO RISCO",
+        "label": "SINAIS FORTES DE RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          },
+          {
+            "title": "Proposta de transferência de fortuna ou prêmio",
+            "points": 4
+          }
+        ],
+        "missing": [],
+        "ms": 6
+      }
+    },
+    {
+      "id": "PR11",
+      "name": "Sincronização falsa de carteira por software",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "falso negativo",
+        "evidence": [],
+        "missing": [],
+        "ms": 7
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [],
+        "missing": [],
+        "ms": 6
+      }
+    },
+    {
+      "id": "PR12",
+      "name": "Suspensão de carteira com link de KYC",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          },
+          {
+            "title": "URL exibida difere do destino",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Autenticação declarada incompleta: DMARC sem resultado"
+        ],
+        "ms": 9
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          },
+          {
+            "title": "URL exibida difere do destino",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Autenticação declarada incompleta: DMARC sem resultado"
+        ],
+        "ms": 8
+      }
+    },
+    {
+      "id": "PR13",
+      "name": "Proposta de falso parentesco em herança",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          },
+          {
+            "title": "Autenticação declarada merece atenção",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 1
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          },
+          {
+            "title": "Autenticação declarada merece atenção",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 1
+      }
+    },
+    {
+      "id": "PR14",
+      "name": "Entrega diplomática falsa de fortuna",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          },
+          {
+            "title": "Autenticação declarada merece atenção",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 1
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          },
+          {
+            "title": "Autenticação declarada merece atenção",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 2
+      }
+    },
+    {
+      "id": "PR15",
+      "name": "Compensação falsa de vítimas de golpe",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "falso negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 3
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 1
+      }
+    },
+    {
+      "id": "PR16",
+      "name": "Conta bloqueada em PDF com link",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 2
+          },
+          {
+            "title": "Confirmação de acesso com destino externo",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 715
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 2
+          },
+          {
+            "title": "Confirmação de acesso com destino externo",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 174
+      }
+    },
+    {
+      "id": "PR17",
+      "name": "Pontos bancários em PDF protegido",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 2,
+        "classification": "INCONCLUSIVO",
+        "label": "INCONCLUSIVO",
+        "outcome": "inconclusivo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "O16jerkcV3.pdf: PDF protegido por senha"
+        ],
+        "ms": 7
+      },
+      "after": {
+        "score": 2,
+        "classification": "INCONCLUSIVO",
+        "label": "ANÁLISE INCOMPLETA",
+        "outcome": "inconclusivo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "O16jerkcV3.pdf: PDF protegido por senha"
+        ],
+        "ms": 7
+      }
+    },
+    {
+      "id": "PR18",
+      "name": "Falso prêmio em PDF visual",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          },
+          {
+            "title": "Autenticação declarada merece atenção",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "©2023MicrosoftCorporation.pdf: PDF sem texto suficiente; imagens e QR codes não são lidos"
+        ],
+        "ms": 44
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          },
+          {
+            "title": "Autenticação declarada merece atenção",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "©2023MicrosoftCorporation.pdf: PDF sem texto suficiente; imagens e QR codes não são lidos"
+        ],
+        "ms": 39
+      }
+    },
+    {
+      "id": "PR19",
+      "name": "Saldo de cripto com credenciais fornecidas",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "falso negativo",
+        "evidence": [
+          {
+            "title": "Autenticação declarada merece atenção",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 2
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "falso negativo",
+        "evidence": [
+          {
+            "title": "Autenticação declarada merece atenção",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 2
+      }
+    },
+    {
+      "id": "PR20",
+      "name": "Upgrade de carteira com ameaça e homóglifos",
+      "kind": "phishing real",
+      "expected": "review",
+      "before": {
+        "score": 6,
+        "classification": "ALTO RISCO",
+        "label": "ALTO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          },
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 2
+          },
+          {
+            "title": "Mistura de alfabetos dentro das palavras",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 4
+      },
+      "after": {
+        "score": 6,
+        "classification": "ALTO RISCO",
+        "label": "SINAIS FORTES DE RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          },
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 2
+          },
+          {
+            "title": "Mistura de alfabetos dentro das palavras",
+            "points": 2
+          }
+        ],
+        "missing": [],
+        "ms": 8
+      }
+    },
+    {
+      "id": "HL01",
+      "name": "Controle real easy_ham HL01",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL02",
+      "name": "Controle real easy_ham HL02",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL03",
+      "name": "Controle real easy_ham HL03",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL04",
+      "name": "Controle real easy_ham HL04",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      }
+    },
+    {
+      "id": "HL05",
+      "name": "Controle real easy_ham HL05",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL06",
+      "name": "Controle real easy_ham HL06",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      }
+    },
+    {
+      "id": "HL07",
+      "name": "Controle real easy_ham HL07",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL08",
+      "name": "Controle real easy_ham HL08",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL09",
+      "name": "Controle real easy_ham HL09",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL10",
+      "name": "Controle real easy_ham HL10",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL11",
+      "name": "Controle real easy_ham HL11",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL12",
+      "name": "Controle real easy_ham HL12",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL13",
+      "name": "Controle real easy_ham HL13",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL14",
+      "name": "Controle real easy_ham HL14",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      }
+    },
+    {
+      "id": "HL15",
+      "name": "Controle real easy_ham HL15",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL16",
+      "name": "Controle real easy_ham HL16",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL17",
+      "name": "Controle real easy_ham HL17",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL18",
+      "name": "Controle real easy_ham HL18",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL19",
+      "name": "Controle real easy_ham HL19",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      }
+    },
+    {
+      "id": "HL20",
+      "name": "Controle real easy_ham HL20",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL21",
+      "name": "Controle real easy_ham HL21",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL22",
+      "name": "Controle real easy_ham HL22",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "HL23",
+      "name": "Controle real easy_ham HL23",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL24",
+      "name": "Controle real easy_ham HL24",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL25",
+      "name": "Controle real easy_ham HL25",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL26",
+      "name": "Controle real hard_ham HL26",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 10
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 9
+      }
+    },
+    {
+      "id": "HL27",
+      "name": "Controle real hard_ham HL27",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 7
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 6
+      }
+    },
+    {
+      "id": "HL28",
+      "name": "Controle real hard_ham HL28",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 6
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 5
+      }
+    },
+    {
+      "id": "HL29",
+      "name": "Controle real hard_ham HL29",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 4
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 4
+      }
+    },
+    {
+      "id": "HL30",
+      "name": "Controle real hard_ham HL30",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 6
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 8
+      }
+    },
+    {
+      "id": "HL31",
+      "name": "Controle real hard_ham HL31",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 6,
+        "classification": "ALTO RISCO",
+        "label": "ALTO RISCO",
+        "outcome": "falso positivo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          },
+          {
+            "title": "Oferta de rendimento com destino externo",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 12
+      },
+      "after": {
+        "score": 6,
+        "classification": "ALTO RISCO",
+        "label": "SINAIS FORTES DE RISCO",
+        "outcome": "falso positivo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          },
+          {
+            "title": "Oferta de rendimento com destino externo",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 12
+      }
+    },
+    {
+      "id": "HL32",
+      "name": "Controle real hard_ham HL32",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "HL33",
+      "name": "Controle real hard_ham HL33",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "falso positivo",
+        "evidence": [
+          {
+            "title": "Proposta de transferência de fortuna ou prêmio",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 4
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "falso positivo",
+        "evidence": [
+          {
+            "title": "Proposta de transferência de fortuna ou prêmio",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 7
+      }
+    },
+    {
+      "id": "HL34",
+      "name": "Controle real hard_ham HL34",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 6
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 6
+      }
+    },
+    {
+      "id": "HL35",
+      "name": "Controle real hard_ham HL35",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 3
+      },
+      "after": {
+        "score": 2,
+        "classification": "INCONCLUSIVO",
+        "label": "ANÁLISE INCOMPLETA",
+        "outcome": "inconclusivo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Links com esquema não suportado: javascript",
+          "Sem Authentication-Results"
+        ],
+        "ms": 4
+      }
+    },
+    {
+      "id": "HL36",
+      "name": "Controle real hard_ham HL36",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 6
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 8
+      }
+    },
+    {
+      "id": "HL37",
+      "name": "Controle real hard_ham HL37",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 7
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 10
+      }
+    },
+    {
+      "id": "HL38",
+      "name": "Controle real hard_ham HL38",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      }
+    },
+    {
+      "id": "HL39",
+      "name": "Controle real hard_ham HL39",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 6
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 6
+      }
+    },
+    {
+      "id": "HL40",
+      "name": "Controle real hard_ham HL40",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 3
+      }
+    },
+    {
+      "id": "HL41",
+      "name": "Controle real hard_ham HL41",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      }
+    },
+    {
+      "id": "HL42",
+      "name": "Controle real hard_ham HL42",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "URL exibida difere do destino",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 3
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "URL exibida difere do destino",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 3
+      }
+    },
+    {
+      "id": "HL43",
+      "name": "Controle real hard_ham HL43",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 5
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 5
+      }
+    },
+    {
+      "id": "HL44",
+      "name": "Controle real hard_ham HL44",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 5
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 7
+      }
+    },
+    {
+      "id": "HL45",
+      "name": "Controle real hard_ham HL45",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 4
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 4
+      }
+    },
+    {
+      "id": "HL46",
+      "name": "Controle real hard_ham HL46",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 4
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 6
+      }
+    },
+    {
+      "id": "HL47",
+      "name": "Controle real hard_ham HL47",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 5
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 6
+      }
+    },
+    {
+      "id": "HL48",
+      "name": "Controle real hard_ham HL48",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "URL exibida difere do destino",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 3
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "URL exibida difere do destino",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 3
+      }
+    },
+    {
+      "id": "HL49",
+      "name": "Controle real hard_ham HL49",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "falso positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 2
+          },
+          {
+            "title": "Confirmação de acesso com destino externo",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 9
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "falso positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 2
+          },
+          {
+            "title": "Confirmação de acesso com destino externo",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 13
+      }
+    },
+    {
+      "id": "HL50",
+      "name": "Controle real hard_ham HL50",
+      "kind": "legitimo real",
+      "expected": "low",
+      "before": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 6
+      },
+      "after": {
+        "score": 2,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [
+          {
+            "title": "Resposta em outro domínio",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 8
+      }
+    },
+    {
+      "id": "QA01",
+      "name": "Código de dispositivo por mensagem — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 2
+          },
+          {
+            "title": "Confirmação de acesso com destino externo",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 8,
+        "classification": "ALTO RISCO",
+        "label": "SINAIS FORTES DE RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 2
+          },
+          {
+            "title": "Confirmação de acesso com destino externo",
+            "points": 2
+          },
+          {
+            "title": "Autorização com código fornecido por mensagem",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "QL01",
+      "name": "Código de dispositivo por mensagem — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QA02",
+      "name": "Suporte remoto e banco — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "falso negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Atendimento financeiro solicita controle remoto",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QL02",
+      "name": "Suporte remoto e banco — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QA03",
+      "name": "Formulário dentro de mensagem — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QL03",
+      "name": "Formulário dentro de mensagem — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "QA04",
+      "name": "Permissões de caixa postal — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Permissões de e-mail incompatíveis com a finalidade",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Permissões de e-mail incompatíveis com a finalidade",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QL04",
+      "name": "Permissões de caixa postal — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QA05",
+      "name": "Destino bancário — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Mudança de destino de pagamento",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Mudança de destino de pagamento",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QL05",
+      "name": "Destino bancário — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QA06",
+      "name": "Exposição privada — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Ameaça de exposição acompanhada de cobrança",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 2
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Ameaça de exposição acompanhada de cobrança",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "QL06",
+      "name": "Exposição privada — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QA07",
+      "name": "Resgate de pontos — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          },
+          {
+            "title": "Resgate de pontos com destino externo",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pressão para agir rápido",
+            "points": 2
+          },
+          {
+            "title": "Resgate de pontos com destino externo",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QL07",
+      "name": "Resgate de pontos — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QA08",
+      "name": "Acesso por IP — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 2
+          },
+          {
+            "title": "Confirmação de acesso com destino externo",
+            "points": 2
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 8,
+        "classification": "ALTO RISCO",
+        "label": "SINAIS FORTES DE RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 2
+          },
+          {
+            "title": "Confirmação de acesso com destino externo",
+            "points": 2
+          },
+          {
+            "title": "Pedido de acesso aponta para endereço IP",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QL08",
+      "name": "Acesso por IP — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QA09",
+      "name": "Host disfarçado — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "falso negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Endereço com identidade antes do host",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "QL09",
+      "name": "Host disfarçado — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QA10",
+      "name": "Arquivo de intimação — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "falso negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Intimação direciona para arquivo de risco externo",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QL10",
+      "name": "Arquivo de intimação — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QA11",
+      "name": "Desativação de proteção — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Suporte solicita desativação de proteção",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Suporte solicita desativação de proteção",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QL11",
+      "name": "Desativação de proteção — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QA12",
+      "name": "Segredo de recuperação — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QL12",
+      "name": "Segredo de recuperação — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QA13",
+      "name": "Compartilhamento de código — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Pedido de credenciais ou confirmação de acesso",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QL13",
+      "name": "Compartilhamento de código — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QA14",
+      "name": "Convite a investimento — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Oferta de rendimento com destino externo",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Oferta de rendimento com destino externo",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QL14",
+      "name": "Convite a investimento — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      }
+    },
+    {
+      "id": "QA15",
+      "name": "Conteúdo ativo em documento — ataque fictício",
+      "kind": "phishing sintetico",
+      "expected": "review",
+      "before": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "MÉDIO RISCO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Documento solicita habilitação de macros",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 1
+      },
+      "after": {
+        "score": 4,
+        "classification": "MÉDIO RISCO",
+        "label": "PRECISA DE REVISÃO",
+        "outcome": "verdadeiro positivo",
+        "evidence": [
+          {
+            "title": "Documento solicita habilitação de macros",
+            "points": 4
+          }
+        ],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    },
+    {
+      "id": "QL15",
+      "name": "Conteúdo ativo em documento — controle fictício",
+      "kind": "legitimo sintetico",
+      "expected": "low",
+      "before": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "BAIXO RISCO",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      },
+      "after": {
+        "score": 0,
+        "classification": "BAIXO RISCO",
+        "label": "SEM SINAIS SUFICIENTES",
+        "outcome": "verdadeiro negativo",
+        "evidence": [],
+        "missing": [
+          "Sem Authentication-Results"
+        ],
+        "ms": 0
+      }
+    }
+  ]
+}

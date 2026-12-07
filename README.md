@@ -137,6 +137,38 @@ O relatório inclui assunto, remetente, Reply-To, autenticação declarada, URLs
 
 A versão 3 amplia a avaliação para 100 inéditos, incluindo controles legítimos reais. O histórico de vinte mensagens por rodada é mantido abaixo. Inconclusivos continuam separados de acertos e de detecções.
 
+### Validação da versão 3.0 — 07/12/2026
+
+Tudo permanece no navegador, sem API de IA, upload para análise, reputação remota ou execução de conteúdo. O resultado distingue evidência de risco, ausência de sinais e análise incompleta; a mensagem de ação e os limites aparecem antes dos detalhes. Anexos sem inspeção, esquemas de link não suportados e caracteres ilegíveis passam a indicar falta de cobertura. Isso não é contado como detecção de phishing.
+
+As seis falhas conclusivas e o falso alarme da rodada 2.5 foram corrigidos. A análise relaciona botões ao destino e reconhece autorização com código de dispositivo, controle remoto em contexto financeiro, guia de entrega externa e arquivo judicial de risco. Confirmar identidade, sozinho, deixou de receber pontos extras apenas pelo domínio externo. Os 160 casos conhecidos tiveram 110 ataques sinalizados, 45 legítimos sem alerta e 5 inconclusivos. Esse conjunto foi usado no desenvolvimento.
+
+Regras congeladas em `8712c15`. Foram avaliados 100 inéditos, com fontes, hashes e rótulos registrados antes da pontuação. A versão anterior 2.5 foi executada nas mesmas mensagens, sem ajustar as regras após os resultados.
+
+| Grupo | Versão 2.5 | Versão 3.0 |
+| --- | --- | --- |
+| 20 ataques reais | 11 detectados, 8 não sinalizados, 1 inconclusivo | 11 detectados, 8 não sinalizados, 1 inconclusivo |
+| 50 legítimos reais | 47 sem alerta, 3 falsos alarmes | 46 sem alerta, 3 falsos alarmes, 1 inconclusivo |
+| 15 ataques fictícios | 12 detectados, 3 não sinalizados | 15 detectados |
+| 15 legítimos fictícios | 15 sem alerta | 15 sem alerta |
+
+**O critério de confiabilidade não foi atingido.** Foi exigida detecção de pelo menos 90% por grupo de ataques, falsos alarmes de no máximo 5% por grupo legítimo, cobertura conclusiva de pelo menos 90% e nenhum erro de execução. Nos reais, a detecção foi 55% e os falsos alarmes foram 6%. Os 147 testes de implementação passaram; a verificação de eficácia retorna falha intencionalmente para estes resultados. Não se deve anunciar esta versão como detector confiável ou liberar e-mails automaticamente com ela.
+
+Os 87/100 acertos agregados não mostram bem a limitação nos ataques reais. A seleção de ataques é manual, inclui fraudes financeiras e famílias conhecidas, sem perícia dos destinos. Os legítimos são 25 mensagens de `easy_ham` e 25 de `hard_ham` do [corpus público SpamAssassin](https://spamassassin.apache.org/old/publiccorpus/readme.html), selecionados por hash com semente fixa; são históricos e principalmente em inglês. `Non-spam` é o rótulo do acervo, não prova de que seus links ainda sejam seguros. Não foram enviados a servidores de e-mail, nem tiveram links acessados. O autor dos 30 exemplos fictícios conhece as regras. Nenhum desses conjuntos representa o tráfego atual em produção.
+
+O intervalo de Wilson de 95% para a detecção real desta seleção é aproximadamente 34%–74%; para falsos alarmes nos legítimos reais, 2%–16%. Esses intervalos descrevem incerteza amostral e não corrigem o viés de seleção. Os valores completos estão em `evaluation/holdout-v3/comparacao-100.json`.
+
+Para reproduzir (Python 3 é usado somente para ler os arquivos TAR/BZip2 públicos):
+
+```sh
+node evaluation/holdout-v3/run.mjs --download
+npm run test:reliability
+```
+
+O segundo comando retorna código 1 porque o critério foi reprovado. O primeiro preserva os resultados sem ocultar falhas. `PHISHING_CORPUS_DIR` permite indicar os arquivos já baixados. Os bytes reais ficam em cache ignorado pelo Git; são publicados somente fontes, hashes e os exemplos fictícios. As regras antigas têm seus próprios protocolos e precisam de checkout da versão correspondente.
+
+A regra de código de dispositivo se baseia no mecanismo descrito pela [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2025/02/13/storm-2372-conducts-device-code-phishing-campaign/): um código fornecido pelo atacante pode autorizar sua sessão mesmo em uma página oficial. A orientação de confirmar pedidos por canal conhecido acompanha a [orientação do NIST sobre phishing](https://www.nist.gov/itl/smallbusinesscyber/guidance-topic/phishing). As regras locais não implementam os serviços de proteção desses fornecedores.
+
 ### Rodada nova da versão 2.5 — 07/12/2026
 
 Resultado histórico. Para reproduzir as regras 2.5, use o commit `9001e57` em checkout separado.

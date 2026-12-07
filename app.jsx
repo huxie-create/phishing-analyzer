@@ -153,6 +153,7 @@ function App() {
             Um e-mail estranho? Encontre sinais de phishing
             <br className="desktop" /> e entenda o motivo de cada alerta.
           </p>
+          <p className="triage-notice">Triagem experimental. Use para investigar suspeitas, não para liberar links ou anexos.</p>
         </section>
         <div className="workspace">
           <form onSubmit={run} className="panel input-panel">
@@ -440,6 +441,16 @@ function App() {
             </p>
           </div>
         </section>
+        <details className="validation">
+          <summary>O que os testes mostram — versão 3.0</summary>
+          <p>A versão atual não atingiu o critério mínimo definido para detecção de ataques reais. Nenhum resultado certifica segurança.</p>
+          <ul>
+            <li>20 ataques reais novos: 11 sinalizados, 8 não sinalizados e 1 inconclusivo.</li>
+            <li>50 legítimos reais: 46 sem alerta, 3 falsos alarmes e 1 inconclusivo.</li>
+            <li>30 exemplos fictícios novos: 15 ataques sinalizados e 15 legítimos sem alerta.</li>
+          </ul>
+          <p>Seleção pequena, com ataques escolhidos manualmente e controles reais históricos. Os exemplos fictícios foram criados por quem conhece as regras. Os critérios foram definidos antes da avaliação. Resultados preservados no GitHub.</p>
+        </details>
         <footer>
           <span>Phishing Analyzer · Projeto educacional</span>
           <p>

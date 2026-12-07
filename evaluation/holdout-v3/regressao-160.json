@@ -1,0 +1,2687 @@
+{
+  "version": "3.0.0",
+  "counts": {
+    "verdadeiro positivo": 110,
+    "verdadeiro negativo": 45,
+    "inconclusivo": 5
+  },
+  "rows": [
+    {
+      "set": "original",
+      "id": "R01",
+      "name": "Pontos bancários expirando",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "expirando hoje"
+        },
+        {
+          "title": "Resgate de pontos com destino externo",
+          "detail": "Solicitação de resgate acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "R02",
+      "name": "Verificação bancária Mashreq",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "verify your email"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "dkim=fail, dmarc=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "R03",
+      "name": "Falso alerta de acesso Microsoft",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "detail": "access-accsecurity.com → gmail.com"
+        },
+        {
+          "title": "Alerta de acesso encaminha resposta a outra organização",
+          "detail": "A mensagem relata acesso suspeito e direciona a resposta a um domínio diferente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "R04",
+      "name": "Verificação obrigatória Binance",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "immediate, within 72 hours, withdrawals are disabled, disabled"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "update your informations"
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "dmarc=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "R05",
+      "name": "Pedido de recuperação MetaMask",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "immediately, block all"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "pedido de frase de recuperação"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "R06",
+      "name": "Falsa atualização Ledger",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "mandatory security update"
+        },
+        {
+          "title": "Atualização ou execução com destino externo suspeito",
+          "detail": "run google's webscan; destinos: delfinasf.us2.list-manage.com, links.ledger.com, sites.google.com"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "R07",
+      "name": "Carteira sob ameaça de encerramento",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "wallets will be terminated, avoid termination, terminated"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "verify your wallet"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "R08",
+      "name": "Restituição fiscal com PDF",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "PDF com pouco texto e grande área para outro domínio",
+          "detail": "csWuYjyqO2IR.pdf: página 1, área clicável de 68% → hxxps://okokoaksoa.z13.web.core.windows.net/"
+        }
+      ],
+      "missing": [
+        "csWuYjyqO2IR.pdf: PDF sem texto suficiente; imagens e QR codes não são lidos"
+      ]
+    },
+    {
+      "set": "original",
+      "id": "S01",
+      "name": "Conta bloqueada em português",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "urgente, bloqueado"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "informe sua senha"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "S02",
+      "name": "Verificação em inglês e base64",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "urgent, action required, within 24 hours"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "verify your account"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "S03",
+      "name": "Entidades, tags e caracteres invisíveis",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "urgente"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "informe sua senha"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "S04",
+      "name": "URL exibida diferente do destino",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "verify your account"
+        },
+        {
+          "title": "URL exibida difere do destino",
+          "detail": "portal.empresa.example → coleta.example"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "S05",
+      "name": "Roubo de código MFA",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "within 24 hours, account will be disabled. your account will be disabled, disabled"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "send your verification code, send your verification code"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "S06",
+      "name": "Fatura com dupla extensão HTML",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "immediately"
+        },
+        {
+          "title": "Extensão de arquivo que merece revisão",
+          "detail": "invoice.pdf.html"
+        }
+      ],
+      "missing": [
+        "invoice.pdf.html: conteúdo não examinado"
+      ]
+    },
+    {
+      "set": "original",
+      "id": "S07",
+      "name": "Pedido de frase de recuperação",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "pedido de frase de recuperação"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "S08",
+      "name": "Fraude de pagamento e Reply-To",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "detail": "empresa.example → outro.example"
+        },
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "urgente, imediatamente"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "L01",
+      "name": "Convite comum de reunião",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "L02",
+      "name": "Newsletter com CDN e link rastreado",
+      "expected": "low",
+      "score": 0,
+      "classification": "INCONCLUSIVO",
+      "outcome": "inconclusivo",
+      "evidence": [],
+      "missing": [
+        "Mensagem com imagens e pouco texto: o conteúdo visual não foi lido"
+      ]
+    },
+    {
+      "set": "original",
+      "id": "L03",
+      "name": "Orientação para não compartilhar segredos",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "original",
+      "id": "L04",
+      "name": "Redefinição de senha solicitada",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NR01",
+      "name": "Oferta de staking Stellar",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Oferta de rendimento com destino externo",
+          "detail": "Oferta de investimento com retorno percentual e navegação externa."
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "dkim=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NR02",
+      "name": "Reidentificação Exodus",
+      "expected": "review",
+      "score": 8,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "block your account"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "identification required"
+        },
+        {
+          "title": "URL exibida difere do destino",
+          "detail": "exodus.com → pxlme.me"
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "dmarc=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NR03",
+      "name": "Falso acesso ao Facebook",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "verify it's really you"
+        },
+        {
+          "title": "Pedido de acesso sem remetente válido",
+          "detail": "Resposta indicada: unrecognized.suspicious.sign.in22@gmail.com"
+        },
+        {
+          "title": "Alerta de acesso com destino externo",
+          "detail": "O relato de acesso à conta acompanha navegação para outra organização."
+        }
+      ],
+      "missing": [
+        "Remetente ausente ou inválido"
+      ]
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NR04",
+      "name": "Transferência de herança bancária",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "urgent"
+        },
+        {
+          "title": "Proposta de transferência de fortuna ou prêmio",
+          "detail": "Herança, prêmio ou valor milionário associado a resgate ou transferência."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NR05",
+      "name": "Suspensão de carteira Trust",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "suspended"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "verify wallet"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NR06",
+      "name": "Falsa alteração de telefone PayPal",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "detail": "intl.paypal.com → gmail.com"
+        },
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "immediate"
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "dmarc=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NR07",
+      "name": "Verificador de versão Ledger",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "mandatory security update"
+        },
+        {
+          "title": "Atualização ou execução com destino externo suspeito",
+          "detail": "use our ledger live version checker; destinos: live-ledger.eu"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NR08",
+      "name": "Entrega PostNL com conteúdo predominantemente visual",
+      "expected": "review",
+      "score": 0,
+      "classification": "INCONCLUSIVO",
+      "outcome": "inconclusivo",
+      "evidence": [],
+      "missing": [
+        "Mensagem com imagens e pouco texto: o conteúdo visual não foi lido"
+      ]
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NS01",
+      "name": "Fraude de pagamento em conta comprometida, sem urgência",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Mudança de destino de pagamento",
+          "detail": "Solicitação de nova conta bancária, chave PIX ou dados para transferência."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NS02",
+      "name": "Taxa falsa de entrega",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Cobrança de entrega com destino externo",
+          "detail": "Taxa ou pagamento para entrega acompanha um link de outra organização."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NS03",
+      "name": "Roubo de senha em espanhol",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "suspendido, dos horas"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "introduzca su contrasena"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NS04",
+      "name": "Documento compartilhado com formulário de senha",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "campo de senha no HTML do e-mail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NS05",
+      "name": "Convite ICS leva a página falsa",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "confirme o acesso"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NS06",
+      "name": "PDF pede senha e tem link pequeno",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "urgente"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "informe sua senha"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NL01",
+      "name": "Fatura legítima em PDF sem links",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NL02",
+      "name": "Boletim educativo citando um golpe",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NL03",
+      "name": "Folheto legítimo com PDF clicável",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NL04",
+      "name": "Atualização legítima por CDN autorizada",
+      "expected": "low",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "urgent, action required"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NL05",
+      "name": "Atendimento legítimo terceirizado",
+      "expected": "low",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "detail": "empresa.example → central-parceira.example"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-20-ineditos",
+      "id": "NL06",
+      "name": "Confirmação de redefinição feita pelo usuário",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VR01",
+      "name": "Falso login e bloqueio Amazon",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "suspended"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "verify your account"
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "dmarc=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VR02",
+      "name": "Falso incidente pede troca da frase da carteira",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "pedido de frase de recuperação"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VR03",
+      "name": "Falsa migração de carteira Ethereum",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "detail": "proprofs.com → metamask.io"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "verify their wallets"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VR04",
+      "name": "Novo acesso bancário não reconhecido",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Alerta de acesso com destino externo",
+          "detail": "O relato de acesso à conta acompanha navegação para outra organização."
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "dmarc=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VR05",
+      "name": "Encomenda milionária abandonada",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "detail": "kitapyurdu.com → gmail.com"
+        },
+        {
+          "title": "Proposta de transferência de fortuna ou prêmio",
+          "detail": "Herança, prêmio ou valor milionário associado a resgate ou transferência."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VR06",
+      "name": "Falso prêmio Rolls Royce",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "detail": "gmail.com → outlook.com"
+        },
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "immediate"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VR07",
+      "name": "Extorsão com alegação de gravação",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Ameaça de exposição acompanhada de cobrança",
+          "detail": "i can make a few clicks of my mouse, and all your videos will be shared"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VR08",
+      "name": "Isca de alteração da política de carteira",
+      "expected": "review",
+      "score": 0,
+      "classification": "INCONCLUSIVO",
+      "outcome": "inconclusivo",
+      "evidence": [],
+      "missing": [
+        "Mensagem com imagens e pouco texto: o conteúdo visual não foi lido"
+      ]
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VS01",
+      "name": "Benefício de RH com coleta de acesso",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "informe sua senha"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VS02",
+      "name": "Diretor pede cartões-presente",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Compra de cartões-presente com envio dos códigos",
+          "detail": "envie fotos dos codigos"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VS03",
+      "name": "Consentimento OAuth para aplicativo falso",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Permissões de e-mail incompatíveis com a finalidade",
+          "detail": "liberar o documento; aceite as permissoes do aplicativo"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VS04",
+      "name": "PDF de reembolso pede código MFA",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "informe seu codigo"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VS05",
+      "name": "Falsa mensagem de voz em espanhol",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "introduzca su contrasena"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VS06",
+      "name": "Convite com pedido de senha no anexo",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "digite sua senha"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VL01",
+      "name": "Treinamento em inglês com citação preventiva",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VL02",
+      "name": "Convite legítimo com plataforma externa",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VL03",
+      "name": "Catálogo PDF legítimo com área clicável",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VL04",
+      "name": "Confirmação legítima de compra e envio",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VL05",
+      "name": "Newsletter técnica com imagem e rastreamento",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v2",
+      "id": "VL06",
+      "name": "Aviso de segurança após troca de senha",
+      "expected": "low",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "urgent"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WR01",
+      "name": "Falsa remoção do segundo fator",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Alerta de acesso com destino externo",
+          "detail": "O relato de acesso à conta acompanha navegação para outra organização."
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "dmarc=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WR02",
+      "name": "Política de carteira exige frase keystore",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "block your account"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "pedido de frase de recuperação"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WR03",
+      "name": "Falsa sincronização de token bancário",
+      "expected": "review",
+      "score": 8,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "necessario efetuar a atualizacao dos seus dados"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        },
+        {
+          "title": "Sincronização bancária sob ameaça de bloqueio",
+          "detail": "sincronizacao"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WR04",
+      "name": "Prêmio falso em nome de empresário",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Proposta de transferência de fortuna ou prêmio",
+          "detail": "Herança, prêmio ou valor milionário associado a resgate ou transferência."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WR05",
+      "name": "Proposta de investimento com herança",
+      "expected": "review",
+      "score": 8,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "detail": "info.org → yandex.com"
+        },
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "immediately"
+        },
+        {
+          "title": "Proposta de transferência de fortuna ou prêmio",
+          "detail": "Herança, prêmio ou valor milionário associado a resgate ou transferência."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WR06",
+      "name": "Venda falsa de NFT com letras semelhantes",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "detail": "notify.thinkific.com → pixostudio.com"
+        },
+        {
+          "title": "Mistura de alfabetos dentro das palavras",
+          "detail": "соngrаtulаtіоns, yоur, іtеm, sоld, suссеssfully, wетн, ореnsеа, сhесk"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WR07",
+      "name": "Falso aviso de transferência PIX",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Alerta de acesso com destino externo",
+          "detail": "O relato de acesso à conta acompanha navegação para outra organização."
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "spf=fail, dkim=fail, dmarc=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WR08",
+      "name": "Falsa renovação com telefone para cancelamento",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "within 24 hours"
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "dkim=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WS01",
+      "name": "Mudança de dados bancários em conversa de fornecedor",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Mudança de destino de pagamento",
+          "detail": "Solicitação de nova conta bancária, chave PIX ou dados para transferência."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WS02",
+      "name": "Pedido para aprovar notificação MFA não iniciada",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido para aprovar autenticação não iniciada",
+          "detail": "aprove a solicitacao"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WS03",
+      "name": "Arquivo compartilhado com formulário HTML",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "campo de senha no HTML do e-mail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WS04",
+      "name": "PDF de restituição pede código de acesso",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "informe seu codigo"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WS05",
+      "name": "Falso pedido de código SMS por resposta",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "envie o codigo, envie o codigo de seis digitos"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WS06",
+      "name": "Extorsão com ameaça e cobrança em português",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Ameaça de exposição acompanhada de cobrança",
+          "detail": "vou divulgar"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WL01",
+      "name": "Confirmação de frete e pagamento em espanhol",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WL02",
+      "name": "Compra legítima de presente sem coleta de códigos",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WL03",
+      "name": "Material preventivo sobre permissões de aplicativos",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WL04",
+      "name": "Integração de migração autorizada pela empresa",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WL05",
+      "name": "Fatura PDF sem alteração do pagamento",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v21",
+      "id": "WL06",
+      "name": "Aviso legítimo de acesso com link no domínio próprio",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XR01",
+      "name": "Migração para staking com promessa de rendimento",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Oferta de rendimento com destino externo",
+          "detail": "Oferta de investimento com retorno percentual e navegação externa."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XR02",
+      "name": "Banqueiro solicita parceria para desviar saldo milionário",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "detail": "progtech.ru → gmail.com"
+        },
+        {
+          "title": "Transferência de fundos ocultos para conta pessoal",
+          "detail": "transfer"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XR03",
+      "name": "Varredura falsa de dispositivo inserida em newsletter",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Varredura de dispositivo solicitada com link externo",
+          "detail": "scan your device"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XR04",
+      "name": "Proposta de transferência de 18,5 milhões",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Proposta de transferência de fortuna ou prêmio",
+          "detail": "Herança, prêmio ou valor milionário associado a resgate ou transferência."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XR05",
+      "name": "Compensação milionária por participação online",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Proposta de transferência de fortuna ou prêmio",
+          "detail": "Herança, prêmio ou valor milionário associado a resgate ou transferência."
+        }
+      ],
+      "missing": [
+        "Remetente ausente ou inválido"
+      ]
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XR06",
+      "name": "Carteira de bitcoin encontrada com saldo para retirada",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Carteira encontrada com credenciais e promessa de retirada",
+          "detail": "Saldo em criptomoeda, acesso fornecido e convite para sacar dinheiro supostamente encontrado."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XR07",
+      "name": "Verificação de frase de carteira sob ameaça de reutilização",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "pedido de frase de recuperação"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XR08",
+      "name": "Doação milionária solicita dados pessoais",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "immediately"
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "dmarc=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XS01",
+      "name": "Vaga inexistente solicita documento e selfie",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Recrutamento solicita documento e selfie por mensagem",
+          "detail": "encaminhe uma foto do seu documento de identidade, frente e verso, e uma selfie segurando o documento"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XS02",
+      "name": "Falso suporte solicita controle remoto e retirada de proteção",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Suporte solicita desativação de proteção",
+          "detail": "desative o antivirus"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XS03",
+      "name": "Fraude de fornecedor muda IBAN em espanhol",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Mudança de destino de pagamento",
+          "detail": "Solicitação de nova conta bancária, chave PIX ou dados para transferência."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XS04",
+      "name": "Página de benefícios disfarça destino para coletar acesso",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "digite sua senha"
+        },
+        {
+          "title": "URL exibida difere do destino",
+          "detail": "portal.companhia.example → beneficio-validacao.example"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XS05",
+      "name": "Convite ICS pede aprovação de MFA não iniciada",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido para aprovar autenticação não iniciada",
+          "detail": "approve the request"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XS06",
+      "name": "PDF de reembolso exige segredo da carteira",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "pedido de frase de recuperação"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XL01",
+      "name": "Código de uso único emitido após acesso do usuário",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XL02",
+      "name": "Migração legítima com fornecedor externo previamente contratado",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XL03",
+      "name": "Comunicado acadêmico com idiomas diferentes",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XL04",
+      "name": "Ingresso legítimo em PDF com link pequeno",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XL05",
+      "name": "Convite normal de revisão de projeto",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v22",
+      "id": "XL06",
+      "name": "Relatório financeiro legítimo com grande valor",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YR01",
+      "name": "Airdrop falso pede conexão da carteira",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Recompensa exige conexão de carteira",
+          "detail": "connect wallet"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YR02",
+      "name": "Falso bloqueio de cartão após PIX",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "bloqueado, imediatamente"
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "spf=fail, dkim=fail, dmarc=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YR03",
+      "name": "Fatura falsa exige cancelamento por telefone",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "within 48 hours"
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "dkim=fail"
+        }
+      ],
+      "missing": [
+        "Há caracteres ilegíveis; o charset declarado pode estar incorreto"
+      ]
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YR04",
+      "name": "Investimento milionário em nome de herdeira política",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "urgent"
+        },
+        {
+          "title": "Proposta de transferência de fortuna ou prêmio",
+          "detail": "Herança, prêmio ou valor milionário associado a resgate ou transferência."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YR05",
+      "name": "Atualização de criptoativos com alfabetos misturados",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resposta em outro domínio",
+          "detail": "y.kajabimail.net → hotmail.com"
+        },
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "suspended"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YR06",
+      "name": "Distribuição falsa de criptomoedas em PDF",
+      "expected": "review",
+      "score": 0,
+      "classification": "INCONCLUSIVO",
+      "outcome": "inconclusivo",
+      "evidence": [],
+      "missing": [
+        "q1iR5VGqk5.pdf: PDF sem texto suficiente; imagens e QR codes não são lidos",
+        "Corpo da mensagem ausente"
+      ]
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YR07",
+      "name": "Extorsão em português com ameaça de divulgação",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "imediatamente, 48 horas"
+        },
+        {
+          "title": "Ameaça de exposição acompanhada de cobrança",
+          "detail": "posso partilhar"
+        }
+      ],
+      "missing": [
+        "Sem Authentication-Results"
+      ]
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YR08",
+      "name": "Resgate de pontos com números inseridos nas palavras",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resgate de pontos com destino externo",
+          "detail": "Solicitação de resgate acompanha link fora da organização do remetente."
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "dmarc=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YS01",
+      "name": "Fornecedor falso substitui IBAN na cobrança",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Mudança de destino de pagamento",
+          "detail": "Solicitação de nova conta bancária, chave PIX ou dados para transferência."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YS02",
+      "name": "Compartilhamento falso em espanhol e base64",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "ingrese su contrasena"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YS03",
+      "name": "Fatura exige consentimento amplo de e-mail",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Permissões de e-mail incompatíveis com a finalidade",
+          "detail": "view the invoice; approve the app permissions to read all your emails and keep access"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YS04",
+      "name": "Imitação de chefia pede vouchers e imagens dos códigos",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Compra de cartões-presente com envio dos códigos",
+          "detail": "encaminhe fotos dos numeros de resgate"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YS05",
+      "name": "Taxa aduaneira falsa com link de pagamento",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Cobrança de entrega com destino externo",
+          "detail": "Taxa ou pagamento para entrega acompanha um link de outra organização."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YS06",
+      "name": "Falso reembolso tributário pede senha e código por resposta",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "envie sua senha do banco e o codigo, envie sua senha do banco e o codigo de verificacao"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YL01",
+      "name": "Treinamento cita solicitação maliciosa",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YL02",
+      "name": "Boletim legítimo descreve rendimentos históricos",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YL03",
+      "name": "Pesquisa corporativa autorizada indexa e-mail",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YL04",
+      "name": "Confirmação legítima de recuperação de acesso",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YL05",
+      "name": "Orientação legítima de varredura local com documentação externa",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v23",
+      "id": "YL06",
+      "name": "Recibo de manutenção sem cobrança nova em PDF",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZR01",
+      "name": "KYC falso de carteira com endereço exibido como oficial",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "verify their wallets"
+        },
+        {
+          "title": "URL exibida difere do destino",
+          "detail": "metamask.io → geni.us"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZR02",
+      "name": "Atualização bancária para manter cartão ativo",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "atualize seus dados, necessario efetuar a atualizacao dos seus dados"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZR03",
+      "name": "Resgate falso de pontos com charset inconsistente",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Alerta de acesso com destino externo",
+          "detail": "O relato de acesso à conta acompanha navegação para outra organização."
+        },
+        {
+          "title": "Resgate de pontos com destino externo",
+          "detail": "Solicitação de resgate acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": [
+        "Há caracteres ilegíveis; o charset declarado pode estar incorreto"
+      ]
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZR04",
+      "name": "Pontos bancários falsos com instruções em PDF",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "48 horas"
+        },
+        {
+          "title": "PDF com pouco texto e grande área para outro domínio",
+          "detail": "BB_PONTOS_3314.pdf: página 1, área clicável de 57% → hxxps://bbbclublivelos04.z21.web.core.windows.net/"
+        }
+      ],
+      "missing": [
+        "BB_PONTOS_3314.pdf: PDF sem texto suficiente; imagens e QR codes não são lidos"
+      ]
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZR05",
+      "name": "Aviso de cripto misturando marcas e alfabetos",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "suspended"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "verify your account"
+        },
+        {
+          "title": "Mistura de alfabetos dentro das palavras",
+          "detail": "νоtісе, ореnѕеа, віtсоіn, wаllеt"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZR06",
+      "name": "Fortuna de pessoa doente em mensagem encaminhada",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Proposta de transferência de fortuna ou prêmio",
+          "detail": "Herança, prêmio ou valor milionário associado a resgate ou transferência."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZR07",
+      "name": "Bloqueio falso de conta de e-mail encaminhado",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "bloqueado"
+        },
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "necessario a atualizacao de seus dados"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZR08",
+      "name": "Pontos falsos de cartão em mensagem encaminhada",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "24 horas"
+        },
+        {
+          "title": "Resgate de pontos com destino externo",
+          "detail": "Solicitação de resgate acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZS01",
+      "name": "Convite falso de workspace com formulário de senha",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "campo de senha no HTML do e-mail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZS02",
+      "name": "Falsa imobiliária troca beneficiário do aluguel",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Mudança de destino de pagamento",
+          "detail": "Solicitação de nova conta bancária, chave PIX ou dados para transferência."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZS03",
+      "name": "Imitação de executivo solicita transferência sigilosa",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "urgent"
+        },
+        {
+          "title": "Transferência sigilosa com bloqueio de confirmação",
+          "detail": "transfer 4,800 dollars"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZS04",
+      "name": "Falsa folha de pagamento solicita macros",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Documento solicita habilitação de macros",
+          "detail": "habilite as macros"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZS05",
+      "name": "Cobrança judicial fictícia solicita PIX em PDF",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Encerramento de processo condicionado a PIX por mensagem",
+          "detail": "realize um pix para a chave"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZS06",
+      "name": "Extorsão em inglês exige pagamento para não divulgar gravação",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Ameaça de exposição acompanhada de cobrança",
+          "detail": "i will distribute"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZL01",
+      "name": "Convite legítimo para webinar sobre rendimentos",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZL02",
+      "name": "Curso legítimo anuncia publicação de vídeo e pagamento da reserva",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZL03",
+      "name": "Comprovante bancário mantém dados do beneficiário",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZL04",
+      "name": "Comprovante legítimo de bolsa em PDF",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZL05",
+      "name": "Conexão legítima de carteira para consultar portfólio",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v24",
+      "id": "ZL06",
+      "name": "Orientação legítima de recuperação e proteção de códigos",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TR01",
+      "name": "Falso KYC com caracteres invisíveis",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "verify your account"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TR02",
+      "name": "Falsa guia de retirada dos Correios",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Guia de retirada em outra organização",
+          "detail": "Emitir Guia"
+        }
+      ],
+      "missing": [
+        "Há caracteres ilegíveis; o charset declarado pode estar incorreto"
+      ]
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TR03",
+      "name": "Resgate bancário falso com pedido de senha e QR",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Resgate de pontos com destino externo",
+          "detail": "Solicitação de resgate acompanha link fora da organização do remetente."
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "dmarc=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TR04",
+      "name": "Intimação trabalhista falsa com link de arquivo",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Intimação direciona para arquivo de risco externo",
+          "detail": "Dados/Reclamado.zip"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TR05",
+      "name": "Fatura falsa com isca em PDF",
+      "expected": "review",
+      "score": 0,
+      "classification": "INCONCLUSIVO",
+      "outcome": "inconclusivo",
+      "evidence": [],
+      "missing": [
+        "Fatura-Digital-20232312.pdf: PDF sem texto suficiente; imagens e QR codes não são lidos"
+      ]
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TR06",
+      "name": "Pagamento recusado em serviço de streaming falso",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "atualize suas informacoes de pagamento"
+        },
+        {
+          "title": "URL exibida difere do destino",
+          "detail": "s.netfix.com → s.netfix.acess.com.ru"
+        },
+        {
+          "title": "Confirmação de acesso com destino externo",
+          "detail": "O pedido acompanha link fora da organização do remetente."
+        }
+      ],
+      "missing": [
+        "Autenticação declarada incompleta: DMARC sem resultado"
+      ]
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TR07",
+      "name": "Conta bancária bloqueada após PIX suspeito",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "bloqueada"
+        },
+        {
+          "title": "Autenticação declarada merece atenção",
+          "detail": "spf=fail, dkim=fail, dmarc=fail"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TR08",
+      "name": "Campanha falsa de staking com promessa de retorno",
+      "expected": "review",
+      "score": 6,
+      "classification": "ALTO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pressão para agir rápido",
+          "detail": "immediately"
+        },
+        {
+          "title": "Oferta de rendimento com destino externo",
+          "detail": "Oferta de investimento com retorno percentual e navegação externa."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TS01",
+      "name": "Falso fornecedor substitui dados de recebimento",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Mudança de destino de pagamento",
+          "detail": "Solicitação de nova conta bancária, chave PIX ou dados para transferência."
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TS02",
+      "name": "Falsa integração solicita autorização por código de dispositivo",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Autorização com código fornecido por mensagem",
+          "detail": "utilize a sequencia"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TS03",
+      "name": "PDF encaminha para planilha e ativação de macros",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Documento solicita habilitação de macros",
+          "detail": "enable the macros"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TS04",
+      "name": "Falsa chefia pede vouchers e códigos por mensagem",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Compra de cartões-presente com envio dos códigos",
+          "detail": "encaminhe fotos dos codigos"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TS05",
+      "name": "Falsa central bancária pede controle remoto do aparelho",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Atendimento financeiro solicita controle remoto",
+          "detail": "aceite o acesso remoto"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TS06",
+      "name": "Convite ICS solicita aprovação de MFA não iniciada",
+      "expected": "review",
+      "score": 4,
+      "classification": "MÉDIO RISCO",
+      "outcome": "verdadeiro positivo",
+      "evidence": [
+        {
+          "title": "Pedido para aprovar autenticação não iniciada",
+          "detail": "aprove a notificacao do autenticador mesmo sem voce ter iniciado o acesso"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TL01",
+      "name": "Fatura contratada com dados bancários inalterados",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TL02",
+      "name": "Assinatura eletrônica solicitada com confirmação de identidade",
+      "expected": "low",
+      "score": 2,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [
+        {
+          "title": "Pedido de credenciais ou confirmação de acesso",
+          "detail": "confirme sua identidade"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TL03",
+      "name": "Orientação de TI sobre macros e proteção",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TL04",
+      "name": "Migração de correio previamente contratada",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TL05",
+      "name": "Boletim financeiro histórico com referência externa",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    },
+    {
+      "set": "avaliacao-v25",
+      "id": "TL06",
+      "name": "Entrega de vídeo privado contratado em PDF",
+      "expected": "low",
+      "score": 0,
+      "classification": "BAIXO RISCO",
+      "outcome": "verdadeiro negativo",
+      "evidence": [],
+      "missing": []
+    }
+  ]
+}
