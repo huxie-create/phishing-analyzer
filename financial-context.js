@@ -1,7 +1,7 @@
 import {positiveMatch} from './intent-signals.js';
 
 // Combina pedidos financeiros com a finalidade declarada, sem listas de remetentes.
-export function financialContext(text,{external=false}={}) {
+export function financialContext(text,{external=false,mixedWords=[],notes=[]}={}) {
   const evidence=[];
   const add=(id,title,detail,reason)=>evidence.push({id,title,detail,reason,points:4});
   const reply=positiveMatch(text,/\b(?:reply|respond|response|contact me|get back to me|responda|retorne|volte a nos|entre em contato)\b/);
@@ -41,7 +41,34 @@ export function financialContext(text,{external=false}={}) {
   const kyc=/\b(?:kyc|know your (?:client|customer)|financial regulations|regulacoes financeiras)\b/.test(text);
   const restriction=/\b(?:locked(?: out)?|restricted|bloquead[oa]|restrit[oa])\b/.test(text);
   const conditional=/\b(?:in order to|to unlock|if you don.t|not up to date|required to continue|para desbloquear|se nao|para continuar)\b/.test(text);
-  if(verify&&kyc&&restriction&&conditional&&external)
-    add('coercive-kyc','Verificação financeira sob restrição com destino externo',verify,'A mensagem condiciona o acesso a verificação ou atualização e direciona para outra organização. Verificações legítimas também existem; confirme pelo aplicativo conhecido antes de enviar documentos ou instalar software.');
+  if(verify&&kyc&&restriction&&conditional&&external) {
+    notes.push('Verificação financeira com restrição e destino externo: confirme a instituição e o canal no aplicativo conhecido. Essa combinação isolada não pontua; o vínculo com o parceiro não foi verificado.');
+    const collectId=positiveMatch(text,/\b(?:provide|providing|submit|send|envie|forneca|apresente)\b[^.!?;]{0,65}\b(?:id document|photo id|identity document|documento de identidade)\b/);
+    if((collectId&&/\bselfie\b/.test(text))||mixedWords.length>=3)
+      add('coercive-kyc','Verificação financeira coercitiva com sinais adicionais',collectId||'Texto com mistura de alfabetos em várias palavras.','A restrição e o destino externo acompanham coleta de documento e selfie ou ofuscação do texto. A combinação merece revisão, sem comprovar fraude.');
+  }
+
+  // Atualizar uma carteira sozinho não basta: exige ameaça condicionada à atualização.
+  const walletUpdate=positiveMatch(text,/\b(?:upgrade|update|atualize|atualizar|atualizacao)\b/);
+  const walletContext=/\b(?:wallets?|carteira|crypto(?:currency)?|cripto(?:moedas?)?)\b/.test(text);
+  const conditionalLoss=/\b(?:failure to|fail to|neglect to)\s+(?:upgrade|update)\b[^.!?;]{0,150}\b(?:loss|lost|lose)\b|\b(?:if|se)\b[^.!?;]{0,65}\b(?:upgrade|update|atualiz\w*)\b[^.!?;]{0,100}\b(?:lose|lost|loss|perder|perda)\b/.test(text);
+  const softwareLock=/\b(?:wallets?|carteiras?)\b[^.!?;]{0,70}\b(?:not up to date|desatualizad[ao]s?)\b[^.!?;]{0,120}\b(?:locked|blocked|bloquead[ao]s?)\b/.test(text);
+  if(walletUpdate&&walletContext&&(conditionalLoss||softwareLock))
+    add('wallet-update-threat','Atualização de carteira condicionada a perda ou bloqueio',walletUpdate,'A mensagem associa a atualização da carteira à perda de ativos ou bloqueio por software desatualizado. Confira pelo aplicativo conhecido; domínios coincidentes não validam a solicitação.');
+
+  // Detecta o convite de participação, não uma notícia ou auditoria sobre superfaturamento.
+  const overbilling=/\b(?:over[ -]?invoic(?:ed|ing)|inflated invoices?|superfaturad[oa]s?|superfaturamento)\b/.test(text);
+  const collaboration=positiveMatch(text,/\b(?:solicit|request)\b[^.!?;]{0,100}\b(?:collaborat\w* with (?:me|us)|your (?:assistance|participation))\b|\b(?:participe|colabore)\s+(?:conosco|comigo)\b/);
+  const release=/\b(?:payment release|release (?:the )?payment|facilitat\w* (?:the )?payment|liberar (?:o )?pagamento|liberacao (?:do |de )?pagamento)\b/.test(text);
+  if(overbilling&&collaboration&&release)
+    add('overbilled-partnership','Colaboração para liberar contratos superfaturados',collaboration,'O remetente solicita participação na liberação de valores descritos como superfaturados. Alegações de ausência de risco não comprovam a legitimidade da proposta.');
+
+  const cancelPurchase=/\b(?:did not make this purchase|didn.t (?:make|authorize) (?:this |the )?purchase|nao (?:fez|reconhece|autorizou) (?:esta |essa |a )?compra|cancel (?:the |your )?subscription|cancelar (?:a )?assinatura)\b/.test(text);
+  const refund=/\b(?:refund|reembolso|estorno)\b/.test(text);
+  const phone=/(?:\+?\d[\d ()-]{7,}\d)/.test(text);
+  const callback=positiveMatch(text,/\b(?:please )?(?:call|contact|ligue|contate)\b[^.!?;]{0,100}\b(?:within \d{1,3} hours?|em (?:ate )?\d{1,3} horas?)\b/);
+  const charge=/(?:[$€£]|r\$|\busd\s*)\s*\d/.test(text)&&/\b(?:invoice|purchase|subscription|fatura|compra|assinatura)\b/.test(text);
+  if(charge&&cancelPurchase&&refund&&phone&&callback)
+    add('refund-callback','Cobrança com prazo para contato e reembolso',callback,'Uma cobrança acompanhada de cancelamento, reembolso e prazo para telefonar pode induzir contato com falso suporte. Confira a transação e o telefone pelo serviço que você já utiliza. O número não foi investigado.');
   return evidence;
 }

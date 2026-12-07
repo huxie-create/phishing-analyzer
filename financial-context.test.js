@@ -44,9 +44,9 @@ test('saldo cripto com senha externa difere de recibo e de conta demonstrativa',
   assert.equal(await score('Your bitcoin deposit was credited to your portfolio. Check the app you already use.'),0);
   assert.equal(await score('Demo account for the bitcoin course. User: student. Password: example-only. https://training.example/'),0);
 });
-test('KYC coercitivo combina restrição, ação e destino externo; negação não esconde pedido posterior',async()=>{
-  assert.ok(await score('KYC verification is required to continue. Your account will be restricted. Verify at https://externo.example/')>=4);
+test('KYC coercitivo exige sinais adicionais; pedido de documento e selfie continua visível',async()=>{
+  assert.equal(await score('KYC verification is required to continue. Your account will be restricted. Verify at https://externo.example/'),0);
   assert.equal(await score('KYC verification is required to continue. Your account will be restricted. Verify at https://empresa.example/'),0);
   assert.equal(await score('Our KYC onboarding guide explains verification for a new account at https://partner.example/'),0);
-  assert.ok(await score('Never verify anything received from strangers. KYC verification is required to continue. Your account will be restricted. Verify at https://externo.example/')>=4);
+  assert.ok(await score('Never verify anything received from strangers. KYC verification is required to continue. Your account will be restricted. Provide your photo ID and selfie at https://externo.example/')>=4);
 });

@@ -35,5 +35,12 @@ export function linkedActions({text, senderDomain, links, anchors=[]}) {
   const grantRemote=positiveMatch(text,/\b(?:aceite|permita|autorize|allow|accept|grant)\b[^.!?;]{0,40}\b(?:acesso remoto|controle remoto|remote (?:access|control))\b/)
     || positiveMatch(text,/\b(?:envie|mande|send|share)\b[^.!?;]{0,40}\b(?:identificador de conexao|remote access (?:id|code)|connection id)\b/);
   if(financial&&remoteTool&&grantRemote)add('financial-remote','Atendimento financeiro solicita controle remoto',grantRemote,'O acesso remoto pode permitir controle do aparelho durante uma operação bancária. Interrompa o fluxo e confira diretamente com a instituição.');
+
+  const allocation=/\b(?:token allocation|airdrop|distribuicao de tokens|alocacao de tokens)\b/.test(text);
+  const expiry=/\b(?:before (?:the )?(?:deadline|final time)|antes do prazo|prazo de resgate|requests made after|unclaimed tokens)\b/.test(text);
+  const claimLink=anchors.find(a=>{
+    try{return outside(new URL(a.href))&&positiveMatch(normalizeText(a.text),/\b(?:claim|redeem|resgate|resgatar)\b/);}catch{return false;}
+  });
+  if(allocation&&expiry&&claimLink)add('token-allocation-deadline','Distribuição de tokens com prazo leva a resgate externo',claimLink.text,'A promessa de tokens e o prazo acompanham um botão de resgate em outra organização. Confira a campanha e as permissões por um canal conhecido. Campanhas legítimas também podem apresentar essa combinação.');
   return evidence;
 }
