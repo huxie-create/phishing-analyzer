@@ -128,6 +128,8 @@ Depois das correções, as regras foram congeladas no commit `81c9b97`. Foram es
 
 **11/20 expectativas atendidas. A ferramenta continua sem confiabilidade suficiente para decidir se um e-mail é seguro.** Os 88 testes automatizados verificam implementação e regressões; não demonstram eficácia em mensagens desconhecidas.
 
+Os sete casos corrigidos e os 20 novos foram carregados individualmente pela interface publicada na Vercel. As 27 pontuações e classificações coincidiram com o motor local, sem erros de console observados. Os oito arquivos do build publicado também foram conferidos por SHA-256. Essa verificação confirma a execução do site; o resultado de detecção continua sendo 11/20. As observações e os hashes estão em `resultados-navegador.json` e `verificacao-publicacao.json` dentro de `evaluation/holdout-v21/`.
+
 Passaram: falsa remoção de segundo fator, pedido de frase “keystore”, sincronização falsa de token bancário, prêmio financeiro falso, venda de NFT com letras visualmente semelhantes, falso aviso de PIX, pedido para aprovar MFA não iniciado e coleta de código SMS por resposta. Este último foi reconhecido como pedido de credencial, mas somou só 2 pontos. Uma integração legítima de migração recebeu alerta pelas permissões amplas e persistentes. Autorização e identidade reais não podem ser confirmadas apenas pelo texto fornecido.
 
 Protocolo, hashes, fontes, exemplos fictícios e resultados ficam em `evaluation/holdout-v21/`. Para reproduzir a versão 2.1:
